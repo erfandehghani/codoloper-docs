@@ -17,7 +17,7 @@ order: 3
 
 **ساختار کلی:**
 
-```
+```bash
 cut [option] [file...]
 ```
 
@@ -39,35 +39,35 @@ cut [option] [file...]
 
 1.  **استخراج ۵ کاراکتر اول هر خط:**
     
-    ```
+    ```bash
     echo "Hello World" | cut -c 1-5
     # خروجی: Hello
     ```
     
 2.  **استخراج کاراکترهای ۳ تا ۷:**
     
-    ```
+    ```bash
     echo "Hello World" | cut -c 3-7
     # خروجی: llo W
     ```
     
 3.  **استخراج کاراکترهای ۱، ۳ و ۵:**
     
-    ```
+    ```bash
     echo "Hello World" | cut -c 1,3,5
     # خروجی: Hlo
     ```
     
 4.  **استخراج از کاراکتر ۵ تا انتهای خط:**
     
-    ```
+    ```bash
     echo "Hello World" | cut -c 5-
     # خروجی: o World
     ```
     
 5.  **استخراج کاراکترهای ثابت از یک فایل (مثلاً تاریخ و زمان از لاگ):**
     
-    ```
+    ```bash
     cut -c 1-19 log.txt
     ```
     
@@ -82,47 +82,47 @@ cut [option] [file...]
 
 1.  **استخراج فیلد اول از یک فایل CSV (با جداکننده‌ی کاما):**
     
-    ```
+    ```bash
     echo "Ali,30,Tehran" | cut -d ',' -f 1
     # خروجی: Ali
     ```
     
 2.  **استخراج فیلدهای ۱ و ۳ از فایل `/etc/passwd` (جداکننده: `:`):**
     
-    ```
+    ```bash
     cut -d ':' -f 1,3 /etc/passwd
     # خروجی: root:0, user:1000, ...
     ```
     
 3.  **استخراج فقط نام کاربری از `/etc/passwd`:**
     
-    ```
+    ```bash
     cut -d ':' -f 1 /etc/passwd
     ```
     
 4.  **استخراج فیلد دوم تا آخر (با `-`):**
     
-    ```
+    ```bash
     echo "field1:field2:field3:field4" | cut -d ':' -f 2-
     # خروجی: field2:field3:field4
     ```
     
 5.  **استخراج فیلد اول و سوم تا پنجم:**
     
-    ```
+    ```bash
     cut -d ',' -f 1,3-5 data.csv
     ```
     
 6.  **استفاده از جداکننده‌های چندکاراکتری (با `-d` فقط یک کاراکتر پشتیبانی می‌شود، اما می‌توان از `tr` و سپس `cut` استفاده کرد):**
     
-    ```
+    ```bash
     echo "field1||field2||field3" | tr -s '|' | cut -d '|' -f 2
     # خروجی: field2
     ```
     
 7.  **نمایش همه‌ی فیلدها به جز فیلد دوم (با `--complement`):**
     
-    ```
+    ```bash
     echo "field1:field2:field3" | cut -d ':' --complement -f 2
     # خروجی: field1:field3
     ```
@@ -134,13 +134,13 @@ cut [option] [file...]
 
 1.  **استخراج آدرس‌های IP از خروجی `ifconfig`:**
     
-    ```
+    ```bash
     ifconfig | grep "inet " | cut -d ' ' -f 10
     ```
     
 2.  **استخراج کدهای وضعیت HTTP از لاگ‌های Nginx (فرض: فرمت لاگ استاندارد):**
     
-    ```
+    ```bash
     tail -n 100 /var/log/nginx/access.log | cut -d ' ' -f 9
     ```
     
@@ -148,7 +148,7 @@ cut [option] [file...]
     
 3.  **استخراج اندازه‌ی فایل‌ها از خروجی `ls -l`:**
     
-    ```
+    ```bash
     ls -l | cut -d ' ' -f 5
     ```
     
@@ -163,7 +163,7 @@ cut [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 awk [options] 'pattern { action }' [file...]
 ```
 
@@ -178,7 +178,7 @@ awk [options] 'pattern { action }' [file...]
 
 **ساختار ساده:**
 
-```
+```bash
 awk '{ print $1 }' file.txt
 ```
 
@@ -205,7 +205,7 @@ awk '{ print $1 }' file.txt
 
 1.  **چاپ فیلد اول و سوم از `/etc/passwd`:**
     
-    ```
+    ```bash
     awk -F ':' '{ print $1, $3 }' /etc/passwd
     ```
     
@@ -213,13 +213,13 @@ awk '{ print $1 }' file.txt
     
 2.  **چاپ همه‌ی خطوط (معادل `cat`):**
     
-    ```
+    ```bash
     awk '{ print $0 }' file.txt
     ```
     
 3.  **چاپ شماره‌ی خط و فیلد اول:**
     
-    ```
+    ```bash
     awk '{ print NR, $1 }' file.txt
     ```
     
@@ -227,19 +227,19 @@ awk '{ print $1 }' file.txt
     
 4.  **چاپ تعداد فیلدهای هر خط:**
     
-    ```
+    ```bash
     awk '{ print NF }' file.txt
     ```
     
 5.  **چاپ فیلد اول و آخرین فیلد:**
     
-    ```
+    ```bash
     awk '{ print $1, $NF }' file.txt
     ```
     
 6.  **چاپ خطوطی که بیشتر از ۳ فیلد دارند:**
     
-    ```
+    ```bash
     awk 'NF > 3 { print $0 }' file.txt
     ```
     
@@ -267,31 +267,31 @@ awk '{ print $1 }' file.txt
 
 1.  **چاپ خطوط حاوی `error`:**
     
-    ```
+    ```bash
     awk '/error/ { print $0 }' log.txt
     ```
     
 2.  **چاپ خطوطی که با `#` شروع نمی‌شوند (کامنت‌ها را نادیده می‌گیرد):**
     
-    ```
+    ```bash
     awk '!/^#/ { print $0 }' config.conf
     ```
     
 3.  **چاپ خطوطی که فیلد دوم آن‌ها `admin` است:**
     
-    ```
+    ```bash
     awk '$2 == "admin" { print $0 }' users.txt
     ```
     
 4.  **چاپ خطوطی که فیلد سوم آن‌ها بزرگتر از ۱۰۰۰ است:**
     
-    ```
+    ```bash
     awk '$3 > 1000 { print $0 }' data.txt
     ```
     
 5.  **چاپ خطوطی که فیلد اول با `A` شروع می‌شود:**
     
-    ```
+    ```bash
     awk '$1 ~ /^A/ { print $0 }' names.txt
     ```
     
@@ -315,19 +315,19 @@ awk '{ print $1 }' file.txt
 
 1.  **چاپ شماره‌ی خط و کل خط:**
     
-    ```
+    ```bash
     awk '{ print NR, $0 }' file.txt
     ```
     
 2.  **چاپ تعداد فیلدها و کل خط:**
     
-    ```
+    ```bash
     awk '{ print NF, $0 }' file.txt
     ```
     
 3.  **تغییر جداکننده‌ی خروجی به `,` (کاما):**
     
-    ```
+    ```bash
     awk 'BEGIN { OFS = "," } { print $1, $2, $3 }' data.txt
     ```
     
@@ -354,25 +354,25 @@ awk '{ print $1 }' file.txt
 
 1.  **چاپ طول هر خط:**
     
-    ```
+    ```bash
     awk '{ print NR, length($0) }' file.txt
     ```
     
 2.  **تبدیل فیلد اول به حروف کوچک:**
     
-    ```
+    ```bash
     awk '{ print tolower($1) }' names.txt
     ```
     
 3.  **جایگزینی همه‌ی `#` با `--` در خطوط:**
     
-    ```
+    ```bash
     awk '{ gsub(/#/, "--", $0); print }' file.txt
     ```
     
 4.  **استخراج ۳ کاراکتر اول فیلد دوم:**
     
-    ```
+    ```bash
     awk '{ print substr($2, 1, 3) }' data.txt
     ```
     
@@ -385,25 +385,25 @@ awk '{ print $1 }' file.txt
 
 -   **`if-else`:**
     
-    ```
+    ```bash
     awk '{ if ($3 > 1000) print "Large:", $0; else print "Small:", $0 }' data.txt
     ```
     
 -   **`for` loop:**
     
-    ```
+    ```bash
     awk '{ for (i = 1; i <= NF; i++) print "Field", i, ":", $i }' file.txt
     ```
     
 -   **`while` loop:**
     
-    ```
+    ```bash
     awk '{ i = 1; while (i <= NF) { print $i; i++ } }' file.txt
     ```
     
 -   **`array` (آرایه):**
     
-    ```
+    ```bash
     awk '{ arr[$1]++ } END { for (key in arr) print key, arr[key] }' file.txt
     ```
     
@@ -412,19 +412,19 @@ awk '{ print $1 }' file.txt
 
 1.  **محاسبه‌ی مجموع فیلد دوم و نمایش آن در END:**
     
-    ```
+    ```bash
     awk '{ sum += $2 } END { print "Total:", sum }' data.txt
     ```
     
 2.  **محاسبه‌ی میانگین فیلد سوم:**
     
-    ```
+    ```bash
     awk '{ sum += $3; count++ } END { print "Average:", sum / count }' data.txt
     ```
     
 3.  **شمارش تکرار کلمات (Word Count با awk):**
     
-    ```
+    ```bash
     awk '{ for (i = 1; i <= NF; i++) count[$i]++ } END { for (word in count) print word, count[word] }' text.txt
     ```
     
@@ -435,7 +435,7 @@ awk '{ print $1 }' file.txt
 
 برای فرمت‌بندی دقیق خروجی، از `printf` استفاده کنید (مشابه زبان C):
 
-```
+```bash
 awk '{ printf "%-10s %5d %8.2f\n", $1, $2, $3 }' data.txt
 ```
 
@@ -452,7 +452,7 @@ awk '{ printf "%-10s %5d %8.2f\n", $1, $2, $3 }' data.txt
 
 **مثال:**
 
-```
+```bash
 awk '{ printf "Name: %-15s Age: %3d City: %s\n", $1, $2, $3 }' data.txt
 ```
 
@@ -478,31 +478,31 @@ awk '{ printf "Name: %-15s Age: %3d City: %s\n", $1, $2, $3 }' data.txt
 
 1.  **پیدا کردن ۵ دستور پرکاربرد از تاریخچه:**
     
-    ```
+    ```bash
     history | awk '{ count[$2]++ } END { for (cmd in count) print count[cmd], cmd }' | sort -rn | head -5
     ```
     
 2.  **محاسبه‌ی مجموع اندازه‌ی فایل‌ها در دایرکتوری:**
     
-    ```
+    ```bash
     ls -l | awk '{ sum += $5 } END { print "Total size:", sum, "bytes" }'
     ```
     
 3.  **استخراج آدرس‌های IP از یک فایل لاگ:**
     
-    ```
+    ```bash
     awk '{ match($0, /[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/); if (RSTART) print substr($0, RSTART, RLENGTH) }' log.txt
     ```
     
 4.  **تبدیل فایل CSV به فرمت خاص:**
     
-    ```
+    ```bash
     awk -F ',' '{ printf "ID: %s, Name: %s, Age: %d\n", $1, $2, $3 }' data.csv
     ```
     
 5.  **استخراج خطاهای یک لاگ به همراه تاریخ و زمان:**
     
-    ```
+    ```bash
     awk '/ERROR/ { print $1, $2, $3, "ERROR occurred" }' log.txt
     ```
     
@@ -510,7 +510,7 @@ awk '{ printf "Name: %-15s Age: %3d City: %s\n", $1, $2, $3 }' data.txt
     
 6.  **گروه‌بندی و شمارش بر اساس یک ستون (مشابه GROUP BY در SQL):**
     
-    ```
+    ```bash
     awk -F ',' '{ count[$3]++ } END { for (city in count) print city, count[city] }' users.csv
     ```
     
@@ -518,19 +518,19 @@ awk '{ printf "Name: %-15s Age: %3d City: %s\n", $1, $2, $3 }' data.txt
     
 7.  **فیلتر کردن خطوطی که طول آن‌ها بیشتر از ۵۰ کاراکتر است:**
     
-    ```
+    ```bash
     awk 'length($0) > 50' file.txt
     ```
     
 8.  **پیدا کردن بزرگترین عدد در یک ستون:**
     
-    ```
+    ```bash
     awk '{ if ($1 > max) max = $1 } END { print "Max:", max }' numbers.txt
     ```
     
 9.  **تغییر جداکننده‌ی یک فایل CSV از کاما به تب:**
     
-    ```
+    ```bash
     awk 'BEGIN { FS = ","; OFS = "\t" } { $1 = $1; print }' data.csv > data.tsv
     ```
     
@@ -538,7 +538,7 @@ awk '{ printf "Name: %-15s Age: %3d City: %s\n", $1, $2, $3 }' data.txt
     
 10.  **استخراج فیلدهای ۱ و ۲ و ترکیب آن‌ها:**
      
-     ```
+     ```bash
      awk '{ print $1 "-" $2 }' data.txt
      ```
      

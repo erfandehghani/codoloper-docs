@@ -67,7 +67,7 @@ JavaScript
 
 JavaScript
 
-```
+```js
 const n = 0755; // 493
 const m = 0644; // 420
 ```

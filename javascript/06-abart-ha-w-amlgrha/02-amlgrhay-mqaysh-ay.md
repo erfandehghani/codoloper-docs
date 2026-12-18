@@ -19,7 +19,7 @@ order: 2
 
 JavaScript
 
-```
+```js
 const var1 = 3;
 const var2 = 4;
 ```

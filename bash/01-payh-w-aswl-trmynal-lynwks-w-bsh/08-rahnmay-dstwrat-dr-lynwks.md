@@ -19,7 +19,7 @@ order: 8
 
 **ساختار کلی:**
 
-```
+```bash
 man [section] command
 ```
 
@@ -71,7 +71,7 @@ man [section] command
 
 **مثال:** برای مشاهده‌ی مستندات فراخوانی سیستمی `write` (بخش ۲) در برابر دستور `write` (بخش ۱):
 
-```
+```bash
 man 2 write   # مستندات فراخوانی سیستمی write
 man 1 write   # مستندات دستور write (اگر وجود داشته باشد)
 ```
@@ -80,20 +80,20 @@ man 1 write   # مستندات دستور write (اگر وجود داشته با
 
 1.  **مشاهده‌ی راهنمای دستور `ls`:**
     
-    ```
+    ```bash
     man ls
     ```
     
 2.  **مشاهده‌ی راهنمای دستور `passwd` (دستور کاربری) و فایل `/etc/passwd`:**
     
-    ```
+    ```bash
     man passwd     # بخش ۱: دستور تغییر رمز عبور
     man 5 passwd   # بخش ۵: فرمت فایل /etc/passwd
     ```
     
 3.  **جستجوی عبارت در تمام صفحات man (با گزینه `-k`):**
     
-    ```
+    ```bash
     man -k password
     ```
     
@@ -101,7 +101,7 @@ man 1 write   # مستندات دستور write (اگر وجود داشته با
     
 4.  **جستجوی کلمه‌ی کلیدی در توضیحات (با گزینه `-f`):**
     
-    ```
+    ```bash
     man -f ls
     ```
     
@@ -116,7 +116,7 @@ man 1 write   # مستندات دستور write (اگر وجود داشته با
 
 **ساختار کلی:**
 
-```
+```bash
 info [command]
 ```
 
@@ -138,7 +138,7 @@ info [command]
 
 1.  **مشاهده‌ی مستندات Bash:**
     
-    ```
+    ```bash
     info bash
     ```
     
@@ -146,7 +146,7 @@ info [command]
     
 2.  **مشاهده‌ی مستندات Coreutils (دستورات پایه‌ی لینوکس):**
     
-    ```
+    ```bash
     info coreutils
     ```
     
@@ -161,7 +161,7 @@ info [command]
 
 **ساختار کلی:**
 
-```
+```bash
 help [built-in_command]
 ```
 
@@ -169,13 +169,13 @@ help [built-in_command]
 
 1.  **مشاهده‌ی راهنمای دستور توکار `cd`:**
     
-    ```
+    ```bash
     help cd
     ```
     
     خروجی:
     
-    ```
+    ```bash
     cd: cd [-L|[-P [-e]] [-@]] [dir]
         Change the shell working directory.
         ...
@@ -183,13 +183,13 @@ help [built-in_command]
     
 2.  **مشاهده‌ی راهنمای دستور توکار `echo` (در Bash):**
     
-    ```
+    ```bash
     help echo
     ```
     
 3.  **مشاهده‌ی لیست تمام دستورات توکار (با گزینه `-d`):**
     
-    ```
+    ```bash
     help -d
     ```
     
@@ -202,7 +202,7 @@ help [built-in_command]
 
 **ساختار کلی:**
 
-```
+```bash
 which [option] command...
 ```
 
@@ -214,21 +214,21 @@ which [option] command...
 
 1.  **پیدا کردن مسیر دستور `ls`:**
     
-    ```
+    ```bash
     which ls
     # خروجی: /usr/bin/ls
     ```
     
 2.  **پیدا کردن مسیر دستور `python`:**
     
-    ```
+    ```bash
     which python
     # خروجی: /usr/bin/python
     ```
     
 3.  **پیدا کردن مسیر چند دستور به‌صورت همزمان:**
     
-    ```
+    ```bash
     which ls cp mv
     # خروجی:
     # /usr/bin/ls
@@ -238,7 +238,7 @@ which [option] command...
     
 4.  **نمایش همه‌ی مسیرهای پیدا شده (در صورت وجود چند نسخه):**
     
-    ```
+    ```bash
     which -a python
     ```
     
@@ -249,7 +249,7 @@ which [option] command...
 
 دستور `which` فقط فایل‌های اجرایی را پیدا می‌کند و **آliases** (نام‌های مستعار) و **توکارهای (Built-ins) شل** را نادیده می‌گیرد. برای مثال:
 
-```
+```bash
 which cd
 # خروجی: (هیچ خروجی ندارد یا پیام خطا می‌دهد)
 ```
@@ -264,7 +264,7 @@ which cd
 
 **ساختار کلی:**
 
-```
+```bash
 whereis [option] command...
 ```
 
@@ -272,35 +272,35 @@ whereis [option] command...
 
 1.  **نمایش اطلاعات کامل درباره‌ی دستور `ls`:**
     
-    ```
+    ```bash
     whereis ls
     # خروجی: ls: /usr/bin/ls /usr/share/man/man1/ls.1.gz
     ```
     
 2.  **نمایش اطلاعات کامل درباره‌ی دستور `gcc`:**
     
-    ```
+    ```bash
     whereis gcc
     # خروجی: gcc: /usr/bin/gcc /usr/lib/gcc /usr/share/man/man1/gcc.1.gz
     ```
     
 3.  **جستجوی فقط فایل‌های باینری (با گزینه `-b`):**
     
-    ```
+    ```bash
     whereis -b ls
     # خروجی: ls: /usr/bin/ls
     ```
     
 4.  **جستجوی فقط صفحات man (با گزینه `-m`):**
     
-    ```
+    ```bash
     whereis -m ls
     # خروجی: ls: /usr/share/man/man1/ls.1.gz
     ```
     
 5.  **جستجوی فقط فایل‌های سورس (با گزینه `-s`):**
     
-    ```
+    ```bash
     whereis -s gcc
     # خروجی: (معمولاً خالی است مگر اینکه سورس کد در سیستم موجود باشد)
     ```
@@ -316,7 +316,7 @@ whereis [option] command...
 
 **ساختار کلی:**
 
-```
+```bash
 type [option] command...
 ```
 
@@ -324,35 +324,35 @@ type [option] command...
 
 1.  **تشخیص نوع دستور `cd`:**
     
-    ```
+    ```bash
     type cd
     # خروجی: cd is a shell builtin
     ```
     
 2.  **تشخیص نوع دستور `ls`**
     
-    ```
+    ```bash
     type ls
     # خروجی: ls is /usr/bin/ls
     ```
     
 3.  **تشخیص نوع یک Alias (اگر تعریف شده باشد):**
     
-    ```
+    ```bash
     type ll
     # خروجی: ll is aliased to `ls -alF'
     ```
     
 4.  **نمایش مسیر کامل یک دستور خارجی (با گزینه `-p`):**
     
-    ```
+    ```bash
     type -p ls
     # خروجی: /usr/bin/ls
     ```
     
 5.  **نمایش تعریف کامل یک Alias (با گزینه `-a`):**
     
-    ```
+    ```bash
     type -a ls
     # خروجی:
     # ls is aliased to `ls --color=auto'
@@ -361,7 +361,7 @@ type [option] command...
     
 6.  **نمایش فقط اطلاعات نوع (بدون توضیح اضافی) (با گزینه `-t`):**
     
-    ```
+    ```bash
     type -t cd
     # خروجی: builtin
     type -t ls
@@ -387,7 +387,7 @@ type [option] command...
 
 **ساختار کلی:**
 
-```
+```bash
 command -v command
 ```
 
@@ -395,7 +395,7 @@ command -v command
 
 1.  **نمایش مسیر دستور `ls` (نادیده گرفتن Aliases):**
     
-    ```
+    ```bash
     command -v ls
     # خروجی: /usr/bin/ls
     ```
@@ -404,7 +404,7 @@ command -v command
     
 2.  **نمایش اطلاعات دستور توکار `cd`:**
     
-    ```
+    ```bash
     command -v cd
     # خروجی: cd
     ```
@@ -413,7 +413,7 @@ command -v command
     
 3.  **استفاده در اسکریپت‌نویسی برای بررسی وجود یک دستور:**
     
-    ```
+    ```bash
     if command -v python3 &>/dev/null; then
         echo "Python 3 is installed"
     else
@@ -462,7 +462,7 @@ command -v command
 -   `which -a` تمام مسیرهای فایل‌های اجرایی را در `PATH` نشان می‌دهد (Aliases و توکارها را نادیده می‌گیرد)
     
 
-```
+```bash
 type -a ls
 # خروجی:
 # ls is aliased to `ls --color=auto'
@@ -470,7 +470,7 @@ type -a ls
 # ls is /bin/ls (اگر لینک سمبلیک وجود داشته باشد)
 ```
 
-```
+```bash
 which -a ls
 # خروجی:
 # /usr/bin/ls

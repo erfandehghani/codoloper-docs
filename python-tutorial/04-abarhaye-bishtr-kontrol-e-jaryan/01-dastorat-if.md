@@ -9,7 +9,7 @@ order: 1
 
 شاید شناخته‌شده‌ترین نوع دستور، دستور `if` باشد. به عنوان مثال:
 
-```
+```pycon
 >>> x = int(input("Please enter an integer: "))
 Please enter an integer: 42
 >>> if x < 0:

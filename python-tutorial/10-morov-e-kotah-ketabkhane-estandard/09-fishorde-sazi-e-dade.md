@@ -9,7 +9,7 @@ order: 9
 
 فرمت‌های رایج بایگانی و فشرده‌سازی داده مستقیماً توسط ماژول‌هایی شامل: `zlib`، `gzip`، `bz2`، `lzma`، `zipfile` و `tarfile` پشتیبانی می‌شوند.
 
-```
+```pycon
 >>> import zlib
 >>> s = b'witch which has which witches wrist watch'
 >>> len(s)

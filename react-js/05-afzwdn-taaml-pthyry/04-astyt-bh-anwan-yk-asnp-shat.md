@@ -26,7 +26,7 @@ order: 4
 
 به این نمونه فرم نگاه کنید:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Form() {
@@ -75,7 +75,7 @@ export default function Form() {
 
 فرض کنید کدی بنویسیم که با یک‌بار کلیک، تابع تغییر استیت را ۳ بار پشت سر هم صدا بزند تا به عدد شمارنده ۳ واحد اضافه کند:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Counter() {
@@ -111,7 +111,7 @@ export default function Counter() {
 
 برای درک راحت‌تر، هر زمان که می‌خواهید رفتار رویدادها را تحلیل کنید، مقدار فعلی استیت را به جای متغیر قرار دهید. در رندر اول، کد کلیک دکمه از نظر React این‌گونه دیده می‌شود:
 
-```
+```jsx
 <button onClick={() => {
   setNumber(0 + 1);
   setNumber(0 + 1);
@@ -125,7 +125,7 @@ export default function Counter() {
 
 بیایید یک چالش دیگر را بررسی کنیم. حدس بزنید با کلیک روی دکمه زیر، دستور `alert` چه عددی را نمایش می‌دهد؟
 
-```
+```js
 const [number, setNumber] = useState(0);
 
 // داخل دکمه:
@@ -139,7 +139,7 @@ onClick={() => {
 
 حالا اگر یک تایمر (`setTimeout`) روی آلرت بگذاریم تا ۳ ثانیه دیگر (یعنی قطعاً **بعد** از اینکه رندر بعدی انجام شد و عدد روی صفحه ۵ شد) اجرا شود چطور؟ آیا عدد ۰ را نشان می‌دهد یا ۵؟
 
-```
+```js
 onClick={() => {
   setNumber(number + 5);
   setTimeout(() => {
@@ -158,7 +158,7 @@ onClick={() => {
 
 این رفتار ثابت و قفل‌شدگی استیت در طول یک رندر، یک مزیت بزرگ برای ایمن‌سازی کدهای شماست. فرم زیر را در نظر بگیرید که یک پیام را با تأخیر ۵ ثانیه‌ای ارسال می‌کند:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Form() {

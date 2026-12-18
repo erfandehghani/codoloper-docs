@@ -23,7 +23,7 @@ propNameOrNumber in objectName
 
 مثال‌های زیر چند نمونه از کاربردهای عملگر `in` را نشان می‌دهند:
 
-```
+```js
 // کار با آرایه‌ها
 const trees = ["redwood", "bay", "cedar", "oak", "maple"];
 0 in trees;        // مقدار true برمی‌گرداند
@@ -61,7 +61,7 @@ object instanceof objectType
 
 برای نمونه، کد زیر از عملگر `instanceof` استفاده می‌کند تا ببیند آیا `obj` یک شیء از نوع `Map` هست یا نه. از آنجا که `obj` یک شیء `Map` است، دستورات داخل بلوک `if` اجرا می‌شوند:
 
-```
+```js
 const obj = new Map();
 
 if (obj instanceof Map) {

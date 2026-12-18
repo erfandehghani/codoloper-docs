@@ -26,7 +26,7 @@ order: 1
 
 بیا با هم یک مثال واقعی را ببینیم که دقیقاً همین کار را انجام می‌دهد. این کد امکان ساخت یک ایتریتورِ بازه (Range Iterator) را فراهم می‌کند؛ ابزاری که توالی از اعداد صحیح را از نقطه شروع (`start` - شامل خود عدد) تا نقطه پایان (`end` - بدون شامل شدن خود عدد) و با گام‌های مشخص (`step`) تعریف می‌کند. مقدار بازگشتی نهایی آن، تعداد دفعاتی است که تکرار انجام شده و این آمار توسط متغیر `iterationCount` ردیابی می‌شود:
 
-```
+```js
 function makeRangeIterator(start = 0, end = Infinity, step = 1) {
   let nextIndex = start;
   let iterationCount = 0;
@@ -49,7 +49,7 @@ function makeRangeIterator(start = 0, end = Infinity, step = 1) {
 
 حالا نحوه استفاده از این ایتریتور به شکل زیر خواهد بود:
 
-```
+```js
 // ساخت یک ایتریتور از ۱ تا ۱۰ با گام‌های ۲ تایی
 const iter = makeRangeIterator(1, 10, 2);
 let result = iter.next();

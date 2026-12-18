@@ -13,7 +13,7 @@ order: 7
 
 به عنوان مثال:
 
-```
+```js
 console.log("my " + "string"); // عبارت "my string" را در کنسول لاگ می‌کند.
 ```
 
@@ -21,7 +21,7 @@ console.log("my " + "string"); // عبارت "my string" را در کنسول ل
 
 به عنوان مثال:
 
-```
+```js
 let myString = "alpha";
 myString += "bet"; // به مقدار "alphabet" ارزیابی می‌شود و این مقدار را به متغیر myString اختصاص می‌دهد.
 ```

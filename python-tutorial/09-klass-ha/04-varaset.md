@@ -9,7 +9,7 @@ order: 4
 
 البته، یک ویژگی زبان بدون پشتیبانی از وارثت ارزش نام «کلاس» را نخواهد داشت. نحو تعریف کلاس مشتق‌شده به این شکل است:
 
-```
+```python
 class DerivedClassName(BaseClassName):
     
     .
@@ -19,7 +19,7 @@ class DerivedClassName(BaseClassName):
 
 نام `BaseClassName` باید در فضای نامی تعریف شده باشد که از دامنه حاوی تعریف کلاس مشتق‌شده در دسترس است. به جای نام کلاس پایه، عبارات دلخواه دیگر نیز مجاز هستند. این می‌تواند مفید باشد، مثلاً وقتی کلاس پایه در ماژول دیگری تعریف شده باشد:
 
-```
+```python
 class DerivedClassName(modname.BaseClassName):
 ```
 
@@ -40,7 +40,7 @@ class DerivedClassName(modname.BaseClassName):
 
 پایتون از شکلی از وارثت چندگانه نیز پشتیبانی می‌کند. تعریف کلاس با کلاس‌های پایه متعدد به این شکل است:
 
-```
+```python
 class DerivedClassName(Base1, Base2, Base3):
     
     .

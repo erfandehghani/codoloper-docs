@@ -38,7 +38,7 @@ pnpm install -D babel-plugin-react-compiler@latest
 
 فایل `babel.config.js` خود را ایجاد یا به‌روزرسانی کنید:
 
-```
+```js
 module.exports = {
   plugins: [
     'babel-plugin-react-compiler', // حتماً باید اولین گزینه باشد!
@@ -57,7 +57,7 @@ npm install -D @rolldown/plugin-babel
 
 سپس فایل تنظیمات `vite.config.js` را به شکل زیر پیکربندی کنید:
 
-```
+```js
 // vite.config.js
 import { defineConfig } from 'vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
@@ -75,7 +75,7 @@ export default defineConfig({
 
 *نکته برای نسخه‌های قدیمی‌تر:* در نسخه 6 پلاگین، امکان نوشتن کدهای بابل به صورت داخلی (Inline) حذف شده است. اگر از نسخه‌های قدیمی‌تر استفاده می‌کنید، باید بابل را به این شکل به آرگومان تابع `react()` پاس دهید:
 
-```
+```js
 // مخصوص نسخه‌های قدیمی‌تر vitejs/plugin-react@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -95,7 +95,7 @@ export default defineConfig({
 
 پکیج `vite-plugin-babel` را نصب کرده و تنظیمات زیر را اعمال کنید:
 
-```
+```js
 // vite.config.js
 import { defineConfig } from "vite";
 import babel from "vite-plugin-babel";
@@ -159,7 +159,7 @@ npm install -D eslint-plugin-react-hooks@latest
 
 اگر کدهای نهایی کامپایل شده پروژه خود را باز کنید، متوجه خواهید شد که کامپایلر کدی شبیه به ساختار زیر را (که حاوی کدهای مدیریت حافظه پنهان و کش به کمک تابع `_c` از پکیج `react/compiler-runtime` است) به خروجی شما تزریق کرده است:
 
-```
+```jsx
 import { c as _c } from "react/compiler-runtime";
 export default function MyApp() {
   const $ = _c(1);
@@ -178,7 +178,7 @@ export default function MyApp() {
 
 اگر پس از فعال‌سازی کامپایلر، متوجه شدید که کامپوننت خاصی رفتار عجیبی نشان می‌دهد یا دچار مشکل شده است، نیاز نیست کل کامپایلر را غیرفعال کنید. شما می‌توانید با استفاده از دستور متنی **`"use no memo"`** در بالاترین خط آن کامپوننت، آن را به طور موقت از چرخه بهینه‌سازی کامپایلر خارج کنید:
 
-```
+```js
 function ProblematicComponent() {
   "use no memo"; // کامپایلر این کامپوننت را نادیده می‌گیرد
   

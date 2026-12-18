@@ -17,7 +17,7 @@ order: 8
 
 در این روش، شما از `import()` به عنوان یک **تابع** استفاده می‌کنید و آدرس ماژول را به عنوان پارامتر به آن می‌دهید. از آنجا که لود شدن فایل زمان‌بر است، این تابع یک **پرامیس (Promise)** برمی‌گرداند. این پرامیس در صورت موفقیت، یک «شیء ماژول» (Module Object) شامل تمام خروجی‌های آن فایل را در اختیارتان می‌گذارد:
 
-```
+```js
 import("./modules/myModule.js").then((module) => {
   // اینجا کارهایی که می‌خواهی با ماژول انجام بدهی را می‌نویسی
 });
@@ -31,13 +31,13 @@ import("./modules/myModule.js").then((module) => {
 
 برای این کار در فایل `main.js` ابتدا دکمه‌ها را می‌گیریم:
 
-```
+```js
 const squareBtn = document.querySelector(".square");
 ```
 
 سپس یک گوش‌به‌زنگ (Event Listener) روی دکمه می‌گذاریم تا با کلیک کاربر، فایل مربوطه لود شود:
 
-```
+```js
 squareBtn.addEventListener("click", () => {
   // بارگذاری دینامیک فایل square.js با کلیک کاربر
   import("./modules/square.js").then((Module) => {
@@ -62,7 +62,7 @@ squareBtn.addEventListener("click", () => {
 
 یکی از بزرگ‌ترین فواید `import()` دینامیک این است که **در همه‌جا (حتی اسکریپت‌های معمولی)** کار می‌کند! یعنی اگر یک تگ `<script>` قدیمی در HTML دارید که ویژگی `type="module"` ندارد، کماکان می‌توانید کدهای ماژولار خود را به صورت دینامیک درون آن لود و استفاده کنید:
 
-```
+```js
 <script>
   // این یک اسکریپت معمولی است، اما به راحتی ماژول را لود می‌کند!
   import("./modules/square.js").then((module) => {
@@ -84,7 +84,7 @@ squareBtn.addEventListener("click", () => {
 
 فرض کنید پالت رنگی خود را در یک فایل جداگانه به نام `colors.json` ذخیره کرده‌ایم:
 
-```
+```js
 {
   "yellow": "#F4D03F",
   "green": "#52BE80",
@@ -95,7 +95,7 @@ squareBtn.addEventListener("click", () => {
 
 حالا یک ماژول به نام `getColors.js` می‌سازیم تا با یک درخواست `fetch` این فایل را لود کند و داده‌ها را برگرداند:
 
-```
+```js
 /* modules/getColors.js */
 
 // ارسال درخواست برای گرفتن فایل json
@@ -109,7 +109,7 @@ export default await colors;
 
 حالا در فایل `main.js` خیلی راحت و بدون درگیر شدن با کدهای ناهمگام، پالت رنگی را وارد و استفاده می‌کنیم:
 
-```
+```js
 import colors from "./modules/getColors.js";
 import { Canvas } from "./modules/canvas.js";
 

@@ -11,7 +11,7 @@ order: 4
 
 کد زیر نشان می‌دهد چگونه ماژول سطح بالای `threading` می‌تواند وظایف را در پس‌زمینه اجرا کند در حالی که برنامه اصلی به اجرا ادامه می‌دهد:
 
-```
+```python
 import threading, zipfile
 
 class AsyncZip(threading.Thread):

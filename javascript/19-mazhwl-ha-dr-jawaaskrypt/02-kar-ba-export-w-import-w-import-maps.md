@@ -17,7 +17,7 @@ order: 2
 
 ساده‌ترین راه این است که کلمه `export` را دقیقاً قبل از تعریف متغیر یا تابع قرار دهید:
 
-```
+```js
 export const name = "square";
 
 export function draw(ctx, length, x, y, color) {
@@ -33,7 +33,7 @@ export function draw(ctx, length, x, y, color) {
 
 یک روش تمیزتر و راحت‌تر این است که تمام کدهای خود را بنویسید و در آخرین خط فایل، همه مواردی را که می‌خواهید صادر شوند، داخل یک آکولاد `{}` قرار دهید:
 
-```
+```js
 export { name, draw, reportArea, reportPerimeter };
 ```
 
@@ -41,7 +41,7 @@ export { name, draw, reportArea, reportPerimeter };
 
 حالا که قابلیت‌ها را صادر کردیم، چطور در فایل اصلی (مثلاً `main.js`) از آن‌ها استفاده کنیم؟ با استفاده از دستور `import`:
 
-```
+```js
 import { name, draw, reportArea, reportPerimeter } from "./modules/square.js";
 ```
 
@@ -62,7 +62,7 @@ import { name, draw, reportArea, reportPerimeter } from "./modules/square.js";
 
 به محض اینکه دستور `import` را بنویسید، آن توابع درست مثل توابع محلی همان فایل در دسترس هستند:
 
-```
+```js
 const myCanvas = create("myCanvas", document.body, 480, 320);
 const reportList = createReportList(myCanvas.id);
 
@@ -78,7 +78,7 @@ reportPerimeter(square.length, reportList);
 
 در حالت عادی، مرورگرها برای آدرس‌دهی ماژول‌ها به مسیرهای دقیق یا URLهای کامل نیاز دارند:
 
-```
+```js
 import { name as circleName } from "https://example.com/shapes/circle.js";
 import { name as squareName, draw } from "./shapes/square.js";
 ```
@@ -91,7 +91,7 @@ import { name as squareName, draw } from "./shapes/square.js";
 
 این نقشه با استفاده از یک تگ `<script type="importmap">` در فایل HTML تعریف می‌شود:
 
-```
+```js
 <script type="importmap">
   {
     "imports": {
@@ -110,7 +110,7 @@ import { name as squareName, draw } from "./shapes/square.js";
 
 حالا در کدهای جاوااسکریپت، به جای نوشتن مسیرهای طولانی، از کلمات کلیدی نقشه استفاده می‌کنیم:
 
-```
+```js
 // استفاده از نام لخت (Bare Name) به لطف نقشه بالا
 import { name as squareName, draw } from "square";
 
@@ -123,7 +123,7 @@ import fp from "lodash/fp.js";
 
 برای اینکه مطمئن شوید مرورگر کاربر از Import Maps پشتیبانی می‌کند، می‌توانید از کد زیر استفاده کنید:
 
-```
+```js
 if (HTMLScriptElement.supports?.("importmap")) {
   console.log("تبریک! مرورگر از Import Maps پشتیبانی می‌کند.");
 }
@@ -137,7 +137,7 @@ if (HTMLScriptElement.supports?.("importmap")) {
 
 اگر در کدهای خود از یک سرویس آنلاین (مثل unpkg) استفاده کرده‌اید، اما حالا می‌خواهید در زمان آفلاین بودن یا برای امنیت بیشتر، از فایل‌های محلی خودتان (`node_modules`) استفاده کنید، نیازی نیست تک‌تک فایل‌های جاوااسکریپت را ویرایش کنید؛ فقط نقشه را تغییر دهید:
 
-```
+```js
 {
   "imports": {
     "https://www.unpkg.com/moment/": "/node_modules/moment/"
@@ -149,7 +149,7 @@ if (HTMLScriptElement.supports?.("importmap")) {
 
 فرض کنید یک پروژه بزرگ دارید که در یک بخش آن نیاز به نسخه قدیمی یک کتابخانه دارید و در بخشی دیگر نسخه جدید! با استفاده از کلید `scopes` در نقشه، می‌توانید بگویید: «اگر فایلی که در پوشه X قرار دارد این ماژول را خواست، نسخه ۱ را به او بده، و اگر فایلی در پوشه Y خواست، نسخه ۲ را!»
 
-```
+```js
 {
   "imports": {
     "cool-module": "/node_modules/cool-module/version-2.js"
@@ -168,7 +168,7 @@ if (HTMLScriptElement.supports?.("importmap")) {
 
 با Import Maps، کدهای شما همیشه یک نام ثابت را صدا می‌زنند و شما **فقط و فقط نقشه را آپدیت می‌کنید**:
 
-```
+```js
 {
   "imports": {
     "main_script": "/node/srcs/application-fg7744e1b.js",

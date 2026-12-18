@@ -22,7 +22,7 @@ order: 1
 
 بیا یک مثال عینی را با استفاده از یک استریم خواندنی (Readable Stream) بررسی کنیم:
 
-```
+```js
 const stream = new ReadableStream({
   start(controller) {
     controller.enqueue("a");
@@ -65,7 +65,7 @@ readUntil(stream, "b").then(() => {
 
 اگر فراخوانیِ `reader.read()` با خطا مواجه شود چه اتفاقی می‌افتد؟ در این صورت، اجرای تابع `readUntil` فوراً متوقف می‌شود و کد ما هرگز به خطِ `reader.releaseLock()` نمی‌رسد. می‌توانیم این مشکل را با ساختار `try...finally` حل کنیم:
 
-```
+```js
 async function readUntil(stream, text) {
   const reader = stream.getReader();
   try {
@@ -91,7 +91,7 @@ async function readUntil(stream, text) {
 
 اگر دو Reader روی دو استریم مختلف داشته باشیم، باید یادمان بماند که هر دوی آن‌ها را آزاد کنیم. یک تلاش محترمانه برای انجام این کار می‌تواند به این صورت باشد:
 
-```
+```js
 const reader1 = stream1.getReader();
 const reader2 = stream2.getReader();
 try {
@@ -104,7 +104,7 @@ try {
 
 اما این روش دردسرهای جدیدی در مدیریت خطا ایجاد می‌کند! اگر روندِ `stream2.getReader()` خطا پرتاب کند، `reader1` هرگز آزاد نمی‌شود. یا اگر فرآیندِ `reader1.releaseLock()` با خطا مواجه شود، خط دوم یعنی `reader2` آزاد نخواهد شد. این یعنی برای امنیت کامل، مجبوریم هر جفتِ «گرفتن و آزاد کردن منبع» را در یک `try...finally` تودرتوی مجزا قرار دهیم:
 
-```
+```js
 const reader1 = stream1.getReader();
 try {
   const reader2 = stream2.getReader();

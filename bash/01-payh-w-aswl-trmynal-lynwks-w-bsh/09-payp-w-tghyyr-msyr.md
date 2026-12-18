@@ -25,7 +25,7 @@ order: 9
 
 برای درک بهتر، این دستور را در نظر بگیرید:
 
-```
+```bash
 ls /exists /not-exists
 ```
 
@@ -44,7 +44,7 @@ ls /exists /not-exists
 
 **ساختار کلی:**
 
-```
+```bash
 command1 | command2
 ```
 
@@ -52,7 +52,7 @@ command1 | command2
 
 1.  **فیلتر کردن خروجی `ls` با `grep`:**
     
-    ```
+    ```bash
     ls -la | grep ".txt"
     ```
     
@@ -60,7 +60,7 @@ command1 | command2
     
 2.  **شمارش تعداد فایل‌های یک دایرکتوری:**
     
-    ```
+    ```bash
     ls -1 | wc -l
     ```
     
@@ -68,13 +68,13 @@ command1 | command2
     
 3.  **نمایش ۵ دستور پرکاربرد اخیر از تاریخچه:**
     
-    ```
+    ```bash
     history | tail -5
     ```
     
 4.  **چندین Pipe پشت سر هم (زنجیره‌ای):**
     
-    ```
+    ```bash
     ps aux | grep "nginx" | grep -v "grep" | wc -l
     ```
     
@@ -88,7 +88,7 @@ command1 | command2
         
 5.  **مرتب‌سازی و مشاهده‌ی صفحه‌به‌صفحه:**
     
-    ```
+    ```bash
     cat bigfile.txt | sort | uniq | less
     ```
     
@@ -111,7 +111,7 @@ command1 | command2
 
 **ساختار کلی:**
 
-```
+```bash
 command > output.txt
 ```
 
@@ -119,7 +119,7 @@ command > output.txt
 
 1.  **ذخیره‌ی خروجی `ls` در یک فایل:**
     
-    ```
+    ```bash
     ls -la > filelist.txt
     ```
     
@@ -127,13 +127,13 @@ command > output.txt
     
 2.  **ذخیره‌ی پیام `echo` در یک فایل:**
     
-    ```
+    ```bash
     echo "Hello World" > message.txt
     ```
     
 3.  **ذخیره‌ی فقط `stdout` (و نه `stderr`):**
     
-    ```
+    ```bash
     ls /exists /not-exists > output.txt
     ```
     
@@ -150,7 +150,7 @@ command > output.txt
 
 **ساختار کلی:**
 
-```
+```bash
 command >> output.txt
 ```
 
@@ -158,13 +158,13 @@ command >> output.txt
 
 1.  **افزودن یک خط به انتهای فایل:**
     
-    ```
+    ```bash
     echo "New line" >> log.txt
     ```
     
 2.  **افزودن خروجی چند دستور به یک فایل:**
     
-    ```
+    ```bash
     date >> log.txt
     echo "Backup completed" >> log.txt
     ls -la >> log.txt
@@ -181,7 +181,7 @@ command >> output.txt
 
 **ساختار کلی:**
 
-```
+```bash
 command < input.txt
 ```
 
@@ -189,7 +189,7 @@ command < input.txt
 
 1.  **ارسال محتوای یک فایل به `grep`:**
     
-    ```
+    ```bash
     grep "error" < log.txt
     ```
     
@@ -197,7 +197,7 @@ command < input.txt
     
 2.  **شمارش خطوط یک فایل با `wc`:**
     
-    ```
+    ```bash
     wc -l < myfile.txt
     ```
     
@@ -205,13 +205,13 @@ command < input.txt
     
 3.  **استفاده از `sort` با ورودی از فایل:**
     
-    ```
+    ```bash
     sort < unsorted.txt
     ```
     
 4.  **استفاده در اسکریپت‌نویسی برای خواندن فایل:**
     
-    ```
+    ```bash
     while read line; do
         echo "Line: $line"
     done < data.txt
@@ -228,7 +228,7 @@ command < input.txt
 
 **ساختار کلی:**
 
-```
+```bash
 command 2> error.log
 ```
 
@@ -236,7 +236,7 @@ command 2> error.log
 
 1.  **ذخیره‌ی خطاها در یک فایل (و نمایش خروجی عادی روی صفحه):**
     
-    ```
+    ```bash
     ls /exists /not-exists 2> errors.txt
     ```
     
@@ -246,7 +246,7 @@ command 2> error.log
         
 2.  **ذخیره‌ی خطاها و نادیده گرفتن آن‌ها (ارسال به `/dev/null`):**
     
-    ```
+    ```bash
     find / -name "myfile" 2> /dev/null
     ```
     
@@ -254,7 +254,7 @@ command 2> error.log
     
 3.  **افزودن خطاها به انتهای یک فایل (با `2>>`):**
     
-    ```
+    ```bash
     command 2>> error.log
     ```
     
@@ -267,7 +267,7 @@ command 2> error.log
 
 ### ۱. ارسال stdout و stderr به دو فایل جداگانه
 
-```
+```bash
 command > output.txt 2> error.txt
 ```
 
@@ -275,7 +275,7 @@ command > output.txt 2> error.txt
 
 -   **روش اول (با `2>&1`):**
     
-    ```
+    ```bash
     command > output.txt 2>&1
     ```
     
@@ -283,7 +283,7 @@ command > output.txt 2> error.txt
     
 -   **روش دوم (با `&>` که مختصرتر است):**
     
-    ```
+    ```bash
     command &> output.txt
     ```
     
@@ -291,7 +291,7 @@ command > output.txt 2> error.txt
     
 -   **روش سوم (افزودن به فایل با `&>>`):**
     
-    ```
+    ```bash
     command &>> output.txt
     ```
     
@@ -300,7 +300,7 @@ command > output.txt 2> error.txt
 
 برای این‌که `stderr` نیز در یک لوله (Pipe) قرار گیرد، ابتدا باید آن را به `stdout` هدایت کنید:
 
-```
+```bash
 command 2>&1 | grep "error"
 ```
 
@@ -308,19 +308,19 @@ command 2>&1 | grep "error"
 
 1.  **اجرای یک اسکریپت و ذخیره‌ی همه‌ی خروجی‌ها در یک فایل:**
     
-    ```
+    ```bash
     ./myscript.sh > script.log 2>&1
     ```
     
 2.  **اجرای یک دستور و دیدن خطاها همراه با خروجی عادی در یک `less`:**
     
-    ```
+    ```bash
     make 2>&1 | less
     ```
     
 3.  **اجرای دستور و ارسال خروجی عادی به یک فایل و خطاها به فایل دیگر:**
     
-    ```
+    ```bash
     find / -name "*.conf" > found.txt 2> errors.txt
     ```
     
@@ -335,7 +335,7 @@ command 2>&1 | grep "error"
 
 **ساختار کلی:**
 
-```
+```bash
 command | tee [option] [file...]
 ```
 
@@ -343,7 +343,7 @@ command | tee [option] [file...]
 
 1.  **نمایش خروجی `ls` روی صفحه و ذخیره‌ی آن در فایل:**
     
-    ```
+    ```bash
     ls -la | tee filelist.txt
     ```
     
@@ -351,7 +351,7 @@ command | tee [option] [file...]
     
 2.  **افزودن به یک فایل (با گزینه `-a` برای Append):**
     
-    ```
+    ```bash
     echo "New log entry" | tee -a log.txt
     ```
     
@@ -359,7 +359,7 @@ command | tee [option] [file...]
     
 3.  **نوشتن در چند فایل به‌طور همزمان:**
     
-    ```
+    ```bash
     ls -la | tee file1.txt file2.txt file3.txt
     ```
     
@@ -367,7 +367,7 @@ command | tee [option] [file...]
     
 4.  **استفاده با `sudo` برای نوشتن در فایل‌های محافظت‌شده:**
     
-    ```
+    ```bash
     echo "new config" | sudo tee /etc/myapp/config.conf
     ```
     
@@ -375,13 +375,13 @@ command | tee [option] [file...]
     
 5.  **ذخیره‌ی خروجی و خطاها با استفاده از `tee`:**
     
-    ```
+    ```bash
     command 2>&1 | tee output.log
     ```
     
 6.  **ذخیره‌ی خروجی در یک فایل و ارسال به دستور بعدی (Pipeline):**
     
-    ```
+    ```bash
     dmesg | tee kernel.log | grep "error"
     ```
     
@@ -409,7 +409,7 @@ command | tee [option] [file...]
 
 هنگام ترکیب چند عملگر، **ترتیب آن‌ها مهم است**. برای مثال:
 
-```
+```bash
 command > output.txt 2>&1
 ```
 
@@ -417,7 +417,7 @@ command > output.txt 2>&1
 
 اگر ترتیب را عوض کنید:
 
-```
+```bash
 command 2>&1 > output.txt
 ```
 

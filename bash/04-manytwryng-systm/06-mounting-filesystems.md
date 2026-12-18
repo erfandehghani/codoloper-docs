@@ -13,7 +13,7 @@ order: 6
 
 دستور `mount` وظیفه متصل کردن یک سیستم‌فایل را به یک دایرکتوری خاص (نقطه مونت) در درخت فایل‌های سیستم بر عهده دارد. شکل استاندارد این دستور به صورت زیر است:
 
-```
+```bash
 mount -t type device dir
 ```
 
@@ -23,19 +23,19 @@ mount -t type device dir
 
 اتصال یک پارتیشن با سیستم‌فایل `ext4` به دایرکتوری `/mnt/data`:
 
-```
+```bash
 sudo mount -t ext4 /dev/sdb1 /mnt/data
 ```
 
 اگر دستور `mount` تنها با یک دایرکتوری یا دستگاه اجرا شود، به دنبال یک نقطه‌مونت یا دستگاه در فایل `/etc/fstab` می‌گردد:
 
-```
+```bash
 mount /mnt/data
 ```
 
 مشاهده لیست سیستم‌فایل‌های مونت‌شده:
 
-```
+```bash
 mount
 ```
 
@@ -55,7 +55,7 @@ mount
 
 دستور `umount` سیستم‌فایل‌های مشخص‌شده را از درخت فایل‌های سیستم جدا می‌کند. یک سیستم‌فایل را می‌توان با ذکر دایرکتوری محل اتصال آن یا دستگاه مربوطه مشخص کرد، اما استفاده از دایرکتوری نقطه‌مونت روش توصیه‌شده است.
 
-```
+```bash
 umount {directory|device}
 ```
 
@@ -75,19 +75,19 @@ umount {directory|device}
 
 قطع اتصال سیستم‌فایل مونت‌شده روی `/mnt/data`:
 
-```
+```bash
 sudo umount /mnt/data
 ```
 
 قطع اتصال اجباری یک اشتراک NFS که پاسخ نمی‌دهد:
 
-```
+```bash
 sudo umount -f /mnt/nfs
 ```
 
 قطع اتصال تنبل برای سیستمی که در حال خاموش شدن است:
 
-```
+```bash
 sudo umount -l /mnt/remote_share
 ```
 
@@ -99,7 +99,7 @@ sudo umount -l /mnt/remote_share
 
 ### ساختار فیلدهای `fstab`
 
-```
+```bash
 <device>  <mountpoint>  <fstype>  <options>  <dump>  <pass>
 ```
 
@@ -114,7 +114,7 @@ sudo umount -l /mnt/remote_share
 
 **یک مثال کامل از یک خط `fstab`**:
 
-```
+```bash
 LABEL=t-home2   /home      ext4    defaults,auto_da_alloc      0  2
 ```
 
@@ -134,13 +134,13 @@ LABEL=t-home2   /home      ext4    defaults,auto_da_alloc      0  2
 
 پس از ویرایش فایل `/etc/fstab`، برای اعمال تغییرات و اطمینان از صحت آن، از دستور زیر استفاده می‌شود:
 
-```
+```bash
 sudo mount -a
 ```
 
 اگر خطایی وجود نداشته باشد، سیستم‌فایل‌های جدید بدون نیاز به راه‌اندازی مجدد، مونت می‌شوند. در سیستم‌های مبتنی بر `systemd`، پس از تغییر `fstab`، بهتر است دستور زیر اجرا شود تا واحدهای سیستمی به‌روز شوند:
 
-```
+```bash
 sudo systemctl daemon-reload
 ```
 

@@ -22,13 +22,13 @@ order: 4
 
 bash
 
-```
+```bash
 $ go build -gcflags=all="-N -l"
 ```
 
 💡 به‌عنوان بخشی از تلاش برای بهبود، Go 1.10 یک فلگ جدید کامپایلر با نام `-dwarflocationlists` معرفی کرد. این فلگ باعث می‌شود کامپایلر location listهایی اضافه کند که به دیباگرها در کار با binaryهای بهینه‌شده کمک می‌کند. دستور زیر یک package را با بهینه‌سازی‌ها اما همراه با DWARF location listها build می‌کند:
 
-```
+```bash
 $ go build -gcflags="-dwarflocationlists=true"
 ```
 

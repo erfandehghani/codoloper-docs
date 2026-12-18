@@ -20,7 +20,7 @@ order: 9
 
 ۱. **در خط فرمان درون دایرکتوری `hello`، دستور `go build` را برای کامپایل کد به یک فایل اجرایی اجرا کنید:**
 
-```
+```bash
 $ go build
 ```
 
@@ -30,14 +30,14 @@ $ go build
 
 -   **در لینوکس یا مک:**
     
-    ```
+    ```bash
     $ ./hello
     map[Darrin:Great to see you, Darrin! Gladys:Hail, Gladys! Well met! Samantha:Hail, Samantha! Well met!]
     ```
     
 -   **در ویندوز:**
     
-    ```
+    ```bash
     $ hello.exe
     map[Darrin:Great to see you, Darrin! Gladys:Hail, Gladys! Well met! Samantha:Hail, Samantha! Well met!]
     ```
@@ -51,7 +51,7 @@ $ go build
 
 می‌توانید با اجرای دستور `go list` مسیر نصب را پیدا کنید، مانند مثال زیر:
 
-```
+```bash
 $ go list -f '{{.Target}}'
 ```
 
@@ -63,32 +63,32 @@ $ go list -f '{{.Target}}'
 
 -   **در لینوکس یا مک، دستور زیر را اجرا کنید:**
     
-    ```
+    ```bash
     $ export PATH=$PATH:/path/to/your/install/directory
     ```
     
 -   **در ویندوز، دستور زیر را اجرا کنید:**
     
-    ```
+    ```bash
     $ set PATH=%PATH%;C:\path\to\your\install\directory
     ```
     
 
 به عنوان یک روش جایگزین، اگر از قبل دایرکتوری مانند `HOME/bin$` در مسیر شل خود دارید و می‌خواهید برنامه‌های گو در آنجا نصب شوند، می‌توانید با تنظیم متغیر `GOBIN` با استفاده از دستور `go env` مسیر نصب را تغییر دهید:
 
-```
+```bash
 $ go env -w GOBIN=/path/to/your/bin
 ```
 
 یا در ویندوز:
 
-```
+```bash
 $ go env -w GOBIN=C:\path\to\your\bin
 ```
 
 ۵. **پس از به‌روزرسانی مسیر شل (PATH)، دستور `go install` را برای کامپایل و نصب پکیج اجرا کنید:**
 
-```
+```bash
 $ go install
 ```
 
@@ -96,7 +96,7 @@ $ go install
 
 برای اینکه این کار جالب‌تر شود، یک ترمینال جدید باز کرده و دستور اجرایی `hello` را در یک دایرکتوری دیگر اجرا کنید:
 
-```
+```bash
 $ hello
 map[Darrin:Hail, Darrin! Well met! Gladys:Great to see you, Gladys! Samantha:Hail, Samantha! Well met!]
 ```

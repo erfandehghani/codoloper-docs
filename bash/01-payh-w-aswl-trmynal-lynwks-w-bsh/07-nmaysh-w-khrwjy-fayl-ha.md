@@ -17,7 +17,7 @@ order: 7
 
 **ساختار کلی:**
 
-```
+```bash
 cat [option] [file...]
 ```
 
@@ -25,7 +25,7 @@ cat [option] [file...]
 
 1.  **مشاهده محتوای یک فایل:**
     
-    ```
+    ```bash
     cat myfile.txt
     ```
     
@@ -33,7 +33,7 @@ cat [option] [file...]
     
 2.  **مشاهده محتوای چند فایل به‌صورت پشت سر هم:**
     
-    ```
+    ```bash
     cat file1.txt file2.txt file3.txt
     ```
     
@@ -41,7 +41,7 @@ cat [option] [file...]
     
 3.  **ایجاد یک فایل جدید (با استفاده از ورودی استاندارد):**
     
-    ```
+    ```bash
     cat > newfile.txt
     ```
     
@@ -49,7 +49,7 @@ cat [option] [file...]
     
 4.  **چسباندن محتوای دو فایل به یک فایل جدید:**
     
-    ```
+    ```bash
     cat file1.txt file2.txt > combined.txt
     ```
     
@@ -57,7 +57,7 @@ cat [option] [file...]
     
 5.  **افزودن محتوای یک فایل به انتهای فایل دیگر (Append):**
     
-    ```
+    ```bash
     cat file2.txt >> file1.txt
     ```
     
@@ -65,7 +65,7 @@ cat [option] [file...]
     
 6.  **شماره‌گذاری خطوط (با گزینه `-n`):**
     
-    ```
+    ```bash
     cat -n myfile.txt
     ```
     
@@ -73,7 +73,7 @@ cat [option] [file...]
     
 7.  **نمایش خطوط غیرقابل چاپ با نشانه‌های خاص (با گزینه `-A`):**
     
-    ```
+    ```bash
     cat -A myfile.txt
     ```
     
@@ -81,7 +81,7 @@ cat [option] [file...]
     
 8.  **فشرده‌سازی خطوط خالی تکراری (با گزینه `-s`):**
     
-    ```
+    ```bash
     cat -s myfile.txt
     ```
     
@@ -98,7 +98,7 @@ cat [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 less [option] [file]
 ```
 
@@ -125,7 +125,7 @@ less [option] [file]
 
 1.  **شماره‌گذاری خطوط (با گزینه `-N`):**
     
-    ```
+    ```bash
     less -N myfile.txt
     ```
     
@@ -133,7 +133,7 @@ less [option] [file]
     
 2.  **نمایش بدون قطع خطوط طولانی (با گزینه `-S`):**
     
-    ```
+    ```bash
     less -S myfile.txt
     ```
     
@@ -141,7 +141,7 @@ less [option] [file]
     
 3.  **مشاهده‌ی ورودی لوله‌شده (Pipe):**
     
-    ```
+    ```bash
     dmesg | less
     ```
     
@@ -149,7 +149,7 @@ less [option] [file]
     
 4.  **دنبال کردن فایل در حال رشد (مانند `tail -f` اما با قابلیت اسکرول):**
     
-    ```
+    ```bash
     less +F myfile.txt
     ```
     
@@ -164,7 +164,7 @@ less [option] [file]
 
 **ساختار کلی:**
 
-```
+```bash
 more [option] [file]
 ```
 
@@ -182,7 +182,7 @@ more [option] [file]
 
 1.  **شماره‌گذاری خطوط (با گزینه `-N`):**
     
-    ```
+    ```bash
     more -N myfile.txt
     ```
     
@@ -190,7 +190,7 @@ more [option] [file]
     
 2.  **فشرده‌سازی خطوط خالی (با گزینه `-s`):**
     
-    ```
+    ```bash
     more -s myfile.txt
     ```
     
@@ -205,7 +205,7 @@ more [option] [file]
 
 **ساختار کلی:**
 
-```
+```bash
 head [option] [file...]
 ```
 
@@ -213,13 +213,13 @@ head [option] [file...]
 
 1.  **نمایش ۱۰ خط اول فایل (پیش‌فرض):**
     
-    ```
+    ```bash
     head myfile.txt
     ```
     
 2.  **نمایش تعداد مشخصی خط (با گزینه `-n`):**
     
-    ```
+    ```bash
     head -n 5 myfile.txt
     ```
     
@@ -227,7 +227,7 @@ head [option] [file...]
     
 3.  **نمایش تعداد مشخصی بایت (با گزینه `-c`):**
     
-    ```
+    ```bash
     head -c 50 myfile.txt
     ```
     
@@ -235,13 +235,13 @@ head [option] [file...]
     
 4.  **نمایش چند فایل به‌صورت همزمان:**
     
-    ```
+    ```bash
     head -n 3 file1.txt file2.txt
     ```
     
     خروجی شامل هدر هر فایل به همراه ۳ خط اول آن است:
     
-    ```
+    ```bash
     ==> file1.txt <==
     line1
     line2
@@ -255,7 +255,7 @@ head [option] [file...]
     
 5.  **نمایش همه‌ی خطوط به جز چند خط آخر (استفاده از عدد منفی با `-n`):**
     
-    ```
+    ```bash
     head -n -5 myfile.txt
     ```
     
@@ -270,7 +270,7 @@ head [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 tail [option] [file...]
 ```
 
@@ -278,13 +278,13 @@ tail [option] [file...]
 
 1.  **نمایش ۱۰ خط آخر فایل (پیش‌فرض):**
     
-    ```
+    ```bash
     tail myfile.txt
     ```
     
 2.  **نمایش تعداد مشخصی خط (با گزینه `-n`):**
     
-    ```
+    ```bash
     tail -n 15 myfile.txt
     ```
     
@@ -292,7 +292,7 @@ tail [option] [file...]
     
 3.  **نمایش همه‌ی خطوط به جز چند خط اول (استفاده از عدد منفی با `-n`):**
     
-    ```
+    ```bash
     tail -n +5 myfile.txt
     ```
     
@@ -300,7 +300,7 @@ tail [option] [file...]
     
 4.  **دنبال کردن یک فایل در حال رشد (با گزینه `-f`):**
     
-    ```
+    ```bash
     tail -f /var/log/syslog
     ```
     
@@ -308,7 +308,7 @@ tail [option] [file...]
     
 5.  **دنبال کردن با نمایش مجدد کل فایل در صورت تغییر نام (با گزینه `-F`):**
     
-    ```
+    ```bash
     tail -F /var/log/syslog
     ```
     
@@ -316,7 +316,7 @@ tail [option] [file...]
     
 6.  **نمایش تعداد مشخصی بایت (با گزینه `-c`):**
     
-    ```
+    ```bash
     tail -c 100 myfile.txt
     ```
     
@@ -331,7 +331,7 @@ tail [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 echo [option] [string...]
 ```
 
@@ -339,14 +339,14 @@ echo [option] [string...]
 
 1.  **نمایش یک متن ساده:**
     
-    ```
+    ```bash
     echo "Hello World"
     # خروجی: Hello World
     ```
     
 2.  **نمایش مقدار یک متغیر:**
     
-    ```
+    ```bash
     name="Ali"
     echo "Hello $name"
     # خروجی: Hello Ali
@@ -354,7 +354,7 @@ echo [option] [string...]
     
 3.  **نمایش بدون رفتن به خط جدید (با گزینه `-n`):**
     
-    ```
+    ```bash
     echo -n "Hello"
     echo "World"
     # خروجی: HelloWorld
@@ -362,7 +362,7 @@ echo [option] [string...]
     
 4.  **تفسیر کاراکترهای Escape مانند `\n` (خط جدید) و `\t` (تب) (با گزینه `-e`):**
     
-    ```
+    ```bash
     echo -e "Line1\nLine2\nLine3"
     # خروجی:
     # Line1
@@ -370,27 +370,27 @@ echo [option] [string...]
     # Line3
     ```
     
-    ```
+    ```bash
     echo -e "Name:\tAli\tAge:\t30"
     # خروجی: Name:   Ali     Age:    30
     ```
     
 5.  **نمایش لیستی از فایل‌ها (با استفاده از wildcard):**
     
-    ```
+    ```bash
     echo *.txt
     # خروجی: file1.txt file2.txt file3.txt
     ```
     
 6.  **نوشتن در یک فایل (با استفاده از redirection):**
     
-    ```
+    ```bash
     echo "New content" > myfile.txt
     ```
     
     محتوای `myfile.txt` را با متن جدید بازنویسی می‌کند.
     
-    ```
+    ```bash
     echo "More content" >> myfile.txt
     ```
     
@@ -407,7 +407,7 @@ echo [option] [string...]
 
 **ساختار کلی:**
 
-```
+```bash
 printf FORMAT [ARGUMENT...]
 ```
 
@@ -420,14 +420,14 @@ printf FORMAT [ARGUMENT...]
 
 1.  **نمایش ساده (مشابه `echo`):**
     
-    ```
+    ```bash
     printf "Hello World\n"
     # خروجی: Hello World
     ```
     
 2.  **نمایش متغیرها با قالب‌بندی:**
     
-    ```
+    ```bash
     name="Ali"
     age=30
     printf "Name: %s, Age: %d\n" "$name" "$age"
@@ -436,7 +436,7 @@ printf FORMAT [ARGUMENT...]
     
 3.  **قالب‌بندی اعداد اعشاری:**
     
-    ```
+    ```bash
     pi=3.14159265
     printf "Pi: %.2f\n" $pi
     # خروجی: Pi: 3.14
@@ -446,7 +446,7 @@ printf FORMAT [ARGUMENT...]
     
 4.  **چیدمان جدولی با عرض ثابت:**
     
-    ```
+    ```bash
     printf "%-10s %-10s %-10s\n" "Name" "Age" "City"
     printf "%-10s %-10d %-10s\n" "Ali" 30 "Tehran"
     printf "%-10s %-10d %-10s\n" "Sara" 25 "Shiraz"
@@ -454,7 +454,7 @@ printf FORMAT [ARGUMENT...]
     
     خروجی:
     
-    ```
+    ```bash
     Name       Age        City      
     Ali        30         Tehran    
     Sara       25         Shiraz
@@ -464,7 +464,7 @@ printf FORMAT [ARGUMENT...]
     
 5.  **تبدیل اعداد به مبناهای مختلف:**
     
-    ```
+    ```bash
     printf "%d\n" 255    # 255 (decimal)
     printf "%x\n" 255    # ff (hexadecimal)
     printf "%o\n" 255    # 377 (octal)
@@ -472,7 +472,7 @@ printf FORMAT [ARGUMENT...]
     
 6.  **استفاده از مشخصه‌های قالب‌بندی پیشرفته**
     
-    ```
+    ```bash
     printf "%'d\n" 1000000    # 1,000,000 (با جداکننده هزارگان)
     ```
     

@@ -15,7 +15,7 @@ order: 1
 
 ساختار کلی این دستور به شکل زیر است:
 
-```
+```bash
 ip [ OPTIONS ] OBJECT { COMMAND | help }
 ```
 
@@ -34,32 +34,32 @@ ip [ OPTIONS ] OBJECT { COMMAND | help }
 
 **مشاهده همه رابط‌های شبکه:**
 
-```
+```bash
 ip link show
 ```
 
 **مشاهده یک رابط خاص (مثلا `eth0`):**
 
-```
+```bash
 ip link show eth0
 ```
 
 **مشاهده آمار دقیق یک رابط (تعداد بسته‌های ارسالی/دریافتی و خطاها):**
 
-```
+```bash
 ip -s link show eth0
 ```
 
 **فعال یا غیرفعال کردن یک رابط:**
 
-```
+```bash
 sudo ip link set eth0 up
 sudo ip link set eth0 down
 ```
 
 **تغییر اندازه MTU یک رابط:**
 
-```
+```bash
 sudo ip link set eth0 mtu 1400
 ```
 
@@ -69,19 +69,19 @@ sudo ip link set eth0 mtu 1400
 
 **مشاهده آدرس‌های IP همه رابط‌ها:**
 
-```
+```bash
 ip address
 ```
 
 **مشاهده آدرس‌های IP یک رابط خاص:**
 
-```
+```bash
 ip address show eth0
 ```
 
 **افزودن یک آدرس IP جدید به یک رابط:**
 
-```
+```bash
 sudo ip addr add 192.168.1.10/24 dev eth0
 ```
 
@@ -89,7 +89,7 @@ sudo ip addr add 192.168.1.10/24 dev eth0
 
 **حذف یک آدرس IP از یک رابط:**
 
-```
+```bash
 sudo ip addr del 192.168.1.10/24 dev eth0
 ```
 
@@ -99,7 +99,7 @@ sudo ip addr del 192.168.1.10/24 dev eth0
 
 **مشاهده جدول مسیریابی:**
 
-```
+```bash
 ip route show
 ```
 
@@ -109,7 +109,7 @@ ip route show
 
 برای افزودن یک مسیر به یک شبکه خاص از طریق یک دروازه:
 
-```
+```bash
 sudo ip route add 192.168.2.0/24 via 192.168.1.1
 ```
 
@@ -117,7 +117,7 @@ sudo ip route add 192.168.2.0/24 via 192.168.1.1
 
 **افزودن مسیر پیش‌فرض (Default Gateway):**
 
-```
+```bash
 sudo ip route add default via 192.168.1.1
 ```
 
@@ -125,7 +125,7 @@ sudo ip route add default via 192.168.1.1
 
 **حذف یک مسیر:**
 
-```
+```bash
 sudo ip route del 192.168.2.0/24
 ```
 
@@ -135,7 +135,7 @@ sudo ip route del 192.168.2.0/24
 
 ساختار کلی:
 
-```
+```bash
 ss [options] [ FILTER ]
 ```
 
@@ -157,13 +157,13 @@ ss [options] [ FILTER ]
 
 **مشاهده همه اتصالات TCP به همراه فرآیندهای مربوطه:**
 
-```
+```bash
 ss -t -a -p
 ```
 
 **مشاهده سوکت‌های TCP در حالت گوش‌دهی (مثلاً برای پیدا کردن سرویس‌های در حال اجرا):**
 
-```
+```bash
 ss -t -l -n
 ```
 
@@ -171,13 +171,13 @@ ss -t -l -n
 
 **مشاهده خلاصه آماری همه سوکت‌ها:**
 
-```
+```bash
 ss -s
 ```
 
 **مشاهده اطلاعات دقیق TCP برای یک اتصال خاص، همراه با زمان RTT:**
 
-```
+```bash
 ss -t -i
 ```
 

@@ -11,7 +11,7 @@ order: 6
 
 به عنوان مثال، در کد زیر دو متغیر و دو شیء متمایز با ویژگی‌های یکسان داریم:
 
-```
+```js
 const fruit = { name: "apple" };
 const anotherFruit = { name: "apple" };
 
@@ -21,7 +21,7 @@ fruit === anotherFruit; // مقدار false برمی‌گرداند
 
 حالا در این مثال، دو متغیر داریم که به یک شیء واحد اشاره می‌کنند:
 
-```
+```js
 const fruit = { name: "apple" };
 
 // اختصاص دادن مرجع شیء fruit به متغیر anotherFruit

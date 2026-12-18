@@ -19,7 +19,7 @@ order: 2
 
 حالا می‌توانیم همان مثال قبلیِ بازه (Range Iterator) را با این روش جدید بازنویسی کنیم. رفتار این کد دقیقاً و موبه‌مو مشابه مثال قبلی است، اما نوشتن و خواندن این پیاده‌سازی به شدت راحت‌تر و ساده‌تر است:
 
-```
+```js
 function* makeRangeIterator(start = 0, end = Infinity, step = 1) {
   let iterationCount = 0;
   for (let i = start; i < end; i += step) {

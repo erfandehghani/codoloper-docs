@@ -37,14 +37,14 @@ order: 14
 
 ۱. زبان Go را نصب کنید (به راهنمای نصب یا **Installation Instructions** مراجعه کنید). ۲. یک پوشه جدید برای این آموزش در داخل `GOPATH` خود بسازید و وارد آن شوید:
 
-```
+```bash
 $ mkdir gowiki
 $ cd gowiki
 ```
 
 ۳. فایلی به نام `wiki.go` ایجاد کنید، آن را در ویرایشگر متن دلخواه خود باز کنید و خطوط زیر را در آن قرار دهید:
 
-```
+```go
 package main
 
 import (
@@ -59,7 +59,7 @@ import (
 
 بیایید کار را با تعریف ساختارهای داده شروع کنیم. یک ویکی شامل مجموعه‌ای از صفحات به‌هم‌پیوسته است که هر کدام دارای یک عنوان (Title) و یک بدنه یا محتوا (Body) هستند. در اینجا `Page` را به‌عنوان یک `struct` با دو فیلد برای نگهداری عنوان و بدنه تعریف می‌کنیم:
 
-```
+```go
 type Page struct {
     Title string
     Body  []byte
@@ -70,7 +70,7 @@ type Page struct {
 
 ساختار `Page` نحوه ذخیره‌سازی داده‌های صفحه در حافظه را توصیف می‌کند. اما ذخیره‌سازی پایدار (Persistent Storage) روی دیسک چطور؟ با ایجاد یک متد `save` روی `Page` می‌توانیم این مسئله را حل کنیم:
 
-```
+```go
 func (p *Page) save() error {
     filename := p.Title + ".txt"
     return os.WriteFile(filename, p.Body, 0600)
@@ -87,7 +87,7 @@ func (p *Page) save() error {
 
 علاوه بر ذخیره صفحات، مسلماً به بارگذاری (Load) آن‌ها نیز نیاز داریم:
 
-```
+```go
 func loadPage(title string) *Page {
     filename := title + ".txt"
     body, _ := os.ReadFile(filename)
@@ -101,7 +101,7 @@ func loadPage(title string) *Page {
 
 اما اگر `ReadFile` با خطا مواجه شود چه اتفاقی می‌افتد؟ برای مثال، ممکن است فایل وجود نداشته باشد. ما نباید چنین خطاهایی را نادیده بگیریم. بیایید تابع را اصلاح کنیم تا `*Page` و `error` را با هم برگرداند:
 
-```
+```go
 func loadPage(title string) (*Page, error) {
     filename := title + ".txt"
     body, err := os.ReadFile(filename)
@@ -116,7 +116,7 @@ func loadPage(title string) (*Page, error) {
 
 در این مرحله ما یک ساختار داده ساده و قابلیت ذخیره و بارگذاری از روی فایل را داریم. بیایید یک تابع `main` برای تست کدهایی که نوشته‌ایم بنویسیم:
 
-```
+```go
 func main() {
     p1 := &Page{Title: "TestPage", Body: []byte("This is a sample Page.")}
     p1.save()
@@ -129,7 +129,7 @@ func main() {
 
 می‌توانید برنامه را به این شکل کامپایل و اجرا کنید:
 
-```
+```bash
 $ go build wiki.go
 $ ./wiki
 This is a sample Page.
@@ -141,7 +141,7 @@ This is a sample Page.
 
 در ادامه یک نمونه کاملاً کاربردی از یک وب‌سرور ساده را مشاهده می‌کنید:
 
-```
+```go
 //go:build ignore
 
 package main
@@ -181,7 +181,7 @@ func main() {
 
 برای استفاده از پکیج `net/http`، باید آن را Import کنید:
 
-```
+```go
 import (
     "fmt"
     "os"
@@ -192,7 +192,7 @@ import (
 
 بیایید یک کنترل‌کننده (Handler) به نام `viewHandler` بسازیم که به کاربران اجازه دهد یک صفحه ویکی را مشاهده کنند. این تابع URLهای پیشوندشده با `"/view/"` را مدیریت خواهد کرد:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/view/"):]
     p, _ := loadPage(title)
@@ -208,7 +208,7 @@ func viewHandler(w http.ResponseWriter, r *http.Request) {
 
 برای استفاده از این Handler، تابع `main` خود را بازنویسی می‌کنیم تا پکیج HTTP را مقداردهی اولیه کرده و از `viewHandler` برای مدیریت درخواست‌های زیر مسیر `/view/` استفاده کند:
 
-```
+```go
 func main() {
     http.HandleFunc("/view/", viewHandler)
     log.Fatal(http.ListenAndServe(":8080", nil))
@@ -217,7 +217,7 @@ func main() {
 
 بیایید مقداری داده برای صفحه ایجاد کنیم (به‌عنوان `test.txt`)، کد خود را کامپایل کرده و تلاش کنیم یک صفحه ویکی را سرویس دهیم. فایل `test.txt` را در ویرایشگر خود باز کنید و رشته `Hello world` (بدون نقل‌قول) را در آن ذخیره کنید.
 
-```
+```bash
 $ go build wiki.go
 $ ./wiki
 ```
@@ -230,7 +230,7 @@ $ ./wiki
 
 ابتدا آن‌ها را به `main()` اضافه می‌کنیم:
 
-```
+```go
 func main() {
     http.HandleFunc("/view/", viewHandler)
     http.HandleFunc("/edit/", editHandler)
@@ -241,7 +241,7 @@ func main() {
 
 تابع `editHandler` صفحه را بارگذاری می‌کند (یا اگر وجود نداشته باشد، یک ساختار داده‌ی `Page` خالی می‌سازد) و یک فرم HTML را نمایش می‌دهد:
 
-```
+```go
 func editHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/edit/"):]
     p, err := loadPage(title)
@@ -265,7 +265,7 @@ func editHandler(w http.ResponseWriter, r *http.Request) {
 
 ابتدا باید `html/template` را به لیست پکیج‌های واردشده اضافه کنیم. از آنجا که دیگر از `fmt` استفاده نخواهیم کرد، آن را حذف می‌کنیم.
 
-```
+```go
 import (
     "html/template"
     "os"
@@ -286,7 +286,7 @@ import (
 
 حالا تابع `editHandler` را طوری تغییر دهید که به‌جای HTML سخت‌کد شده، از این قالب استفاده کند:
 
-```
+```go
 func editHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/edit/"):]
     p, err := loadPage(title)
@@ -318,7 +318,7 @@ func editHandler(w http.ResponseWriter, r *http.Request) {
 
 Go
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/view/"):]
     p, _ := loadPage(title)
@@ -329,7 +329,7 @@ func viewHandler(w http.ResponseWriter, r *http.Request) {
 
 مشاهده می‌کنید که ما تقریباً از کد قالب‌بندی کاملاً یکسانی در هر دو Handler استفاده کرده‌ایم. بیایید با منتقل کردن کدهای قالب‌بندی به یک تابع مستقل، این تکرار را حذف کنیم:
 
-```
+```go
 func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
     t, _ := template.ParseFiles(tmpl + ".html")
     t.Execute(w, p)
@@ -338,7 +338,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
 
 و سپس Handlerها را برای استفاده از این تابع اصلاح می‌کنیم:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/view/"):]
     p, _ := loadPage(title)
@@ -361,7 +361,7 @@ func editHandler(w http.ResponseWriter, r *http.Request) {
 
 اگر به آدرس `/view/APageThatDoesntExist` بروید چه اتفاقی می‌افتد؟ صفحه‌ای حاوی کدهای خام HTML را مشاهده خواهید کرد. دلیل این امر آن است که برنامه مقدار خطای برگشتی از `loadPage` را نادیده می‌گیرد و به تلاش برای پر کردن قالب بدون هیچ داده‌ای ادامه می‌دهد. در عوض، اگر صفحه درخواستی وجود نداشته باشد، سرور باید کلاینت را به صفحه ویرایش هدایت کند تا محتوای آن ساخته شود:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/view/"):]
     p, err := loadPage(title)
@@ -379,7 +379,7 @@ func viewHandler(w http.ResponseWriter, r *http.Request) {
 
 تابع `saveHandler` ارسال فرم‌های واقع در صفحات ویرایش را مدیریت خواهد کرد. پس از از حالت کامنت خارج کردن خط مربوط به آن در تابع `main`، این Handler را پیاده‌سازی می‌کنیم:
 
-```
+```go
 func saveHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/save/"):]
     body := r.FormValue("body")
@@ -399,7 +399,7 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 
 ابتدا خطاها را در `renderTemplate` مدیریت می‌کنیم:
 
-```
+```go
 func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
     t, err := template.ParseFiles(tmpl + ".html")
     if err != nil {
@@ -417,7 +417,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
 
 اکنون `saveHandler` را اصلاح می‌کنیم:
 
-```
+```go
 func saveHandler(w http.ResponseWriter, r *http.Request) {
     title := r.URL.Path[len("/save/"):]
     body := r.FormValue("body")
@@ -439,7 +439,7 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 
 ابتدا یک متغیر سراسری به نام `templates` می‌سازیم و آن را با `ParseFiles` مقداردهی اولیه می‌کنیم:
 
-```
+```go
 var templates = template.Must(template.ParseFiles("edit.html", "view.html"))
 ```
 
@@ -449,7 +449,7 @@ var templates = template.Must(template.ParseFiles("edit.html", "view.html"))
 
 سپس تابع `renderTemplate` را طوری تغییر می‌دهیم که متد `templates.ExecuteTemplate` را با نام قالب مناسب فراخوانی کند:
 
-```
+```go
 func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
     err := templates.ExecuteTemplate(w, tmpl+".html", p)
     if err != nil {
@@ -466,7 +466,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, p *Page) {
 
 ابتدا `regexp` را به لیست پکیج‌های Import شده اضافه کنید. سپس می‌توانیم یک متغیر سراسری برای ذخیره عبارت اعتبارسنجی بسازیم:
 
-```
+```go
 var validPath = regexp.MustCompile("^/(edit|save|view)/([a-zA-Z0-9]+)$")
 ```
 
@@ -474,7 +474,7 @@ var validPath = regexp.MustCompile("^/(edit|save|view)/([a-zA-Z0-9]+)$")
 
 حالا تابعی بنویسیم که از عبارت `validPath` برای اعتبارسنجی مسیر و استخراج عنوان صفحه استفاده کند:
 
-```
+```go
 func getTitle(w http.ResponseWriter, r *http.Request) (string, error) {
     m := validPath.FindStringSubmatch(r.URL.Path)
     if m == nil {
@@ -489,7 +489,7 @@ func getTitle(w http.ResponseWriter, r *http.Request) (string, error) {
 
 بیایید فراخوانی `getTitle` را در هر یک از Handlerها قرار دهیم:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request) {
     title, err := getTitle(w, r)
     if err != nil {
@@ -537,7 +537,7 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 
 ابتدا، تعریف تابع هر کدام از Handlerها را بازنویسی می‌کنیم تا یک رشته‌ی عنوان (Title) را هم بپذیرند:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request, title string)
 func editHandler(w http.ResponseWriter, r *http.Request, title string)
 func saveHandler(w http.ResponseWriter, r *http.Request, title string)
@@ -545,7 +545,7 @@ func saveHandler(w http.ResponseWriter, r *http.Request, title string)
 
 اکنون یک تابع Wrapper تعریف می‌کنیم که تابعی با امضای بالا را می‌گیرد و تابعی از نوع `http.HandlerFunc` برمی‌گرداند (مناسب برای ارسال به تابع `http.HandleFunc`):
 
-```
+```go
 func makeHandler(fn func (http.ResponseWriter, *http.Request, string)) http.HandlerFunc {
     return func(w http.ResponseWriter, r *http.Request) {
         // در اینجا عنوان صفحه را از Request استخراج می‌کنیم،
@@ -558,7 +558,7 @@ func makeHandler(fn func (http.ResponseWriter, *http.Request, string)) http.Hand
 
 حالا می‌توانیم کد `getTitle` را برداریم و در اینجا (با کمی تغییرات جزئی) استفاده کنیم:
 
-```
+```go
 func makeHandler(fn func(http.ResponseWriter, *http.Request, string)) http.HandlerFunc {
     return func(w http.ResponseWriter, r *http.Request) {
         m := validPath.FindStringSubmatch(r.URL.Path)
@@ -575,7 +575,7 @@ func makeHandler(fn func(http.ResponseWriter, *http.Request, string)) http.Handl
 
 اکنون می‌توانیم توابع Handler را پیش از ثبت در پکیج `http`، در تابع `main` با `makeHandler` پوشش دهیم:
 
-```
+```go
 func main() {
     http.HandleFunc("/view/", makeHandler(viewHandler))
     http.HandleFunc("/edit/", makeHandler(editHandler))
@@ -587,7 +587,7 @@ func main() {
 
 در نهایت، فراخوانی‌های `getTitle` را از توابع Handler حذف می‌کنیم تا کدهای آن‌ها بسیار ساده‌تر شوند:
 
-```
+```go
 func viewHandler(w http.ResponseWriter, r *http.Request, title string) {
     p, err := loadPage(title)
     if err != nil {
@@ -621,7 +621,7 @@ func saveHandler(w http.ResponseWriter, r *http.Request, title string) {
 
 کد را مجدداً کامپایل کرده و برنامه را اجرا کنید:
 
-```
+```bash
 $ go build wiki.go
 $ ./wiki
 ```

@@ -54,7 +54,7 @@ npm install react react-dom
 
 سپس این کدهای تست را در بالاترین بخش فایل اصلی جاوااسکریپت خود (مانند `index.js` یا `main.js`) قرار دهید:
 
-```
+```jsx
 // index.js
 import { createRoot } from 'react-dom/client';
 
@@ -74,13 +74,13 @@ root.render(<h1>Hello, world</h1>);
 
 هدف ما این است که کامپوننت‌ها را در جاهای مشخصی از فایل HTML تزریق کنیم. ابتدا فایل HTML (یا قالب‌های سمت سرور که آن را تولید می‌کنند) را باز کرده و یک شناسه منحصربه‌فرد (`id`) به تگ مدنظر خود اضافه کنید:
 
-```
+```jsx
 <nav id="navigation"></nav>
 ```
 
 حالا با استفاده از دستور `document.getElementById` این المان را در فایل جاوااسکریپت پیدا کرده، آن را به متد `createRoot` تحویل می‌دهید و کامپوننت اختصاصی خود را درون آن رندر می‌کنید:
 
-```
+```jsx
 // index.js
 import { createRoot } from 'react-dom/client';
 

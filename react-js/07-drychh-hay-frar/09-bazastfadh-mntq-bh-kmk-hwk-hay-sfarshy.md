@@ -26,7 +26,7 @@ order: 9
 
 فرض کنید در حال توسعه برنامه‌ای هستید که به شدت به شبکه وابسته است و می‌خواهید در صورت قطع شدن اینترنت، به کاربر هشدار دهید. برای این کار، به یک استیت برای ذخیره وضعیت شبکه (`isOnline`) و یک افکت برای گوش دادن به رویدادهای `online` و `offline` مرورگر نیاز دارید:
 
-```
+```js
 // درون یک کامپوننت مثل StatusBar یا SaveButton
 const [isOnline, setIsOnline] = useState(true);
 
@@ -48,7 +48,7 @@ useEffect(() => {
 
 ما تابعی به نام `useOnlineStatus` می‌سازیم و تمام این کدهای تکراری را به داخل آن منتقل می‌کنیم:
 
-```
+```js
 // useOnlineStatus.js
 import { useState, useEffect } from 'react';
 
@@ -74,7 +74,7 @@ export function useOnlineStatus() {
 
 حالا کامپوننت‌های ما بسیار تمیز و خوانا می‌شوند و به جای اینکه بگویند *چطور* کار را انجام می‌دهند، اعلام می‌کنند که *چه هدفی* دارند:
 
-```
+```jsx
 function StatusBar() {
   const isOnline = useOnlineStatus();
   return <h1>{isOnline ? '✅ متصل' : '❌ قطع ارتباط'}</h1>;
@@ -113,7 +113,7 @@ function SaveButton() {
 
 به این مثال از مدیریت اتاق چت نگاه کنید:
 
-```
+```jsx
 export default function ChatRoom({ roomId }) {
   const [serverUrl, setServerUrl] = useState('https://localhost:1234');
 
@@ -134,7 +134,7 @@ export default function ChatRoom({ roomId }) {
 
 درون هوک سفارشی `useChatRoom`، افکت ما به تغییرات ورودی‌ها واکنش نشان می‌دهد:
 
-```
+```js
 export function useChatRoom({ serverUrl, roomId }) {
   useEffect(() => {
     const options = { serverUrl, roomId };
@@ -150,7 +150,7 @@ export function useChatRoom({ serverUrl, roomId }) {
 
 اگر بخواهید یک رویداد مانند `onReceiveMessage` را از کامپوننت به هوک سفارشی پاس دهید، برای جلوگیری از قطع و وصل شدن ناخواسته چت (به دلیل تعویض آدرس تابع در رندرهای متوالی)، حتماً آن را درون هوک سفارشی با `useEffectEvent` بسته‌بندی کنید:
 
-```
+```js
 export function useChatRoom({ serverUrl, roomId, onReceiveMessage }) {
   // تبدیل کالبک ورودی به یک Effect Event غیرواکنش‌پذیر
   const onMessage = useEffectEvent(onReceiveMessage);

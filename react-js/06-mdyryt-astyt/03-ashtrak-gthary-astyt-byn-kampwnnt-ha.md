@@ -30,7 +30,7 @@ order: 3
 
 ابتدا باید کنترلِ متغیر `isActive` را از خود پنل سلب کنیم. خط تعریف استیت را از کامپوننت `Panel` پاک کرده و `isActive` را به لیست ورودی‌های پروپ آن اضافه می‌کنیم:
 
-```
+```js
 // قبل از تغییر: مستقل و کنترل‌نشده
 // const [isActive, setIsActive] = useState(false);
 
@@ -42,7 +42,7 @@ function Panel({ title, children, isActive }) { ... }
 
 پدر مشترک این دو پنل، کامپوننت `Accordion` است. برای تست اولیه، پروپ `isActive` را به صورت هاردکد (Hardcoded) به پنل‌ها پاس می‌دهیم:
 
-```
+```jsx
 export default function Accordion() {
   return (
     <>
@@ -59,7 +59,7 @@ export default function Accordion() {
 
 چون فرزندان به صورت مستقیم دسترسی به آپدیت استیت پدر ندارند، یک تابع دسترسی (Event Handler) به نام `onShow` را نیز به عنوان پروپ به فرزند پاس می‌دهیم:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Accordion() {

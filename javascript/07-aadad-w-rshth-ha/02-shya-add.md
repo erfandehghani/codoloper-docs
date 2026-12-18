@@ -11,7 +11,7 @@ order: 2
 
 شیء داخلی و پیش‌فرض `Number` در جاوااسکریپت، ویژگی‌هایی (Properties) برای ثابت‌های عددی دارد؛ مانند بزرگ‌ترین مقدار ممکن، مقدار غیرعدد (NaN) و بینهایت. شما نمی‌توانید مقادیر این ویژگی‌ها را تغییر دهید و باید به این صورت از آن‌ها استفاده کنید:
 
-```
+```js
 const biggestNum = Number.MAX_VALUE;
 const smallestNum = Number.MIN_VALUE;
 const infiniteNum = Number.POSITIVE_INFINITY;

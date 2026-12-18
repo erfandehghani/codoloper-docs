@@ -15,7 +15,7 @@ order: 1
 
 دستور `tar` از ساختاری منعطف پیروی می‌کند و می‌توان آن را به سه سبک مختلف نوشت:
 
-```
+```bash
 # 1. سبک سنتی (بدون خط تیره)
 tar cfv archive.tar file1.txt file2.txt
 
@@ -28,7 +28,7 @@ tar --create --file=archive.tar --verbose file1.txt file2.txt
 
 در تمام این سبک‌ها، ساختار اصلی به این شکل است:
 
-```
+```bash
 tar [operation] [options] [archive-file] [files or directories]
 ```
 
@@ -68,7 +68,7 @@ tar [operation] [options] [archive-file] [files or directories]
 
 #### مثال پایه: ایجاد آرشیو از چند فایل
 
-```
+```bash
 tar -cf archive.tar file1.txt file2.txt file3.txt
 ```
 
@@ -76,7 +76,7 @@ tar -cf archive.tar file1.txt file2.txt file3.txt
 
 #### ایجاد آرشیو از یک دایرکتوری کامل
 
-```
+```bash
 tar -cf backup.tar /home/user/documents/
 ```
 
@@ -86,13 +86,13 @@ tar -cf backup.tar /home/user/documents/
 
 با افزودن گزینه `-v`، `tar` نام هر فایلی را که به آرشیو اضافه می‌کند، نمایش می‌دهد:
 
-```
+```bash
 tar -cvf archive.tar /home/user/documents/
 ```
 
 **خروجی نمونه:**
 
-```
+```bash
 /home/user/documents/
 /home/user/documents/report.pdf
 /home/user/documents/photo.jpg
@@ -117,7 +117,7 @@ tar -cvf archive.tar /home/user/documents/
 
 #### استخراج کامل آرشیو در دایرکتوری جاری
 
-```
+```bash
 tar -xf archive.tar
 ```
 
@@ -125,7 +125,7 @@ tar -xf archive.tar
 
 #### استخراج با نمایش جزئیات
 
-```
+```bash
 tar -xvf archive.tar
 ```
 
@@ -135,7 +135,7 @@ tar -xvf archive.tar
 
 برای استخراج فایل‌ها در یک دایرکتوری خاص، از گزینه `-C` استفاده می‌شود:
 
-```
+```bash
 tar -xf archive.tar -C /path/to/destination/
 ```
 
@@ -145,7 +145,7 @@ tar -xf archive.tar -C /path/to/destination/
 
 اگر فقط به چند فایل خاص از آرشیو نیاز دارید، می‌توانید نام آن‌ها را در انتهای دستور ذکر کنید:
 
-```
+```bash
 tar -xf archive.tar file1.txt file3.txt
 ```
 
@@ -171,7 +171,7 @@ tar -xf archive.tar file1.txt file3.txt
 
 #### نمایش لیست کامل فایل‌های آرشیو
 
-```
+```bash
 tar -tf archive.tar
 ```
 
@@ -181,7 +181,7 @@ tar -tf archive.tar
 
 text
 
-```
+```bash
 file1.txt
 file2.txt
 file3.txt
@@ -193,7 +193,7 @@ folder/subfile.txt
 
 با افزودن گزینه `-v`، اطلاعات کامل‌تری از هر فایل نمایش داده می‌شود:
 
-```
+```bash
 tar -tvf archive.tar
 ```
 
@@ -201,7 +201,7 @@ tar -tvf archive.tar
 
 text
 
-```
+```bash
 -rw-r--r-- user/user  1024 2026-01-15 10:30 file1.txt
 -rw-r--r-- user/user  2048 2026-01-15 10:31 file2.txt
 drwxr-xr-x user/user     0 2026-01-15 10:32 folder/
@@ -211,7 +211,7 @@ drwxr-xr-x user/user     0 2026-01-15 10:32 folder/
 
 می‌توان خروجی `tar -t` را با دستور `grep` ترکیب کرد تا یک فایل خاص را در آرشیو جستجو کرد:
 
-```
+```bash
 tar -tf archive.tar | grep "report"
 ```
 
@@ -225,7 +225,7 @@ tar -tf archive.tar | grep "report"
 
 #### افزودن یک فایل به آرشیو
 
-```
+```bash
 tar -rf archive.tar newfile.txt
 ```
 
@@ -235,13 +235,13 @@ tar -rf archive.tar newfile.txt
 
 #### افزودن چند فایل به آرشیو
 
-```
+```bash
 tar -rf archive.tar file4.txt file5.txt
 ```
 
 #### افزودن یک دایرکتوری کامل به آرشیو
 
-```
+```bash
 tar -rf archive.tar /path/to/new_folder/
 ```
 
@@ -261,7 +261,7 @@ tar -rf archive.tar /path/to/new_folder/
 
 گزینه `-f` برای مشخص کردن نام فایل آرشیو **الزامی** است. رایج‌ترین خطا این است که کاربر آن را فراموش می‌کند:
 
-```
+```bash
 # ❌ اشتباه
 tar -cv archive.tar file.txt
 # ✅ درست
@@ -272,7 +272,7 @@ tar -cvf archive.tar file.txt
 
 در سبک سنتی (بدون خط تیره)، گزینه‌ها باید **پشت سر هم** و بدون فاصله نوشته شوند و گزینه‌ای که نیاز به آرگومان دارد (مانند `-f`) باید بلافاصله بعد از خودش آرگومان را دریافت کند:
 
-```
+```bash
 # ✅ درست
 tar cvf archive.tar file.txt
 # ❌ اشتباه (چون -f آرگومان ندارد)
@@ -283,7 +283,7 @@ tar c v f archive.tar file.txt
 
 نسخه‌های جدید `tar` (GNU tar) اغلب می‌توانند نوع فشرده‌سازی را از روی پسوند فایل تشخیص دهند. بنابراین بسیاری از دستورات زیر بدون ذکر صریح گزینه فشرده‌سازی نیز کار می‌کنند:
 
-```
+```bash
 # این دستورها معمولاً بدون -z, -j, -J نیز کار می‌کنند
 tar -xf archive.tar.gz
 tar -xf archive.tar.bz2

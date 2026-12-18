@@ -17,7 +17,7 @@ order: 11
 
 #### پشتیبان‌گیری ساده با `tar` و تاریخ
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -61,7 +61,7 @@ echo "پشتیبان‌گیری کامل شد."
 
 برای دایرکتوری‌های بسیار بزرگ که تغییرات جزئی دارند، `rsync` بسیار کارآمدتر از `tar` است، زیرا فقط **تفاوت** (فایل‌های تغییر داده‌شده) را کپی می‌کند.
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -93,7 +93,7 @@ fi
 
 فرض کنید می‌خواهید تمام فایل‌های `.jpg` یک دایرکتوری را به فرمت `image_001.jpg`، `image_002.jpg` و ... تغییر نام دهید:
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -115,7 +115,7 @@ done
 
 اگر نیاز دارید یک کلمه یا تنظیمات را در چندین فایل متنی تغییر دهید:
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -130,7 +130,7 @@ find /etc/nginx/ -name "*.conf" -type f -exec sed -i.bak "s/$SEARCH/$REPLACE/g" 
 
 #### پردازش CSV و استخراج داده‌ها
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -160,7 +160,7 @@ echo "لیست کاربران فعال در $OUTPUT_FILE ذخیره شد."
 
 #### پاکسازی خودکار لاگ‌های قدیمی
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -179,7 +179,7 @@ echo "پاکسازی انجام شد."
 
 #### نظارت بر فضای دیسک و ارسال هشدار (با `df` و `awk`)
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -205,7 +205,7 @@ fi
 
 بسیاری از سیستم‌ها از `logrotate` برای چرخش لاگ‌ها استفاده می‌کنند. اما می‌توان یک نسخه‌ی ساده نیز با Bash پیاده‌سازی کرد:
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -240,7 +240,7 @@ fi
 
 #### الگوی اسکریپت با آرگومان‌های ورودی
 
-```
+```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -316,7 +316,7 @@ fi
 
 **ویرایش کرون‌تابل کاربر جاری:**
 
-```
+```bash
 crontab -e
 ```
 
@@ -341,20 +341,20 @@ crontab -e
 
 -   در بالای `crontab`، `PATH` را تنظیم کنید:
     
-    ```
+    ```bash
     PATH=/usr/local/bin:/usr/bin:/bin:/opt/bin
     0 2 * * * my_command
     ```
     
 -   در خود اسکریپت، از مسیر **مطلق** استفاده کنید:
     
-    ```
+    ```bash
     /usr/bin/rsync -av /src/ /dest/
     ```
     
 -   در ابتدای اسکریپت، `PATH` را تنظیم کنید:
     
-    ```
+    ```bash
     export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     ```
     
@@ -364,7 +364,7 @@ crontab -e
 
 **راه‌حل:** همیشه خروجی را به یک فایل لاگ هدایت کنید:
 
-```
+```bash
 0 2 * * * /opt/scripts/backup.sh >> /var/log/backup.log 2>&1
 ```
 
@@ -378,7 +378,7 @@ crontab -e
 
 cron
 
-```
+```bash
 # متغیرهای محیطی سفارشی
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -425,7 +425,7 @@ MAILTO=admin@example.com
 
 **الگوی نهایی برای یک اسکریپت اتوماسیون:**
 
-```
+```bash
 #!/bin/bash
 set -Eeuo pipefail
 

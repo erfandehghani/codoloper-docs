@@ -22,7 +22,7 @@ order: 3
 
 بیا با مثال ببینیم:
 
-```
+```js
 // این متغیرها در فضای سراسری (Global) تعریف شده‌اند
 const num1 = 20;
 const num2 = 3;
@@ -65,7 +65,7 @@ console.log(getScore()); // "Chamakh scored 5"
 
 بیا یک مثال کلاسیک ببینیم:
 
-```
+```js
 const pet = function (name) {
   const getName = function () {
     return name; // تابع داخلی به متغیر name دسترسی دارد
@@ -84,7 +84,7 @@ console.log(myPet()); // خروجی: "Vivie"
 
 با کلوژر می‌تونی کاری کنی که هیچ‌کس نتونه دیتای متغیرهات رو دستکاری کنه، مگر اینکه خودش از متدهایی که براش گذاشتی استفاده کنه. به این سیستمِ مدیریت حیوان خانگی نگاه کن:
 
-```
+```js
 const createPet = function (name) {
   let sex; // این متغیر کاملاً مخفی و خصوصیه
 
@@ -117,7 +117,7 @@ console.log(myPet.getName()); // Oliver
 
 می‌تونی از الگوی IIFE استفاده کنی تا یک دیتای حساس (مثل توکن یا کلید API) رو جوری قفل کنی که از هیچ‌جای برنامه قابل تغییر نباشه:
 
-```
+```js
 const getCode = (function () {
   const apiCode = "0]Eal(eh&2"; // کدی که نمی‌خوایم کسی تغییرش بده
 
@@ -142,7 +142,7 @@ console.log(getCode()); // "0]Eal(eh&2"
 
 به این رابطه زنجیره‌ای می‌گن **زنجیره محدوده (Scope Chaining)**:
 
-```
+```js
 function A(x) {
   function B(y) {
     function C(z) {
@@ -165,7 +165,7 @@ A(1); // خروجی در کنسول: 6 (که حاصل 1 + 2 + 3 هست)
 
 بیا با این مثال بررسی کنیم:
 
-```
+```js
 function outside() {
   const x = 5; // متغیر لایه بیرونی
   

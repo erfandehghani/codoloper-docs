@@ -19,7 +19,7 @@ order: 1
 
 بدون کامپایلر، برای جلوگیری از رندرهای اضافه ناچار بودید کدهای خود را غرق در هوک‌های بهینه‌سازی کنید:
 
-```
+```jsx
 import { useMemo, useCallback, memo } from 'react';
 
 const ExpensiveComponent = memo(function ExpensiveComponent({ data, onClick }) {
@@ -49,7 +49,7 @@ const ExpensiveComponent = memo(function ExpensiveComponent({ data, onClick }) {
 
 با ورود کامپایلر راکت، شما دقیقاً همان کد را بدون نیاز به هیچ‌گونه هوکِ بهینه‌سازی دستی، کاملاً ساده و روان می‌نویسید. کامپایلر خودش در زمان خروجی گرفتن از پروژه، بهترین نوع ذخیره‌سازی در حافظه را اعمال می‌کند:
 
-```
+```jsx
 // نیازی به لود کردن useMemo، useCallback یا memo نیست!
 function ExpensiveComponent({ data, onClick }) {
   const processedData = expensiveProcessing(data);

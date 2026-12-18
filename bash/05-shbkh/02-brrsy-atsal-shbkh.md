@@ -15,7 +15,7 @@ order: 2
 
 ساختار کلی این دستور به شکل زیر است:
 
-```
+```bash
 ping [options] destination
 ```
 
@@ -39,25 +39,25 @@ ping [options] destination
 
 ارسال بی‌وقفه بسته به آدرس `google.com` (با `Ctrl+C` متوقف می‌شود):
 
-```
+```bash
 ping google.com
 ```
 
 ارسال ۵ بسته به آدرس `8.8.8.8` با فاصله ۰.۵ ثانیه:
 
-```
+```bash
 ping -c 5 -i 0.5 8.8.8.8
 ```
 
 تست اتصال به یک میزبان IPv6:
 
-```
+```bash
 ping -6 google.com
 ```
 
 مشاهده خلاصه آمار پس از ارسال ۱۰ بسته:
 
-```
+```bash
 ping -q -c 10 192.168.1.1
 ```
 
@@ -69,7 +69,7 @@ ping -q -c 10 192.168.1.1
 
 ساختار کلی:
 
-```
+```bash
 traceroute [options] host [packet_len]
 ```
 
@@ -93,19 +93,19 @@ traceroute [options] host [packet_len]
 
 ردیابی مسیر به `google.com` با روش پیش‌فرض:
 
-```
+```bash
 traceroute google.com
 ```
 
 ردیابی مسیر با بسته‌های ICMP (گاهی از فایروال‌ها عبور می‌کند):
 
-```
+```bash
 traceroute -I google.com
 ```
 
 ردیابی مسیر به یک میزبان خاص با محدود کردن هاپ‌ها به ۲۰:
 
-```
+```bash
 traceroute -m 20 192.168.1.1
 ```
 
@@ -117,7 +117,7 @@ traceroute -m 20 192.168.1.1
 
 ساختار کلی:
 
-```
+```bash
 tracepath [options] destination
 ```
 
@@ -142,13 +142,13 @@ tracepath [options] destination
 
 ردیابی مسیر و کشف MTU برای مقصد `example.com`:
 
-```
+```bash
 tracepath example.com
 ```
 
 ردیابی با حداکثر ۱۵ هاپ و نمایش عددی آدرس‌ها:
 
-```
+```bash
 tracepath -m 15 -n 192.168.1.1
 ```
 

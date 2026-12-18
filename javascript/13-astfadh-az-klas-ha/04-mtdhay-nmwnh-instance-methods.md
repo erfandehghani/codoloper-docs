@@ -13,7 +13,7 @@ order: 4
 
 برای کلاس `Color` خودمان، می‌توانیم متدی به نام `getRed` اضافه کنیم که مقدار قرمزِ رنگ را برمی‌گرداند:
 
-```
+```js
 class Color {
   constructor(r, g, b) {
     this.values = [r, g, b];
@@ -29,7 +29,7 @@ console.log(red.getRed()); // خروجی: 255
 
 اگر با قابلیت متدهای کلاس آشنا نباشید، شاید وسوسه شوید که تابع را در داخل خودِ متد سازنده تعریف کنید:
 
-```
+```js
 class Color {
   constructor(r, g, b) {
     this.values = [r, g, b];
@@ -42,7 +42,7 @@ class Color {
 
 این روش هم کار می‌کند. اما مشکل بزرگ اینجاست که با این کار، **هر بار که یک نمونه از `Color` ساخته می‌شود، یک تابع کاملاً جدید در حافظه ایجاد می‌شود**؛ حتی با اینکه همه‌ی آن‌ها دقیقاً یک کار یکسان را انجام می‌دهند!
 
-```
+```js
 console.log(new Color().getRed === new Color().getRed); // خروجی: false
 ```
 
@@ -52,7 +52,7 @@ console.log(new Color().getRed === new Color().getRed); // خروجی: false
 
 به همین ترتیب، می‌توانیم متد جدیدی به نام `setRed` بسازیم که مقدار قرمزِ رنگ را تغییر داده و تنظیم کند:
 
-```
+```js
 class Color {
   constructor(r, g, b) {
     this.values = [r, g, b];

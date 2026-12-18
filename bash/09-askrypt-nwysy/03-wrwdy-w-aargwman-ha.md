@@ -17,7 +17,7 @@ order: 3
 
 #### سینتکس پایه
 
-```
+```bash
 read [options] [var_name ...]
 ```
 
@@ -41,7 +41,7 @@ read [options] [var_name ...]
 
 **۱. دریافت یک ورودی ساده:**
 
-```
+```bash
 #!/bin/bash
 read -p "نام خود را وارد کنید: " name
 echo "سلام، $name!"
@@ -49,7 +49,7 @@ echo "سلام، $name!"
 
 **۲. دریافت چندین مقدار در یک خط:**
 
-```
+```bash
 #!/bin/bash
 read -p "نام و نام خانوادگی: " first_name last_name
 echo "نام: $first_name"
@@ -60,7 +60,7 @@ echo "نام خانوادگی: $last_name"
 
 **۳. دریافت پسورد (حالت silent):**
 
-```
+```bash
 #!/bin/bash
 read -s -p "رمز عبور را وارد کنید: " password
 echo
@@ -71,7 +71,7 @@ echo "رمز عبور وارد شد."
 
 بدون `-r`، بک‌اسلش‌ها به‌عنوان کاراکتر escape عمل می‌کنند:
 
-```
+```bash
 $ read var
 Hello\ World
 $ echo $var
@@ -80,7 +80,7 @@ Hello World
 
 با `-r`، بک‌اسلش به‌عنوان بخشی از متن حفظ می‌شود:
 
-```
+```bash
 $ read -r var
 Hello\ World
 $ echo $var
@@ -89,7 +89,7 @@ Hello\ World
 
 **۵. خواندن ورودی از یک رشته (اینجا-داکیومنت یا here-string):**
 
-```
+```bash
 #!/bin/bash
 read -r line <<< "این یک متن نمونه است"
 echo "$line"
@@ -97,7 +97,7 @@ echo "$line"
 
 **۶. استفاده از `read` در حلقه برای پردازش خط‌به‌خط یک فایل:**
 
-```
+```bash
 #!/bin/bash
 while IFS= read -r line; do
     echo "خط: $line"
@@ -123,7 +123,7 @@ done < "/etc/passwd"
 
 اسکریپت `greet.sh`:
 
-```
+```bash
 #!/bin/bash
 echo "سلام، $1 عزیز!"
 echo "شما $2 سال دارید."
@@ -131,7 +131,7 @@ echo "شما $2 سال دارید."
 
 اجرا:
 
-```
+```bash
 $ ./greet.sh علی ۲۵
 سلام، علی عزیز!
 شما ۲۵ سال دارید.
@@ -139,7 +139,7 @@ $ ./greet.sh علی ۲۵
 
 توجه کنید که آرگومان‌ها بر اساس **فاصله** (whitespace) از هم جدا می‌شوند. اگر آرگومانی خود شامل فاصله باشد، باید آن را در **گیومه** قرار دهید:
 
-```
+```bash
 $ ./greet.sh "علی رضایی" ۲۵
 سلام، علی رضایی عزیز!
 شما ۲۵ سال دارید.
@@ -155,7 +155,7 @@ Bash مجموعه‌ای از پارامترهای ویژه را در اختیا
 
 `$@` به تمام پارامترهای موقعیتی (از `$1` به بعد) گسترش می‌یابد. وقتی درون گیومه‌ی دوگانه قرار گیرد — یعنی `"$@"` — هر پارامتر به‌عنوان یک **کلمه‌ی جداگانه** و با حفظ فاصله‌های درون آن در نظر گرفته می‌شود.
 
-```
+```bash
 #!/bin/bash
 # script: show_args.sh
 for arg in "$@"; do
@@ -165,7 +165,7 @@ done
 
 اجرا:
 
-```
+```bash
 $ ./show_args.sh "سلام دنیا" Bash "scripting is fun"
 آرگومان: سلام دنیا
 آرگومان: Bash
@@ -178,7 +178,7 @@ $ ./show_args.sh "سلام دنیا" Bash "scripting is fun"
 
 `$*` نیز به تمام پارامترهای موقعیتی گسترش می‌یابد، اما وقتی درون گیومه‌ی دوگانه قرار گیرد — یعنی `"$*"` — تمام آرگومان‌ها به‌صورت **یک رشته‌ی واحد** با کاراکتر جداساز (اولین کاراکتر متغیر `IFS`) به هم می‌چسبند.
 
-```
+```bash
 #!/bin/bash
 # script: show_star.sh
 for arg in "$*"; do
@@ -188,7 +188,7 @@ done
 
 اجرا:
 
-```
+```bash
 $ ./show_star.sh "سلام دنیا" Bash "scripting is fun"
 آرگومان: سلام دنیا Bash scripting is fun
 ```
@@ -208,14 +208,14 @@ $ ./show_star.sh "سلام دنیا" Bash "scripting is fun"
 
 `$#` تعداد پارامترهای موقعیتی (تعداد آرگومان‌های داده‌شده به اسکریپت) را برمی‌گرداند.
 
-```
+```bash
 #!/bin/bash
 echo "تعداد آرگومان‌ها: $#"
 ```
 
 اجرا:
 
-```
+```bash
 $ ./count.sh a b c
 تعداد آرگومان‌ها: 3
 ```
@@ -224,7 +224,7 @@ $ ./count.sh a b c
 
 `$?` کد خروج (exit status) آخرین دستور اجراشده در پیش‌زمینه را برمی‌گرداند. مقدار `0` به معنای موفقیت و هر مقدار غیرصفر به معنای خطا یا شکست است.
 
-```
+```bash
 #!/bin/bash
 ls /non-existent-directory
 echo "کد خروج: $?"
@@ -232,7 +232,7 @@ echo "کد خروج: $?"
 
 خروجی:
 
-```
+```bash
 ls: cannot access '/non-existent-directory': No such file or directory
 کد خروج: 2
 ```
@@ -241,14 +241,14 @@ ls: cannot access '/non-existent-directory': No such file or directory
 
 `$0` به نام شل یا اسکریپت در حال اجرا گسترش می‌یابد.
 
-```
+```bash
 #!/bin/bash
 echo "نام اسکریپت: $0"
 ```
 
 اجرا:
 
-```
+```bash
 $ ./my_script.sh
 نام اسکریپت: ./my_script.sh
 ```
@@ -269,7 +269,7 @@ $ ./my_script.sh
 
 #### سینتکس
 
-```
+```bash
 getopts OPTSTRING VARNAME [ARGS...]
 ```
 
@@ -303,7 +303,7 @@ getopts OPTSTRING VARNAME [ARGS...]
 
 اسکریپتی که از آپشن‌های `-f` (با آرگومان)، `-v` (بدون آرگومان) و `-h` (راهنما) پشتیبانی می‌کند:
 
-```
+```bash
 #!/bin/bash
 
 # فعال‌سازی حالت خطای خاموش
@@ -346,19 +346,19 @@ echo "آرگومان‌های باقی‌مانده: $@"
 
 اجرا:
 
-```
+```bash
 $ ./script.sh -f myfile.txt -v arg1 arg2
 فایل انتخاب شده: myfile.txt
 حالت verbose فعال شد
 آرگومان‌های باقی‌مانده: arg1 arg2
 ```
 
-```
+```bash
 $ ./script.sh -h
 استفاده: ./script.sh [-f فایل] [-v] [-h]
 ```
 
-```
+```bash
 $ ./script.sh -x
 خطا: آپشن نامعتبر -x
 ```

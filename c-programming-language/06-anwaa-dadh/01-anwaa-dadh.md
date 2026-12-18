@@ -41,7 +41,7 @@ order: 1
 
 با استفاده از کلمات کلیدی `signed`، `unsigned`، `short` و `long` می‌توان محدوده و اندازه انواع اولیه را تغییر داد:
 
-```
+```c
 unsigned int positiveNumber;   // فقط اعداد مثبت (۰ تا ۴,۲۹۴,۹۶۷,۲۹۵)
 signed int number;             // اعداد مثبت و منفی (پیش‌فرض)
 short int smallNumber;         // عدد صحیح با اندازه کوچک‌تر
@@ -67,21 +67,21 @@ long long int veryLargeNumber; // عدد صحیح بسیار بزرگ (C99)
 
 **آرایه (Array)**:
 
-```
+```c
 int scores[10];        // آرایه‌ای از ۱۰ عدد صحیح
 char name[50];         // آرایه‌ای از ۵۰ کاراکتر (رشته)
 ```
 
 **اشاره‌گر (Pointer)**:
 
-```
+```c
 int *ptr;              // اشاره‌گر به یک عدد صحیح
 char *str;             // اشاره‌گر به یک کاراکتر (معمولاً برای رشته‌ها)
 ```
 
 **ساختار (Structure)**:
 
-```
+```c
 struct Student {
     int id;
     char name[50];
@@ -91,7 +91,7 @@ struct Student {
 
 **اتحاد (Union)**:
 
-```
+```c
 union Data {
     int i;
     float f;

@@ -42,7 +42,7 @@ order: 7
 
 استفاده از `push()` آرایه اصلی استیت را دچار جهش (Mutation) می‌کند. روش اصولی، بهره‌گیری از نحو **Array Spread (`...`)** است:
 
-```
+```js
 // اضافه کردن به انتهای آرایه (مشابه push)
 setArtists([
   ...artists, // تمام آیتم‌های قدیمی را پهن کن
@@ -52,7 +52,7 @@ setArtists([
 
 اگر می‌خواهید آیتم جدید به **ابتدای آرایه** اضافه شود (مشابه رفتار `unshift`)، کافی است جای المان جدید و اپراتور اسپردا را عوض کنید:
 
-```
+```js
 // اضافه کردن به ابتدای آرایه (مشابه unshift)
 setArtists([
   { id: nextId++, name: name },
@@ -64,7 +64,7 @@ setArtists([
 
 راحت‌ترین راه برای حذف یک المان، استفاده از متد **`filter()`** است. این متد بدون تغییر دادن آرایه اصلی، یک آرایه جدید صاف‌شده تولید می‌کند:
 
-```
+```js
 const [artists, setArtists] = useState(initialArtists);
 
 function handleDelete(artistId) {
@@ -79,7 +79,7 @@ function handleDelete(artistId) {
 
 اگر می‌خواهید ساختار یا مقادیر برخی از اعضای آرایه را تغییر دهید، متد **`map()`** بهترین گزینه است. برای مثال اگر آرایه‌ای از اشکال هندسی دارید و می‌خواهید فقط دایره‌ها را ۵۰ پیکسل به پایین جابجا کنید:
 
-```
+```js
 function handleMoveCircles() {
   const nextShapes = shapes.map(shape => {
     if (shape.type === 'square') {
@@ -99,7 +99,7 @@ function handleMoveCircles() {
 
 اگر قصد دارید فیلد یا مقداری را در یک ایندکس (Index) خاص جایگزین کنید، باز هم از `map()` استفاده کنید. آرگومان دوم کل‌بکِ `map` به شما ایندکس فعلی را می‌دهد:
 
-```
+```js
 function handleIncrementClick(index) {
   const nextCounters = counters.map((counter, i) => {
     if (i === index) {
@@ -116,7 +116,7 @@ function handleIncrementClick(index) {
 
 گاهی نیاز است المانی را دقیقاً در یک موقعیت میانی (نه ابتدا و نه انتها) درج کنید. ترکیب متد **`slice()`** و نحو اسپرد این کار را ممکن می‌سازد:
 
-```
+```js
 function handleInsert(name) {
   const insertAt = 1; // فرض کنید می‌خواهیم در ایندکس ۱ درج کنیم
   const nextArtists = [
@@ -132,7 +132,7 @@ function handleInsert(name) {
 
 متدهای `sort()` و `reverse()` آرایه اصلی را دستکاری می‌کنند. راهکار اصولی این است که **ابتدا یک کپی سطحی از آرایه بگیرید** و سپس متدهای مذکور را روی نسخه کپی اجرا کنید:
 
-```
+```js
 function handleReverse() {
   const nextList = [...list]; // ابتدا یک کپی مجزا بساز
   nextList.reverse();        // حالا متد مخرب را روی کپی اعمال کن (بی‌خطر)
@@ -146,7 +146,7 @@ function handleReverse() {
 
 به این کد باگ‌دار نگاه کنید:
 
-```
+```js
 const nextList = [...list];
 nextList[0].seen = true; // ❌ اشتباه بزرگ! شیء اصلی موجود در استیت دستکاری شد.
 setList(nextList);
@@ -158,7 +158,7 @@ setList(nextList);
 
 برای حل این مشکل، هنگام به‌روزرسانی شیء درون آرایه، باید خود آن شیء را هم کپی کنید:
 
-```
+```js
 setMyList(myList.map(artwork => {
   if (artwork.id === artworkId) {
     // یک شیء کاملاً جدید با تغییرات مشخص بساز و کپی کن
@@ -173,7 +173,7 @@ setMyList(myList.map(artwork => {
 
 اگر آرایه‌های تودرتو دارید یا مدیریت کپی‌های لایه به لایه با `map` کدهای شما را طولانی و پیچیده کرده است، از **Immer** استفاده کنید. با Immer ظاهر کدهای شما کاملاً شبیه به متدهای دستکاری مستقیم (Mutation) می‌شود، اما ساختار زیرین کدهای شما ۱۰۰٪ ایمن و تغییرناپذیر باقی می‌ماند:
 
-```
+```js
 import { useImmer } from 'use-immer';
 
 export default function BucketList() {

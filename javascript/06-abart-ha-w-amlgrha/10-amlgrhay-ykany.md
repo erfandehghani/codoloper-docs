@@ -15,7 +15,7 @@ order: 10
 
 عملگر `delete` ویژگی (Property) یک شیء را حذف می‌کند. ساختار نوشتن آن به این صورت است:
 
-```
+```js
 delete object.property;
 delete object[propertyKey];
 delete objectName[index];
@@ -25,7 +25,7 @@ delete objectName[index];
 
 اگر عملگر `delete` موفقیت‌آمیز باشد، آن ویژگی را از شیء پاک می‌کند. تلاش برای دسترسی به آن ویژگی پس از حذف، مقدار `undefined` را برمی‌گرداند. این عملگر در صورت ممکن بودن عملیات، مقدار `true` و در غیر این صورت مقدار `false` را برمی‌گرداند:
 
-```
+```js
 delete Math.PI; // مقدار false برمی‌گرداند (ویژگی‌های non-configurable حذف نمی‌شوند)
 
 const myObj = { h: 4 };
@@ -42,7 +42,7 @@ delete myObj.h; // مقدار true برمی‌گرداند (ویژگی‌های 
 
 فرض کنید متغیرهای زیر را تعریف کرده‌ایم:
 
-```
+```js
 const myFun = () => 5 + 2;
 const shape = "round";
 const size = 1;
@@ -52,7 +52,7 @@ const today = new Date();
 
 عملگر `typeof` برای این متغیرها نتایج زیر را برمی‌گرداند:
 
-```
+```js
 typeof myFun;       // مقدار "function" را برمی‌گرداند
 typeof shape;       // مقدار "string" را برمی‌گرداند
 typeof size;        // مقدار "number" را برمی‌گرداند
@@ -63,21 +63,21 @@ typeof doesntExist; // مقدار "undefined" را برمی‌گرداند
 
 برای کلمات کلیدی `true` و `null`، نتایج به این صورت است:
 
-```
+```js
 typeof true; // مقدار "boolean" را برمی‌گرداند
 typeof null; // مقدار "object" را برمی‌گرداند
 ```
 
 برای یک عدد یا رشته معمولی، خروجی به این صورت است:
 
-```
+```js
 typeof 62;            // مقدار "number" را برمی‌گرداند
 typeof "Hello world"; // مقدار "string" را برمی‌گرداند
 ```
 
 برای ویژگی‌های یک شیء، این عملگر نوع مقداری را که آن ویژگی درون خود دارد برمی‌گرداند:
 
-```
+```js
 typeof document.lastModified; // مقدار "string" را برمی‌گرداند
 typeof window.length;         // مقدار "number" را برمی‌گرداند
 typeof Math.LN2;              // مقدار "number" را برمی‌گرداند
@@ -85,7 +85,7 @@ typeof Math.LN2;              // مقدار "number" را برمی‌گردان�
 
 برای متدها و توابع، عملگر `typeof` نتایج زیر را خروجی می‌دهد:
 
-```
+```js
 typeof blur;        // مقدار "function" را برمی‌گرداند
 typeof parseInt;    // مقدار "function" را برمی‌گرداند
 typeof shape.split; // مقدار "function" را برمی‌گرداند
@@ -93,7 +93,7 @@ typeof shape.split; // مقدار "function" را برمی‌گرداند
 
 برای اشیاء از پیش تعریف‌شده (Predefined objects)، نتایج به این صورت است:
 
-```
+```js
 typeof Date;     // مقدار "function" را برمی‌گرداند
 typeof Function; // مقدار "function" را برمی‌گرداند
 typeof Math;     // مقدار "object" را برمی‌گرداند

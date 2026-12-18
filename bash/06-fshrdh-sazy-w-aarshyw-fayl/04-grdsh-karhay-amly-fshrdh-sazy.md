@@ -15,7 +15,7 @@ order: 4
 
 برای فشرده‌سازی یک فایل مجزا، ابزارهای مستقلی مانند `gzip`، `bzip2`، `xz` و همچنین `zip` و `7z` قابل استفاده هستند.
 
-```
+```bash
 # فشرده‌سازی با gzip (پیش‌فرض: حذف فایل اصلی و جایگزینی با پسوند .gz)
 gzip document.txt
 # خروجی: document.txt.gz
@@ -51,7 +51,7 @@ zip document.zip document.txt
 -   **`zip` و `7z`**: به‌صورت توکار از دایرکتوری پشتیبانی می‌کنند.
     
 
-```
+```bash
 # ایجاد TAR.GZ از یک دایرکتوری (پرچم -z برای gzip)
 tar -czvf backup.tar.gz /path/to/directory/
 
@@ -82,7 +82,7 @@ zip -r archive.zip /path/to/directory/
 
 **خانواده TAR**: نسخه‌های جدید `tar` (GNU tar) به‌طور خودکار نوع فشرده‌سازی را از روی پسوند فایل تشخیص می‌دهند، بنابراین نیازی به ذکر `-z`، `-j` یا `-J` در هنگام استخراج نیست:
 
-```
+```bash
 # استخراج خودکار هر نوع TAR فشرده (گزینه -x برای extract و -v برای verbose)
 tar -xvf archive.tar.gz
 tar -xvf archive.tar.bz2
@@ -92,7 +92,7 @@ tar -xvf archive.tar   # برای TAR بدون فشرده‌سازی هم کار
 
 **استخراج ZIP**:
 
-```
+```bash
 # استخراج در دایرکتوری جاری
 unzip archive.zip
 
@@ -102,7 +102,7 @@ unzip archive.zip -d /target/directory/
 
 **استخراج 7Z**:
 
-```
+```bash
 # استخراج در دایرکتوری جاری
 7z x archive.7z
 
@@ -114,7 +114,7 @@ unzip archive.zip -d /target/directory/
 
 **استخراج فایل‌های تکی فشرده‌شده با gzip/bzip2/xz**:
 
-```
+```bash
 # gunzip معادل gzip -d است
 gunzip document.txt.gz
 
@@ -133,7 +133,7 @@ unxz document.txt.xz
 
 اکثر ابزارها سطوح فشرده‌سازی را از `0` (بدون فشرده‌سازی، فقط بسته‌بندی) تا `9` (بیشترین فشرده‌سازی، کندترین سرعت) پشتیبانی می‌کنند. سطح پیش‌فرض معمولاً `6` است که تعادل مناسبی بین سرعت و حجم دارد.
 
-```
+```bash
 # gzip با سطح 1 (سریع‌ترین، کمترین فشرده‌سازی)
 gzip -1 large_file.log
 

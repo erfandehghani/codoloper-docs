@@ -21,7 +21,7 @@ order: 8
 
 اکثر توزیع‌های مدرن لینوکس به‌صورت پیش‌فرض از ACL پشتیبانی می‌کنند. برای اطمینان از فعال بودن آن روی فایل‌سیستم موردنظر، از دستور زیر استفاده کنید:
 
-```
+```bash
 mount | grep acl
 ```
 
@@ -31,13 +31,13 @@ mount | grep acl
 
 1.  فایل `/etc/fstab` را ویرایش کنید و گزینه‌ی `acl` را به پارتیشن موردنظر اضافه کنید:
     
-    ```
+    ```bash
     /dev/sda1 / ext4 defaults,acl 0 1
     ```
     
 2.  سپس پارتیشن را با گزینه‌های جدید remount کنید:
     
-    ```
+    ```bash
     sudo mount -o remount,acl /
     ```
     
@@ -48,13 +48,13 @@ mount | grep acl
 
 -   در توزیع‌های مبتنی بر دبیان (اوبونتو، دبیان):
     
-    ```
+    ```bash
     sudo apt install acl
     ```
     
 -   در توزیع‌های مبتنی بر رد هت (CentOS، RHEL، Fedora):
     
-    ```
+    ```bash
     sudo yum install acl
     # یا
     sudo dnf install acl
@@ -69,7 +69,7 @@ mount | grep acl
 
 ### سینتکس پایه
 
-```
+```bash
 getfacl <file/dir>
 ```
 
@@ -86,13 +86,13 @@ getfacl <file/dir>
 
 #### مثال
 
-```
+```bash
 getfacl /project/report.txt
 ```
 
 خروجی نمونه:
 
-```
+```bash
 # file: report.txt
 # owner: root
 # group: root
@@ -119,7 +119,7 @@ other::---
 
 ### سینتکس کلی
 
-```
+```bash
 setfacl [گزینه‌ها] "قانون" <file/dir>
 ```
 
@@ -129,7 +129,7 @@ setfacl [گزینه‌ها] "قانون" <file/dir>
 
 #### فرمت قانون
 
-```
+```bash
 [نوع]:[نام]:[مجوزها]
 ```
 
@@ -151,19 +151,19 @@ setfacl [گزینه‌ها] "قانون" <file/dir>
 
 1.  **دادن دسترسی خواندن و نوشتن به یک کاربر خاص**:
     
-    ```
+    ```bash
     sudo setfacl -m u:ahmad:rw- /project/report.txt
     ```
     
 2.  **دادن دسترسی خواندن و اجرا به یک گروه خاص**:
     
-    ```
+    ```bash
     sudo setfacl -m g:marketing:r-x /project/
     ```
     
 3.  **دادن دسترسی کامل به یک کاربر**:
     
-    ```
+    ```bash
     sudo setfacl -m u:johnny:rwx abc
     ```
     
@@ -172,7 +172,7 @@ setfacl [گزینه‌ها] "قانون" <file/dir>
 
 گزینه‌ی `-x` برای حذف یک قانون ACL خاص (بدون حذف بقیه) استفاده می‌شود.
 
-```
+```bash
 # حذف قانون مربوط به کاربر ahmad
 sudo setfacl -x u:ahmad /project/report.txt
 
@@ -184,7 +184,7 @@ sudo setfacl -x g:marketing /project/
 
 گزینه‌ی `-b` همه‌ی ورودی‌های ACL (به جز ورودی‌های پایه) را یک‌باره حذف می‌کند.
 
-```
+```bash
 sudo setfacl -b /project/report.txt
 ```
 
@@ -192,7 +192,7 @@ sudo setfacl -b /project/report.txt
 
 گزینه‌ی `-k` فقط ورودی‌های ACL پیش‌فرض را حذف می‌کند.
 
-```
+```bash
 sudo setfacl -k /project/
 ```
 
@@ -208,7 +208,7 @@ sudo setfacl -k /project/
 
 برای تنظیم ACL پیش‌فرض، از گزینه‌ی `-d` (مخفف default) به همراه `-m` استفاده می‌شود.
 
-```
+```bash
 sudo setfacl -dm u:ahmad:rwx /project/
 ```
 
@@ -216,7 +216,7 @@ sudo setfacl -dm u:ahmad:rwx /project/
 
 ### ترکیب ACL پیش‌فرض برای گروه‌ها
 
-```
+```bash
 sudo setfacl -dm g:marketing:rx /data/
 ```
 
@@ -224,13 +224,13 @@ sudo setfacl -dm g:marketing:rx /data/
 
 با دستور `getfacl` روی دایرکتوری، ورودی‌های پیش‌فرض با پیشوند `default:` مشخص می‌شوند:
 
-```
+```bash
 getfacl /project/
 ```
 
 خروجی نمونه:
 
-```
+```bash
 # file: project/
 # owner: root
 # group: root
@@ -250,7 +250,7 @@ default:other::---
 
 برای اعمال یک قانون ACL به **همه‌ی فایل‌ها و زیردایرکتوری‌های موجود** در یک مسیر، از گزینه‌ی `-R` (مخفف recursive) استفاده می‌شود.
 
-```
+```bash
 sudo setfacl -R -m u:ahmad:rwx /project/
 ```
 
@@ -272,7 +272,7 @@ sudo setfacl -R -m u:ahmad:rwx /project/
 
 می‌توانید ماسک را به‌صورت دستی تنظیم کنید:
 
-```
+```bash
 sudo setfacl -m m:rx /project/report.txt
 ```
 
@@ -297,7 +297,7 @@ sudo setfacl -m m:rx /project/report.txt
 
 ### سناریو ۱: دسترسی خواندن برای یک کاربر خارج از گروه
 
-```
+```bash
 # به کاربر ahmad اجازه‌ی خواندن فایل report.pdf را بدهید
 sudo setfacl -m u:ahmad:r-- /var/reports/report.pdf
 
@@ -307,7 +307,7 @@ getfacl /var/reports/report.pdf
 
 ### سناریو ۲: دایرکتوری اشتراکی با دسترسی گروهی و کاربر خاص
 
-```
+```bash
 # ایجاد دایرکتوری پروژه
 mkdir /project
 
@@ -325,7 +325,7 @@ sudo setfacl -dm g:developers:rwx /project
 
 ### سناریو ۳: حذف کامل ACL از یک فایل
 
-```
+```bash
 sudo setfacl -b /project/report.txt
 ```
 

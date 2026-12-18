@@ -29,7 +29,7 @@ order: 2
 
 گاهی اوقات شک می‌کنید که برای دو متغیر از دو استیت جداگانه استفاده کنید یا یک شیء واحد:
 
-```
+```js
 // روش اول: تفکیک شده
 const [x, setX] = useState(0);
 const [y, setY] = useState(0);
@@ -48,7 +48,7 @@ const [position, setPosition] = useState({ x: 0, y: 0 });
 
 به این نمونه فرم ثبت نظر نگاه کنید که از دو متغیر بولین استفاده کرده است:
 
-```
+```js
 const [text, setText] = useState('');
 const [isSending, setIsSending] = useState(false);
 const [isSent, setIsSent] = useState(false);
@@ -58,7 +58,7 @@ const [isSent, setIsSent] = useState(false);
 
 بهترین راه‌حل، جایگزینی آن‌ها با یک استیت رشته‌ای واحد به نام `status` است که در هر لحظه فقط یکی از سه حالت معتبر را می‌پذیرد: `'typing'`، `'sending'` یا `'sent'`:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function FeedbackForm() {
@@ -93,7 +93,7 @@ export default function FeedbackForm() {
 
 یکی از رایج‌ترین اشتباهات، ذخیره کردن مقادیری در استیت است که خودشان از روی دیگر استیت‌ها قابل محاسبه هستند. به این مثال اشتباه توجه کنید:
 
-```
+```js
 // ❌ ساختار اشتباه و دارای افزونگی
 const [firstName, setFirstName] = useState('');
 const [lastName, setLastName] = useState('');
@@ -102,7 +102,7 @@ const [fullName, setFullName] = useState(''); // اشتباه!
 
 چرا `fullName` اشتباه است؟ چون تغییرات آن به شدت وابسته به دو استیت دیگر است و باید در تمام `onChange`ها آن را به صورت دستی آپدیت کنید. به جای این کار، آن را از استیت حذف کرده و به عنوان یک متغیر معمولی در بدنه کامپوننت محاسبه کنید:
 
-```
+```js
 //  ساختار بهینه و بدون افزونگی
 const [firstName, setFirstName] = useState('');
 const [lastName, setLastName] = useState('');
@@ -115,7 +115,7 @@ const fullName = firstName + ' ' + lastName;
 
 تصور کنید لیستی از تنقلات سفر دارید و می‌خواهید کاربر بتواند یکی از آن‌ها را انتخاب کند:
 
-```
+```js
 // ❌ ساختار اشتباه (ذخیره کامل آبجکت انتخابی)
 const [items, setItems] = useState([
   { title: 'چیپس', id: 0 },
@@ -128,7 +128,7 @@ const [selectedItem, setSelectedItem] = useState(items[0]); // کپی کل آب�
 
 **راه‌حل بهینه:** به جای ذخیره کل آبجکت، فقط شناسه (`id`) آیتم انتخابی را ذخیره کنید:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Menu() {
@@ -171,7 +171,7 @@ export default function Menu() {
 
 ### ساختار تخت (Normalized Structure)
 
-```
+```js
 export const initialTravelPlan = {
   0: { id: 0, title: '(Root)', childIds: [1, 2] },
   1: { id: 1, title: 'زمین', childIds: [3, 4] },
@@ -183,7 +183,7 @@ export const initialTravelPlan = {
 
 حالا اگر بخواهید «آسیا» (شناسه ۳) را از لایه فرزندان «زمین» (شناسه ۱) حذف کنید، نیازی به کپی کردن کل درخت لایوت ندارید؛ بلکه به سادگی و در دو مرحله استیت را به‌روزرسانی می‌کنید:
 
-```
+```js
 function handleComplete(parentId: number, childId: number) {
   const parent = plan[parentId];
   

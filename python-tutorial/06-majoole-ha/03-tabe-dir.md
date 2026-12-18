@@ -9,7 +9,7 @@ order: 3
 
 تابع داخلی `dir()` برای فهمیدن اینکه یک ماژول چه نام‌هایی را تعریف می‌کند استفاده می‌شود. این یک لیست مرتب از رشته‌ها برمی‌گرداند:
 
-```
+```pycon
 >>> import fibo, sys
 >>> dir(fibo)
 ['__name__', 'fib', 'fib2']
@@ -21,7 +21,7 @@ order: 3
 
 بدون آرگومان‌ها، `dir()` نام‌هایی را که در حال حاضر تعریف کرده‌اید لیست می‌کند:
 
-```
+```pycon
 >>> a = [1, 2, 3, 4, 5]
 >>> import fibo
 >>> fib = fibo.fib
@@ -33,7 +33,7 @@ order: 3
 
 `dir()` نام توابع و متغیرهای داخلی را لیست نمی‌کند. اگر لیستی از آن‌ها می‌خواهید، در ماژول استاندارد `builtins` تعریف شده‌اند:
 
-```
+```pycon
 >>> import builtins
 >>> dir(builtins)
 ['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',

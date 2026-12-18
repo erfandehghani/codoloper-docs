@@ -24,7 +24,7 @@ order: 2
 
 بیا یک نمونه کد ساده از نحوه تفسیر این ساختار را ببینیم:
 
-```
+```js
 // این دو مورد زمان پاس داده شدن به دیگر APIهای Intl کاملاً با هم برابر هستند
 const locale1 = new Intl.Locale("en-US");
 const locale2 = new Intl.Locale("en-Latn-US");
@@ -57,7 +57,7 @@ console.log(locale2.language, locale2.script, locale2.region); // "en", "Latn", 
 
 اگر برای نمونه از `Intl.DateTimeFormat` استفاده کنیم، هر دو خط کد زیر کاملاً مشابه هم عمل کرده و یک فرمت‌کننده بر اساس **تقویم عبری** می‌سازند:
 
-```
+```js
 // روش اول: اضافه کردن مستقیم به انتهای تگ زبان
 const df1 = new Intl.DateTimeFormat("en-US-u-ca-hebrew");
 
@@ -73,7 +73,7 @@ const df2 = new Intl.DateTimeFormat("en-US", { calendar: "hebrew" });
 
 تقویم پیش‌فرض تئوریک، کاملاً به این بستگی دارد که از آن لوکال در چه APIای استفاده می‌کنید! بنابراین برای به دست آوردن تقویم پیش‌فرض لوکالِ `en-US` زمانی که در `Intl.DateTimeFormat` استفاده می‌شود، باید از متد **`resolvedOptions()`** استفاده کنید. این قاعده برای سایر ویژگی‌ها هم برقرار است:
 
-```
+```js
 const locale = new Intl.Locale("en-US");
 console.log(locale.calendar); // خروجی: undefined (چون دستی واردش نکردیم)
 
@@ -87,7 +87,7 @@ console.log(new Intl.DateTimeFormat(locale).resolvedOptions().calendar); // خر
 
 اما در طرف مقابل، این شیء مجموعه‌ای از **متدها** دارد که کارشان پرس‌وجو و استخراج اطلاعات واقعی و دنیای حقیقی درباره آن لوکال است! برای مثال، متدهای `getCalendars()`، `getHourCycles()`، `getNumberingSystems()` و `getCollations()` مکمل همان ویژگی‌های جدول بالا هستند و هر کدام **یک آرایه از تمام مقادیر محبوب و ترجیح داده شده** در آن فرهنگ را برمی‌گردانند:
 
-```
+```js
 const locale = new Intl.Locale("ar-EG"); // لوکال عربی مصر
 
 // دریافت تمام تقویم‌های رایج و مورد استفاده در مصر به ترتیب اولویت:

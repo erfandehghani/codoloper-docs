@@ -15,7 +15,7 @@ order: 5
 
 **ساختار کلی:**
 
-```
+```bash
 df [options] [FILE...]
 ```
 
@@ -37,13 +37,13 @@ df [options] [FILE...]
 
 مشاهده وضعیت تمام سیستم‌فایل‌ها به‌صورت خوانا:
 
-```
+```bash
 df -h
 ```
 
 **نمونه خروجی:**
 
-```
+```bash
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/sda1       100G   45G   55G  46% /
 /dev/sdb1       500G  380G  120G  76% /home
@@ -52,13 +52,13 @@ tmpfs           7.8G  1.2M  7.8G   1% /run
 
 مشاهده وضعیت یک سیستم فایل خاص به همراه نوع آن:
 
-```
+```bash
 df -Th /dev/sda1
 ```
 
 مشاهده مصرف inodeها در سیستم فایل `/home`:
 
-```
+```bash
 df -ih /home
 ```
 
@@ -70,7 +70,7 @@ df -ih /home
 
 **ساختار کلی:**
 
-```
+```bash
 du [options] [FILE...]
 ```
 
@@ -94,19 +94,19 @@ du [options] [FILE...]
 
 نمایش اندازه کل دایرکتوری `/home` به‌صورت خلاصه و خوانا:
 
-```
+```bash
 du -sh /home
 ```
 
 **نمونه خروجی:**
 
-```
+```bash
 4.2G    /home
 ```
 
 نمایش اندازه زیردایرکتوری‌های یک سطحی و مرتب‌سازی بر اساس بزرگترین:
 
-```
+```bash
 du -h --max-depth=1 /var | sort -hr
 ```
 
@@ -114,7 +114,7 @@ du -h --max-depth=1 /var | sort -hr
 
 مشاهده اندازه فایل‌های `.log` در دایرکتوری جاری به همراه جمع کل :
 
-```
+```bash
 du -ch *.log
 ```
 
@@ -124,7 +124,7 @@ du -ch *.log
 
 **ساختار کلی:**
 
-```
+```bash
 lsblk [options] [device...]
 ```
 
@@ -145,13 +145,13 @@ lsblk [options] [device...]
 
 نمایش دستگاه‌های بلوکی به‌صورت پیش‌فرض (درختی):
 
-```
+```bash
 lsblk
 ```
 
 **نمونه خروجی (ساده‌شده):**
 
-```
+```bash
 NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
 sda      8:0    0 465.8G  0 disk
 ├─sda1   8:1    0   512M  0 part /boot/efi
@@ -161,13 +161,13 @@ sr0     11:0    1  1024M  0 rom
 
 مشاهده اطلاعات کامل سیستم فایل برای تمام دستگاه‌ها:
 
-```
+```bash
 lsblk -f
 ```
 
 **نمونه خروجی:**
 
-```
+```bash
 NAME   FSTYPE LABEL UUID                                 MOUNTPOINT
 sda
 ├─sda1 vfat         A1B2-C3D4                            /boot/efi
@@ -178,7 +178,7 @@ sda
 
 مشاهده فقط ستون‌های نام، اندازه و نقطه مونت برای یک دستگاه خاص:
 
-```
+```bash
 lsblk -o NAME,SIZE,MOUNTPOINT /dev/sda
 ```
 
@@ -190,7 +190,7 @@ lsblk -o NAME,SIZE,MOUNTPOINT /dev/sda
 
 **ساختار کلی:**
 
-```
+```bash
 blkid [options] [device...]
 ```
 
@@ -209,31 +209,31 @@ blkid [options] [device...]
 
 نمایش تمام ویژگی‌های دستگاه `/dev/sda1`:
 
-```
+```bash
 blkid /dev/sda1
 ```
 
 **نمونه خروجی:**
 
-```
+```bash
 /dev/sda1: UUID="a1b2c3d4-5e6f-7g8h-9i0j-1k2l3m4n5o6p" TYPE="ext4" PARTUUID="abcd1234-01"
 ```
 
 نمایش فقط UUID و TYPE یک دستگاه:
 
-```
+```bash
 blkid -s UUID -s TYPE /dev/sda2
 ```
 
 پیدا کردن دستگاهی با UUID مشخص:
 
-```
+```bash
 blkid -t UUID="a1b2c3d4-5e6f-7g8h-9i0j-1k2l3m4n5o6p"
 ```
 
 پیدا کردن دستگاهی با برچسب مشخص (معادل `-l -o device -t LABEL=...`):
 
-```
+```bash
 blkid -L "my_disk"
 ```
 

@@ -20,7 +20,7 @@ order: 3
 
 بیا این مفهوم را در قالب یک کد آزمایشی بررسی کنیم:
 
-```
+```js
 function* makeIterator() {
   yield 1;
   yield 2;
@@ -51,7 +51,7 @@ iter[Symbol.iterator] = function* () {
 
 شما می‌توانید اشیای تکرارپذیر مخصوص به خودتان را به این صورت بسازید:
 
-```
+```js
 const myIterable = {
   *[Symbol.iterator]() {
     yield 1;
@@ -63,7 +63,7 @@ const myIterable = {
 
 این تکرارپذیرهای سفارشی را می‌توان به راحتی و مثل همیشه در حلقه‌های `for...of` یا سینتکس پخش‌کننده (اسپرد) استفاده کرد:
 
-```
+```js
 for (const value of myIterable) {
   console.log(value);
 }
@@ -83,7 +83,7 @@ for (const value of myIterable) {
 
 برخی از دستورات، عبارات و ساختارها در جاوااسکریپت برای کار کردن، انتظار یک شیء تکرارپذیر (Iterable) را دارند. برای نمونه می‌توان به حلقه‌های `for...of`، سینتکس اسپرد یا همان پخش‌کننده (`...`)، عبارت `yield*` و سینتکس مخرب یا همان ساختارشکنی (Destructuring) اشاره کرد:
 
-```
+```js
 // استفاده در حلقه for...of
 for (const value of ["a", "b", "c"]) {
   console.log(value);

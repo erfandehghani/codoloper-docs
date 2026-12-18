@@ -30,7 +30,7 @@ order: 4
 
 به این تکه کد نگاه کنید:
 
-```
+```jsx
 export default function App() {
   const [isFancy, setIsFancy] = useState(false);
   return (
@@ -48,7 +48,7 @@ export default function App() {
 
 اگر در یک موقعیت ثابت از درخت، نوع کامپوننت را تغییر دهید، ری‌آکت تمام استیت آن درختواره را نابود می‌کند. به عنوان مثال، تغییر `<Counter>` به تگ `<p>`:
 
-```
+```jsx
 <div>
   {isPaused ? <p>بعداً می‌بینمت!</p> : <Counter />}
 </div>
@@ -58,7 +58,7 @@ export default function App() {
 
 حتی اگر نوع کامپوننت پدر تغییر کند، کل فرزندان زیرمجموعه آن ریست می‌شوند:
 
-```
+```jsx
 // تغییر از div به section باعث ریست شدن استیت Counter می‌شود!
 <div>
   {isFancy ? (
@@ -71,7 +71,7 @@ export default function App() {
 
 > ⚠️ **یک تله بزرگ (Nested Definitions):** هرگز توابع کامپوننت‌ها را داخل یکدیگر تعریف نکنید!
 > 
-> ```
+> ```js
 > function MyComponent() {
 >   // ❌ اشتباه بزرگ: تعریف کامپوننت درون کامپوننت دیگر
 >   function MyTextField() { ... }
@@ -88,7 +88,7 @@ export default function App() {
 
 می‌توانید با تکیه بر عبارات شرطی، کاری کنید پنل‌ها آدرس‌های متفاوتی بگیرند:
 
-```
+```jsx
 <div>
   {isPlayerA && <Counter person="سارا" />}
   {!isPlayerA && <Counter person="نیما" />}
@@ -101,7 +101,7 @@ export default function App() {
 
 وقتی به یک کامپوننت کلید اختصاص می‌دهید، ری‌آکت مقدار کلید را به عنوان بخشی از موقعیت (Address) آن در نظر می‌گیرد:
 
-```
+```jsx
 {isPlayerA ? (
   <Counter key="sara" person="سارا" />
 ) : (
@@ -115,7 +115,7 @@ export default function App() {
 
 در برنامه‌های پیام‌رسان، وقتی در حال تایپ پیام برای "آلیس" هستید و ناگهان روی مخاطب "باب" کلیک می‌کنید، اصلاً دوست ندارید متنی که برای آلیس تایپ کرده بودید در چت‌باکس باب باقی بماند! برای حل این مشکل، کافیست شناسه مخاطب را به عنوان `key` به کامپوننت چت بدهید:
 
-```
+```jsx
 export default function Messenger() {
   const [to, setTo] = useState(contacts[0]);
 

@@ -21,13 +21,13 @@ order: 5
 
 فرض کنید در فایل `square.js` تابعی به نام `randomSquare()` داریم که یک مربع با رنگ و اندازه تصادفی رسم می‌کند. می‌خواهیم این تابع، قابلیت اصلی و پیش‌فرض این فایل باشد. در انتهای فایل می‌نویسیم:
 
-```
+```js
 export default randomSquare;
 ```
 
 > **نکته بسیار مهم:** دقت کردید؟ **هیچ آکولادی وجود ندارد!** حتی می‌توانید کلمه کلیدی `export default` را مستقیماً پشت یک تابع بدون نام (Anonymous Function) هم بگذارید:
 
-```
+```js
 export default function (ctx) {
   // کدهای تابع در اینجا
 }
@@ -37,13 +37,13 @@ export default function (ctx) {
 
 حالا در فایل `main.js`، این تابع پیش‌فرض را به این صورت وارد می‌کنیم:
 
-```
+```js
 import randomSquare from "./modules/square.js";
 ```
 
 باز هم **بدون آکولاد!** از آنجا که هر ماژول **فقط و فقط می‌تواند یک صادرات پیش‌فرض** داشته باشد، مرورگر دقیقاً می‌داند که منظور شما کدام تابع است. کد بالا در واقع خلاصه شده‌ی دستور زیر است:
 
-```
+```js
 import { default as randomSquare } from "./modules/square.js";
 ```
 
@@ -53,7 +53,7 @@ import { default as randomSquare } from "./modules/square.js";
 
 اگر بخواهید همه آن‌ها را در فایل اصلی وارد کنید، مرورگر گیج می‌شود و خطای تداخل نام (**Redeclaration error**) می‌دهد:
 
-```
+```js
 // ❌ این کد خطا می‌دهد چون مرورگر نمی‌داند draw مال کدام است!
 import { name, draw } from "./modules/square.js";
 import { name, draw } from "./modules/circle.js";
@@ -67,7 +67,7 @@ import { name, draw } from "./modules/circle.js";
 
 بهترین کار این است که فایل‌های ماژول را دست‌نخورده باقی بگذارید و موقع `import` کردن در فایل اصلی، نام آن‌ها را اختصاصی کنید:
 
-```
+```js
 // وارد کردن قابلیت‌های مربع با نام جدید
 import {
   name as squareName,
@@ -89,7 +89,7 @@ import {
 
 همچنین می‌توانید این تغییر نام را در همان فایل ماژول و موقع خروجی گرفتن انجام دهید:
 
-```
+```js
 // inside square.js
 export {
   name as squareName,
@@ -100,7 +100,7 @@ export {
 
 و سپس در فایل اصلی بدون نیاز به تغییر نام، از همان نام‌های جدید استفاده کنید:
 
-```
+```js
 // inside main.js
 import { squareName, drawSquare } from "./modules/square.js";
 ```

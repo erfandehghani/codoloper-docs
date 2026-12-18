@@ -13,7 +13,7 @@ order: 7
 
 شیء `arguments` ویژگی `length` را به شما می‌دهد، اما متدهای بومی آرایه مثل `forEach()` روی آن پیاده‌سازی نشده است. به همین دلیل، شما نمی‌توانید Array methodها را به صورت مستقیم روی یک شیء Array-like صدا بزنید:
 
-```
+```js
 function printArguments() {
   arguments.forEach((item) => {
     console.log(item);
@@ -25,7 +25,7 @@ function printArguments() {
 
 اما شما می‌توانید این متدها را به صورت غیرمستقیم و با استفاده از `Function.prototype.call()` روی آن‌ها اجرا کنید:
 
-```
+```js
 function printArguments() {
   Array.prototype.forEach.call(arguments, (item) => {
     console.log(item);
@@ -35,7 +35,7 @@ function printArguments() {
 
 از آنجا که رشته‌ها (Strings) نیز امکان دسترسی توالی‌گونه (Sequential access) به کاراکترهایشان را دقیقاً مشابه آرایه‌ها فراهم می‌کنند، متدهای موجود در **Array prototype** روی Stringها نیز قابل استفاده هستند:
 
-```
+```js
 Array.prototype.forEach.call("a string", (chr) => {
   console.log(chr);
 });

@@ -64,7 +64,7 @@ order: 11
 
 در لینوکس یا مک:
 
-```
+```bash
 $ cd
 ```
 
@@ -76,14 +76,14 @@ C:\> cd %HOMEPATH%
 
 سپس یک پوشه به نام `web-service-gin` بسازید و وارد آن شوید:
 
-```
+```bash
 $ mkdir web-service-gin
 $ cd web-service-gin
 ```
 
 یک ماژول Go برای مدیریت وابستگی‌ها (Dependencies) ایجاد کنید. دستور `go mod init` را همراه با مسیر ماژول اجرا کنید:
 
-```
+```bash
 $ go mod init example/web-service-gin
 go: creating new go.mod: module example/web-service-gin
 ```
@@ -102,7 +102,7 @@ go: creating new go.mod: module example/web-service-gin
 
 در بالای فایل `main.go` عبارت زیر را قرار دهید:
 
-```
+```go
 package main
 ```
 
@@ -112,7 +112,7 @@ package main
 
 تگ‌های Struct مانند `json:"artist"` مشخص می‌کنند که هنگام تبدیل استراکت به JSON (Serialization)، نام کلیدها چه باشد. بدون این تگ‌ها، JSON از نام‌های بزرگ‌نویسی‌شده حقول استراکت استفاده می‌کند.
 
-```
+```go
 // album نشان‌دهنده داده‌های مربوط به یک آلبوم موسیقی است.
 type album struct {
     ID     string  `json:"id"`
@@ -124,7 +124,7 @@ type album struct {
 
 سپس، یک اسلایس (Slice) از استراکت‌های `album` بسازید تا داده‌های اولیه را آماده کنید:
 
-```
+```go
 // اسلایس albums برای داده‌های اولیه آلبوم‌ها.
 var albums = []album{
     {ID: "1", Title: "Blue Train", Artist: "John Coltrane", Price: 56.99},
@@ -148,7 +148,7 @@ var albums = []album{
 
 تابع زیر را برای دریافت لیست آلبوم‌ها اضافه کنید. تابع `getAlbums` فرمت JSON را از اسلایس آلبوم‌ها تولید کرده و در پاسخ می‌نویسد:
 
-```
+```go
 // getAlbums لیست تمام آلبوم‌ها را به صورت JSON پاسخ می‌دهد.
 func getAlbums(c *gin.Context) {
     c.IndentedJSON(http.StatusOK, albums)
@@ -168,7 +168,7 @@ func getAlbums(c *gin.Context) {
 
 حالا تابع `main` را برای اختصاص دادن تابع Handler به مسیر Endpoint اضافه کنید:
 
-```
+```go
 func main() {
     router := gin.Default()
     router.GET("/albums", getAlbums)
@@ -188,7 +188,7 @@ func main() {
 
 در بالای فایل `main.go` نیز کتابخانه‌های مورد نیاز را وارد (Import) کنید:
 
-```
+```go
 package main
 
 import (
@@ -204,20 +204,20 @@ import (
 
 ابتدا با دستور زیر وابستگی Gin را اضافه کنید:
 
-```
+```bash
 $ go get .
 go get: added github.com/gin-gonic/gin v1.7.2
 ```
 
 سپس برنامه را اجرا کنید:
 
-```
+```bash
 $ go run .
 ```
 
 در یک پنجره ترمینال جدید، با استفاده از `curl` درخواست ارسال کنید:
 
-```
+```bash
 $ curl http://localhost:8080/albums
 ```
 
@@ -254,7 +254,7 @@ $ curl http://localhost:8080/albums
 
 کد زیر را به فایل اضافه کنید:
 
-```
+```go
 // postAlbums یک آلبوم جدید را از روی JSON دریافتی در بدنه درخواست اضافه می‌کند.
 func postAlbums(c *gin.Context) {
     var newAlbum album
@@ -281,7 +281,7 @@ func postAlbums(c *gin.Context) {
 
 تابع `main` را به شکل زیر به روز رسانی کنید تا مسیر POST اضافه شود:
 
-```
+```go
 func main() {
     router := gin.Default()
     router.GET("/albums", getAlbums)
@@ -297,7 +297,7 @@ func main() {
 
 در یک ترمینال دیگر، این دستور `curl` را برای ارسال درخواست POST اجرا کنید:
 
-```
+```bash
 $ curl http://localhost:8080/albums \
     --include \
     --header "Content-Type: application/json" \
@@ -329,7 +329,7 @@ Content-Length: 116
 
 تابع زیر را اضافه کنید:
 
-```
+```go
 // getAlbumByID آلبومی که ID آن با پارامتر id ارسالی کلاینت مطابقت دارد پیدا کرده و برمی‌گرداند.
 func getAlbumByID(c *gin.Context) {
     id := c.Param("id")
@@ -356,7 +356,7 @@ func getAlbumByID(c *gin.Context) {
 
 تابع `main` را به‌روزرسانی کنید تا مسیر `/albums/:id` نگاشت شود:
 
-```
+```go
 func main() {
     router := gin.Default()
     router.GET("/albums", getAlbums)
@@ -373,7 +373,7 @@ func main() {
 
 برنامه را مجددا اجرا کنید و با دستور زیر آلبوم با ID برابر ۲ را درخواست کنید:
 
-```
+```bash
 $ curl http://localhost:8080/albums/2
 ```
 
@@ -392,7 +392,7 @@ $ curl http://localhost:8080/albums/2
 
 در نهایت سورس‌کد کامل فایل `main.go` به شکل زیر خواهد بود:
 
-```
+```go
 package main
 
 import (

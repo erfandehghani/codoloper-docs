@@ -9,7 +9,7 @@ order: 2
 
 ماژول `glob` تابعی برای ایجاد لیست فایل‌ها از جستجوی wildcard پوشه فراهم می‌کند:
 
-```
+```pycon
 >>> import glob
 >>> glob.glob('*.py')
 ['primes.py', 'random.py', 'quote.py']

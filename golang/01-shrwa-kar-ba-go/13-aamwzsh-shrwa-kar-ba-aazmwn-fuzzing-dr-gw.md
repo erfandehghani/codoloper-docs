@@ -15,7 +15,7 @@ order: 13
 
 در **لینوکس یا مک**:
 
-```
+```bash
 $ cd
 ```
 
@@ -29,7 +29,7 @@ C:\> cd %HOMEPATH%
 
 حال از طریق ترمینال، پوشه‌ای به نام `fuzz` برای کدهای خود بسازید و وارد آن شوید:
 
-```
+```bash
 $ mkdir fuzz
 $ cd fuzz
 ```
@@ -38,7 +38,7 @@ $ cd fuzz
 
 دستور `go mod init` را اجرا کنید و مسیر Module جدید خود را به آن بدهید:
 
-```
+```bash
 $ go mod init example/fuzz
 go: creating new go.mod: module example/fuzz
 ```
@@ -57,7 +57,7 @@ go: creating new go.mod: module example/fuzz
 
 در بالای فایل `main.go`، تعریف Package زیر را قرار دهید:
 
-```
+```go
 package main
 ```
 
@@ -65,7 +65,7 @@ package main
 
 زیر تعریف Package، تعریف تابع زیر را قرار دهید:
 
-```
+```go
 func Reverse(s string) string {
     b := []byte(s)
     for i, j := 0, len(b)-1; i < len(b)/2; i, j = i+1, j-1 {
@@ -81,7 +81,7 @@ func Reverse(s string) string {
 
 در بالای فایل `main.go` و زیر تعریف Package، تابع `main` زیر را اضافه کنید تا یک رشته را مقداردهی اولیه کرده، آن را معکوس کند، خروجی را چاپ نماید و این فرایند را تکرار کند:
 
-```
+```go
 func main() {
     input := "The quick brown fox jumped over the lazy dog"
     rev := Reverse(input)
@@ -98,7 +98,7 @@ func main() {
 
 خطوط اولیه کد شما باید به این شکل باشد:
 
-```
+```go
 package main
 
 import "fmt"
@@ -108,7 +108,7 @@ import "fmt"
 
 از طریق خط فرمان و در پوشه‌ای که شامل `main.go` است، کد را اجرا کنید:
 
-```
+```bash
 $ go run .
 original: "The quick brown fox jumped over the lazy dog"
 reversed: "god yzal eht revo depmuj xof nworb kciuq ehT"
@@ -129,7 +129,7 @@ reversed again: "The quick brown fox jumped over the lazy dog"
 
 کد زیر را درون `reverse_test.go` قرار دهید:
 
-```
+```go
 package main
 
 import (
@@ -159,7 +159,7 @@ func TestReverse(t *testing.T) {
 
 با استفاده از دستور `go test` تست واحد را اجرا کنید:
 
-```
+```bash
 $ go test
 PASS
 ok      example/fuzz  0.013s
@@ -179,7 +179,7 @@ ok      example/fuzz  0.013s
 
 در ویرایشگر خود، کد Unit Test موجود در `reverse_test.go` را با Fuzz Test زیر جایگزین کنید:
 
-```
+```go
 func FuzzReverse(f *testing.F) {
     testcases := []string{"Hello, world", " ", "!12345"}
     for _, tc := range testcases {
@@ -216,7 +216,7 @@ func FuzzReverse(f *testing.F) {
 
 اطمینان حاصل کنید که پکیج جدید `unicode/utf8` وارد (Import) شده باشد:
 
-```
+```go
 package main
 
 import (
@@ -231,7 +231,7 @@ import (
 
 تست را بدون فاز Fuzzing فعال اجرا کنید تا مطمئن شوید ورودی‌های اولیه (Seed Inputs) پاس می‌شوند:
 
-```
+```bash
 $ go test
 PASS
 ok      example/fuzz  0.013s
@@ -241,7 +241,7 @@ ok      example/fuzz  0.013s
 
 برای اینکه بررسی کنید آیا ورودی‌های تصادفی باعث خطا می‌شوند یا خیر، `FuzzReverse` را همراه با Fuzzing اجرا کنید. این کار با پرچم (Flag) جدید `-fuzz` در دستور `go test` انجام می‌شود:
 
-```
+```bash
 $ go test -fuzz=Fuzz
 ```
 
@@ -249,7 +249,7 @@ $ go test -fuzz=Fuzz
 
 دستور زیر را اجرا کنید:
 
-```
+```bash
 $ go test -fuzz=Fuzz
 fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
 fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 8 workers
@@ -277,7 +277,7 @@ string("泃")
 
 دوباره دستور `go test` را بدون پرچم `-fuzz` اجرا کنید؛ ورودی معیوب جدید به‌صورت خودکار تست می‌شود:
 
-```
+```bash
 $ go test
 --- FAIL: FuzzReverse (0.00s)
     --- FAIL: FuzzReverse/af69258a12129d6cbba438df5d5f25ba0ec050461c116f777e77ea7c9a0d217a (0.00s)
@@ -309,7 +309,7 @@ FAIL    example/fuzz  0.016s
 
 در ویرایشگر متن خود، بخش داخل `f.Fuzz` را با کد زیر جایگزین کنید:
 
-```
+```go
 f.Fuzz(func(t *testing.T, orig string) {
     rev := Reverse(orig)
     doubleRev := Reverse(rev)
@@ -329,7 +329,7 @@ f.Fuzz(func(t *testing.T, orig string) {
 
 تست را اجرا کنید:
 
-```
+```bash
 $ go test
 --- FAIL: FuzzReverse (0.00s)
     --- FAIL: FuzzReverse/28f36ef487f23e6c7a81ebdaa9feffe2f2b02b4cddaa6252e87f69863046a5e0 (0.00s)
@@ -350,7 +350,7 @@ FAIL    example/fuzz    0.598s
 
 کد تابع `Reverse` را با مقدار زیر جایگزین کنید:
 
-```
+```go
 func Reverse(s string) string {
     r := []rune(s)
     for i, j := 0, len(r)-1; i < len(r)/2; i, j = i+1, j-1 {
@@ -368,7 +368,7 @@ func Reverse(s string) string {
 
 تست را اجرا کنید:
 
-```
+```bash
 $ go test
 PASS
 ok      example/fuzz  0.016s
@@ -376,7 +376,7 @@ ok      example/fuzz  0.016s
 
 تست پاس شد! حالا دوباره فرایند Fuzzing را اجرا می‌کنیم تا ببینیم باگ جدیدی کشف می‌شود یا خیر:
 
-```
+```bash
 $ go test -fuzz=Fuzz
 fuzz: elapsed: 0s, gathering baseline coverage: 0/37 completed
 fuzz: minimizing 506-byte failing input file...
@@ -411,7 +411,7 @@ FAIL    example/fuzz  0.032s
 
 برای مشاهده دقیق‌تر، تابع `Reverse` را به‌صورت زیر تغییر دهید تا چاپ لاگ داشته باشیم:
 
-```
+```go
 func Reverse(s string) string {
     fmt.Printf("input: %q\n", s)
     r := []rune(s)
@@ -427,7 +427,7 @@ func Reverse(s string) string {
 
 این بار فقط همان ورودی خاص که باعث شکست شده را با استفاده از پرچم `-run` اجرا می‌کنیم:
 
-```
+```bash
 $ go test -run=FuzzReverse/28f36ef487f23e6c7a81ebdaa9feffe2f2b02b4cddaa6252e87f69863046a5e0
 input: "\x91"
 runes: ['']
@@ -450,7 +450,7 @@ FAIL    example/fuzz    0.145s
 
 کد تابع `Reverse` را به‌صورت زیر به‌روزرسانی کنید:
 
-```
+```go
 func Reverse(s string) (string, error) {
     if !utf8.ValidString(s) {
         return s, errors.New("input is not valid UTF-8")
@@ -465,7 +465,7 @@ func Reverse(s string) (string, error) {
 
 با توجه به اینکه تابع `Reverse` اکنون یک Error برمی‌گرداند، باید تابع `main` در فایل `main.go` را هم تغییر دهید:
 
-```
+```go
 func main() {
     input := "The quick brown fox jumped over the lazy dog"
     rev, revErr := Reverse(input)
@@ -478,7 +478,7 @@ func main() {
 
 فراموش نکنید پکیج‌های `errors` و `unicode/utf8` را در `main.go` وارد کنید:
 
-```
+```go
 import (
     "errors"
     "fmt"
@@ -488,7 +488,7 @@ import (
 
 حالا فایل `reverse_test.go` را ویرایش کنید تا در صورت بروز Error، از ادامه آن تست صرف‌نظر (Skip) شود:
 
-```
+```go
 func FuzzReverse(f *testing.F) {
     testcases := []string {"Hello, world", " ", "!12345"}
     for _, tc := range testcases {
@@ -519,7 +519,7 @@ func FuzzReverse(f *testing.F) {
 
 تست را اجرا کنید:
 
-```
+```bash
 $ go test
 PASS
 ok      example/fuzz  0.019s
@@ -527,7 +527,7 @@ ok      example/fuzz  0.019s
 
 حالا آن را با دستور `go test -fuzz=Fuzz` به راه بیندازید و پس از چند ثانیه با کلیدهای `Ctrl+C` متوقف کنید:
 
-```
+```bash
 $ go test -fuzz=Fuzz
 fuzz: elapsed: 0s, gathering baseline coverage: 0/38 completed
 fuzz: elapsed: 0s, gathering baseline coverage: 38/38 completed, now fuzzing with 4 workers
@@ -543,7 +543,7 @@ ok      example/fuzz  228.000s
 
 همچنین می‌توانید برای تعیین زمان مشخص (مثلاً ۳۰ ثانیه) از پرچم `-fuzztime 30s` استفاده کنید:
 
-```
+```bash
 $ go test -fuzz=Fuzz -fuzztime 30s
 fuzz: elapsed: 0s, gathering baseline coverage: 0/5 completed
 fuzz: elapsed: 0s, gathering baseline coverage: 5/5 completed, now fuzzing with 4 workers
@@ -569,7 +569,7 @@ ok      example/fuzz  31.025s
 
 ### فایل `main.go`
 
-```
+```go
 package main
 
 import (
@@ -601,7 +601,7 @@ func Reverse(s string) (string, error) {
 
 ### فایل `reverse_test.go`
 
-```
+```go
 package main
 
 import (

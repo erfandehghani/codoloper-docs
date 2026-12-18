@@ -20,7 +20,7 @@ order: 3
 
 #### حالت ۱: Initialization
 
-```
+```c
 type_specifier identifier = constant_expression;
 ```
 
@@ -28,7 +28,7 @@ type_specifier identifier = constant_expression;
 
 **مثال:**
 
-```
+```c
 int count = 0;           // Initialization
 float pi = 3.14f;        // Initialization
 char grade = 'A';        // Initialization
@@ -38,7 +38,7 @@ char grade = 'A';        // Initialization
 
 #### حالت ۲: Assignment
 
-```
+```c
 identifier = expression;
 ```
 
@@ -46,7 +46,7 @@ identifier = expression;
 
 **مثال:**
 
-```
+```c
 int count;               // Declaration (بدون Initialization)
 count = 5;               // Assignment
 
@@ -73,7 +73,7 @@ count = count + 2;       // Assignment با محاسبه
 
 #### مصادیق قانونی:
 
-```
+```c
 // Initialization معتبر:
 int a = 10;
 float b = a + 5.5;          // مقداردهی با عبارت (مقدار a مشخص است)
@@ -89,7 +89,7 @@ int x = 1, y = 2, z = 3;    // هر سه Initialization
 
 #### مصادیق غیرقانونی:
 
-```
+```c
 // استفاده از متغیر در سمت راست هنگام Initialization (اگر متغیر قبلاً تعریف نشده باشد):
 int x = x + 5;              // ❌ غیرمجاز: x در سمت راست، مقدار نامشخص دارد
 

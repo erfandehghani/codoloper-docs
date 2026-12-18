@@ -17,7 +17,7 @@ order: 6
 
 ۱. **در فایل `greetings/greetings.go` کد خود را تغییر دهید تا شبیه به کد زیر شود:**
 
-```
+```go
 package greetings
 
 import (
@@ -70,7 +70,7 @@ func randomFormat() string {
 
 در این فایل فقط نام Gladys (یا اگر دوست دارید یک نام دیگر) را به عنوان آرگومان ورودی به فراخوانی تابع `Hello` اضافه می‌کنید.
 
-```
+```go
 package main
 
 import (
@@ -105,7 +105,7 @@ func main() {
 
 آن را چندین بار اجرا کنید و دقت کنید که پیام خوش‌آمد تغییر می‌کند:
 
-```
+```bash
 $ go run .
 Great to see you, Gladys!
 

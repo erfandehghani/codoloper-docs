@@ -49,7 +49,7 @@ order: 1
 
 قبل از نوشتن هرگونه منطق (Logic)، می‌توانید با یک پروپ فرضی به نام `status` وضعیت‌های بصری خود را مانند یک طرح اولیه (Mockup) پیاده‌سازی کنید تا از ظاهر کار مطمئن شوید:
 
-```
+```jsx
 export default function Form({ status = 'empty' }) {
   if (status === 'success') {
     return <h1>پاسخ شما درست بود!</h1>
@@ -89,14 +89,14 @@ export default function Form({ status = 'empty' }) {
 
 حالا باید وضعیت‌های خود را در قالب استیت‌های ری‌آکت تعریف کنید. سادگی کلید موفقیت است؛ هرچه متغیرهای متحرک کمتری داشته باشید، باگ کمتری خواهید داشت. ابتدا با متغیرهایی که قطعاً به آن‌ها نیاز دارید شروع کنید:
 
-```
+```js
 const [answer, setAnswer] = useState('');
 const [error, setError] = useState(null);
 ```
 
 سپس ممکن است در نگاه اول برای تک‌تک وضعیت‌های بصری یک بولین بسازید:
 
-```
+```js
 // استیت‌های اولیه (که بعداً بازنویسی و بهینه می‌شوند)
 const [isEmpty, setIsEmpty] = useState(true);
 const [isTyping, setIsTyping] = useState(false);
@@ -120,7 +120,7 @@ const [isError, setIsError] = useState(false);
 
 پس از این خانه‌تکانی، از ۷ متغیر استیت به **۳ متغیر حیاتی** می‌رسیم:
 
-```
+```js
 const [answer, setAnswer] = useState('');
 const [error, setError] = useState(null);
 const [status, setStatus] = useState('typing'); // 'typing', 'submitting', or 'success'
@@ -130,7 +130,7 @@ const [status, setStatus] = useState('typing'); // 'typing', 'submitting', or 's
 
 در نهایت، کدهای رویداد را می‌نویسیم تا این استیت‌ها را مدیریت کنند. نسخه نهایی و کامل کامپوننت به شکل زیر خواهد بود:
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Form() {

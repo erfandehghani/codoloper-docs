@@ -34,19 +34,19 @@ order: 2
 
 **مشاهده مقدار فعلی:**
 
-```
+```bash
 echo $PATH
 ```
 
 خروجی نمونه:
 
-```
+```bash
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
 ```
 
 **افزودن یک دایرکتوری به `PATH` (موقت):**
 
-```
+```bash
 export PATH="/my/custom/bin:$PATH"
 ```
 
@@ -61,13 +61,13 @@ export PATH="/my/custom/bin:$PATH"
 
 **مشاهده مقدار:**
 
-```
+```bash
 echo $HOME
 ```
 
 خروجی نمونه:
 
-```
+```bash
 /home/username
 ```
 
@@ -84,13 +84,13 @@ echo $HOME
 
 **مشاهده مقدار:**
 
-```
+```bash
 echo $SHELL
 ```
 
 خروجی نمونه:
 
-```
+```bash
 /bin/bash
 ```
 
@@ -102,13 +102,13 @@ echo $SHELL
 
 **مشاهده مقدار:**
 
-```
+```bash
 echo $USER
 ```
 
 خروجی نمونه:
 
-```
+```bash
 alireza
 ```
 
@@ -122,7 +122,7 @@ alireza
 
 ### نحوه استفاده
 
-```
+```bash
 # تعریف متغیر شل (دسترسی فقط در همین شل)
 MY_VAR="Hello"
 
@@ -137,7 +137,7 @@ export ANOTHER_VAR="World"
 
 **سناریو ۱: بدون `export`**
 
-```
+```bash
 TEST="only here"
 bash  # وارد یک subshell می‌شویم
 echo $TEST
@@ -147,7 +147,7 @@ exit  # خروج از subshell
 
 **سناریو ۲: با `export`**
 
-```
+```bash
 export TEST="everywhere"
 bash
 echo $TEST
@@ -159,7 +159,7 @@ exit
 
 برای حذف کامل یک متغیر محیطی از دستور `unset` استفاده می‌شود:
 
-```
+```bash
 unset MY_VAR
 ```
 
@@ -189,13 +189,13 @@ unset MY_VAR
 
 مثال افزودن یک مسیر سفارشی به `PATH` به‌صورت دائمی در `~/.bashrc`:
 
-```
+```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
 پس از ذخیره فایل، برای اعمال تغییرات بدون نیاز به خروج از شل، از دستور زیر استفاده کنید:
 
-```
+```bash
 source ~/.bashrc
 # یا معادل آن:
 . ~/.bashrc
@@ -213,7 +213,7 @@ source ~/.bashrc
     
 -   **اولویت `PATH`:** هنگامی که یک دستور را اجرا می‌کنید، شل دایرکتوری‌های `PATH` را به همان ترتیبی که تعریف شده‌اند جستجو می‌کند و **اولین** مورد پیدا شده را اجرا می‌کند. برای مشاهده مسیر کامل یک دستور خاص از `which` یا `type` استفاده کنید:
     
-    ```
+    ```bash
     which python3
     type -a python3  # نمایش تمام مکان‌های یافت‌شده
     ```

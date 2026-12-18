@@ -76,7 +76,7 @@ go get golang.org/x/example/hello/reverse
 
 ۵. **فایلی به نام `hello.go` در دایرکتوری `hello` با محتوای زیر ایجاد کنید:**
 
-```
+```go
 package main
 
 import (
@@ -149,7 +149,7 @@ olleH
 
 دستور Go تمام ماژول‌های موجود در فضای کاری را به عنوان ماژول‌های اصلی در نظر می‌گیرد. این قابلیت به ما اجازه می‌دهد حتی خارج از دایرکتوری ماژول، به پکیج‌های آن ارجاع دهیم. اگر دستور `go run` را خارج از ماژول یا فضای کاری اجرا می‌کردید با خطا مواجه می‌شدید، زیرا گو نمی‌دانست از کدام ماژول استفاده کند.
 
-در مرحله بعد، یک کپی محلی از ماژول `golang.org/x/example/hello` را به فضای کاری اضافه می‌کنیم. این ماژول در یک دایرکتوری فرعی از مخزن گیت `[go.googlesource.com/example](https://go.googlesource.com/example)` قرار دارد. سپس تابع جدیدی به پکیج `reverse` اضافه خواهیم کرد تا به جای `String` از آن استفاده کنیم.
+در مرحله بعد، یک کپی محلی از ماژول `golang.org/x/example/hello` را به فضای کاری اضافه می‌کنیم. این ماژول در یک دایرکتوری فرعی از مخزن گیت `go.googlesource.com/example` قرار دارد. سپس تابع جدیدی به پکیج `reverse` اضافه خواهیم کرد تا به جای `String` از آن استفاده کنیم.
 
 ## دانلود و تغییر ماژول golang.org/x/example/hello
 
@@ -191,7 +191,7 @@ use (
 )
 ```
 
-اکنون فضای کاری شامل هر دو ماژول `[example.com/hello](https://example.com/hello)` و `golang.org/x/example/hello` است (که پکیج `golang.org/x/example/hello/reverse` را ارائه می‌دهد).
+اکنون فضای کاری شامل هر دو ماژول `example.com/hello` و `golang.org/x/example/hello` است (که پکیج `golang.org/x/example/hello/reverse` را ارائه می‌دهد).
 
 این کار به ما اجازه می‌دهد از کدهای جدیدی که در کپی محلی خود از پکیج `reverse` می‌نویسیم استفاده کنیم، به جای اینکه از نسخه کش‌شده ماژول (که قبلاً با دستور `go get` دانلود شده بود) استفاده شود.
 
@@ -201,7 +201,7 @@ use (
 
 ۲. **فایل جدیدی به نام `int.go` در دایرکتوری `workspace/example/hello/reverse` با محتوای زیر ایجاد کنید:**
 
-```
+```go
 package reverse
 
 import "strconv"
@@ -217,7 +217,7 @@ func Int(i int) int {
 
 ۳. **محتوای فایل `workspace/hello/hello.go` را ویرایش کرده و کد زیر را در آن قرار دهید:**
 
-```
+```go
 package main
 
 import (
@@ -245,7 +245,7 @@ go run ./hello
 olleH 10642
 ```
 
-دستور Go ماژول `[example.com/hello](https://example.com/hello)` را که در خط فرمان مشخص شده است، در دایرکتوری `hello` (که توسط فایل `go.work` تعریف شده) پیدا کرده و به همین ترتیب Import مربوط به `golang.org/x/example/hello/reverse` را با استفاده از فایل `go.work` حل‌وفصل (Resolve) می‌کند.
+دستور Go ماژول `example.com/hello` را که در خط فرمان مشخص شده است، در دایرکتوری `hello` (که توسط فایل `go.work` تعریف شده) پیدا کرده و به همین ترتیب Import مربوط به `golang.org/x/example/hello/reverse` را با استفاده از فایل `go.work` حل‌وفصل (Resolve) می‌کند.
 
 فایل `go.work` می‌تواند به جای استفاده از دستورالعمل‌های `replace` برای کار در چندین ماژول استفاده شود.
 

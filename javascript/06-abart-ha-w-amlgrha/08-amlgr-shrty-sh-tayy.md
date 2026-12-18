@@ -19,7 +19,7 @@ condition ? val1 : val2
 
 به عنوان مثال:
 
-```
+```js
 const status = age >= 18 ? "adult" : "minor";
 ```
 

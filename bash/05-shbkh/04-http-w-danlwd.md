@@ -41,7 +41,7 @@ order: 4
 
 **ساختار کلی:**
 
-```
+```bash
 curl [options] [URL...]
 ```
 
@@ -49,43 +49,43 @@ curl [options] [URL...]
 
 **دریافت محتوای یک صفحه (متد GET پیش‌فرض):**
 
-```
+```bash
 curl https://example.com
 ```
 
 **ذخیره محتوا در فایل (مشابه دانلود):**
 
-```
+```bash
 curl -o output.html https://example.com
 ```
 
 در این حالت، نام فایل خروجی را خودتان مشخص می‌کنید . اگر می‌خواهید نام فایل از سرور گرفته شود (محتویات هدر `Content-Disposition`):
 
-```
+```bash
 curl -O https://example.com/file.zip
 ```
 
 **ارسال داده با متد POST:**
 
-```
+```bash
 curl -X POST -d "username=ali&password=123" https://api.example.com/login
 ```
 
 در اینجا `-X` متد را مشخص می‌کند و `-d` داده‌های فرم را ارسال می‌کند . برای ارسال داده JSON:
 
-```
+```bash
 curl -X POST -H "Content-Type: application/json" -d '{"name":"Ali","age":30}' https://api.example.com/users
 ```
 
 **مشاهده پاسخ کامل (شامل هدرها):**
 
-```
+```bash
 curl -i https://api.example.com/status
 ```
 
 یا برای مشاهده فقط هدرها:
 
-```
+```bash
 curl -I https://example.com
 ```
 
@@ -93,13 +93,13 @@ curl -I https://example.com
 
 **تنظیم هدر سفارشی:**
 
-```
+```bash
 curl -H "Authorization: Bearer TOKEN" -H "Accept: application/json" https://api.example.com/data
 ```
 
 **دنبال کردن تغییر مسیرها (Redirects):**
 
-```
+```bash
 curl -L https://bit.ly/example
 ```
 
@@ -107,7 +107,7 @@ curl -L https://bit.ly/example
 
 **ارسال کوکی:**
 
-```
+```bash
 curl -b "name=value" https://example.com
 ```
 
@@ -117,7 +117,7 @@ curl -b "name=value" https://example.com
 
 **ساختار کلی:**
 
-```
+```bash
 wget [options] [URL]
 ```
 
@@ -125,7 +125,7 @@ wget [options] [URL]
 
 **ساده‌ترین دانلود:**
 
-```
+```bash
 wget https://example.com/file.zip
 ```
 
@@ -133,13 +133,13 @@ wget https://example.com/file.zip
 
 **ذخیره با نام دلخواه:**
 
-```
+```bash
 wget -O myfile.zip https://example.com/file.zip
 ```
 
 **ادامه دانلود نیمه‌تمام (Resume):**
 
-```
+```bash
 wget -c https://example.com/largefile.iso
 ```
 
@@ -147,7 +147,7 @@ wget -c https://example.com/largefile.iso
 
 **دانلود به‌صورت پس‌زمینه (در صورت قطع اتصال ادامه می‌دهد):**
 
-```
+```bash
 wget -b https://example.com/file.zip
 ```
 
@@ -155,7 +155,7 @@ wget -b https://example.com/file.zip
 
 **دانلود بازگشتی (میرور) یک وب‌سایت:**
 
-```
+```bash
 wget -r -l 5 -np https://example.com/
 ```
 
@@ -168,7 +168,7 @@ wget -r -l 5 -np https://example.com/
 
 **محدود کردن پهنای باند (Bandwidth Limit):**
 
-```
+```bash
 wget --limit-rate=200k https://example.com/largefile.iso
 ```
 
@@ -180,7 +180,7 @@ wget --limit-rate=200k https://example.com/largefile.iso
 
 فرض کنید یک توکن JWT دریافت کرده‌اید و می‌خواهید اطلاعات کاربر را دریافت کنید:
 
-```
+```bash
 curl -X GET \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
   -H "Accept: application/json" \
@@ -191,7 +191,7 @@ curl -X GET \
 
 ایجاد یک کاربر جدید با ارسال داده‌های JSON:
 
-```
+```bash
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer TOKEN" \
@@ -201,7 +201,7 @@ curl -X POST \
 
 ### سناریوی ۳: به‌روزرسانی جزئی (PATCH)
 
-```
+```bash
 curl -X PATCH \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer TOKEN" \
@@ -213,7 +213,7 @@ curl -X PATCH \
 
 معمولاً خروجی APIها به صورت JSON است. برای خوانایی بهتر، می‌توانیم خروجی را به `jq` (پردازشگر JSON) پاس دهیم:
 
-```
+```bash
 curl -s https://api.example.com/users | jq '.[] | {id, name}'
 ```
 

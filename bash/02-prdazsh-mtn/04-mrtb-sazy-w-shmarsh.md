@@ -17,7 +17,7 @@ order: 4
 
 **ساختار کلی:**
 
-```
+```bash
 sort [option] [file...]
 ```
 
@@ -44,7 +44,7 @@ sort [option] [file...]
 
 1.  **مرتب‌سازی الفبایی ساده (پیش‌فرض):**
     
-    ```
+    ```bash
     sort names.txt
     ```
     
@@ -52,7 +52,7 @@ sort [option] [file...]
     
 2.  **مرتب‌سازی عددی:**
     
-    ```
+    ```bash
     echo -e "10\n2\n1\n20" | sort -n
     # خروجی:
     # 1
@@ -65,13 +65,13 @@ sort [option] [file...]
     
 3.  **مرتب‌سازی معکوس (نزولی):**
     
-    ```
+    ```bash
     sort -r numbers.txt
     ```
     
 4.  **مرتب‌سازی و حذف موارد تکراری:**
     
-    ```
+    ```bash
     sort -u names.txt
     ```
     
@@ -79,7 +79,7 @@ sort [option] [file...]
     
 5.  **مرتب‌سازی بر اساس ستون دوم:**
     
-    ```
+    ```bash
     echo -e "Ali 30\nZahra 25\nBabak 35" | sort -k 2
     # خروجی:
     # Zahra 25
@@ -89,13 +89,13 @@ sort [option] [file...]
     
 6.  **مرتب‌سازی بر اساس ستون سوم `/etc/passwd` (UID) به‌صورت عددی:**
     
-    ```
+    ```bash
     sort -t ':' -k 3 -n /etc/passwd
     ```
     
 7.  **مرتب‌سازی بر اساس اندازه‌ی فایل (با `-h` برای خوانایی بهتر):**
     
-    ```
+    ```bash
     ls -l | sort -k 5 -h
     ```
     
@@ -103,7 +103,7 @@ sort [option] [file...]
     
 8.  **مرتب‌سازی بر اساس تاریخ (ماه):**
     
-    ```
+    ```bash
     echo -e "Jan\nMar\nFeb" | sort -M
     # خروجی:
     # Jan
@@ -113,7 +113,7 @@ sort [option] [file...]
     
 9.  **مرتب‌سازی بر اساس چند کلید:**
     
-    ```
+    ```bash
     sort -k 1,1 -k 2,2n data.txt
     ```
     
@@ -121,7 +121,7 @@ sort [option] [file...]
     
 10.  **بررسی مرتب بودن یک فایل:**
      
-     ```
+     ```bash
      sort -c sorted.txt && echo "File is sorted"
      ```
      
@@ -132,13 +132,13 @@ sort [option] [file...]
 
 1.  **مرتب‌سازی بر اساس ستون دوم به‌صورت عددی و سپس ستون اول به‌صورت الفبایی:**
     
-    ```
+    ```bash
     sort -k 2n -k 1 data.txt
     ```
     
 2.  **مرتب‌سازی بر اساس یک ستون با شروع از یک کاراکتر خاص:**
     
-    ```
+    ```bash
     sort -k 1.3 data.txt
     ```
     
@@ -146,19 +146,19 @@ sort [option] [file...]
     
 3.  **مرتب‌سازی بر اساس ستون دوم تا انتهای خط:**
     
-    ```
+    ```bash
     sort -k 2 data.txt
     ```
     
 4.  **مرتب‌سازی با حذف فاصله‌های اضافی (`-b`) و نادیده گرفتن بزرگ/کوچکی (`-f`):**
     
-    ```
+    ```bash
     sort -bf file.txt
     ```
     
 5.  **مرتب‌سازی فایل‌های لاگ بر اساس تاریخ (فرض: تاریخ در ابتدای خط):**
     
-    ```
+    ```bash
     sort -k 1.1,1.10 log.txt
     ```
     
@@ -173,7 +173,7 @@ sort [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 uniq [option] [input_file [output_file]]
 ```
 
@@ -196,13 +196,13 @@ uniq [option] [input_file [output_file]]
 
 1.  **حذف خطوط تکراری مجاور (پس از `sort`):**
     
-    ```
+    ```bash
     sort names.txt | uniq
     ```
     
 2.  **شمارش تعداد تکرار هر خط:**
     
-    ```
+    ```bash
     sort names.txt | uniq -c
     ```
     
@@ -210,7 +210,7 @@ uniq [option] [input_file [output_file]]
     
     text
     
-    ```
+    ```bash
     3 Ali
     1 Babak
     2 Zahra
@@ -218,7 +218,7 @@ uniq [option] [input_file [output_file]]
     
 3.  **نمایش فقط خطوط تکراری:**
     
-    ```
+    ```bash
     sort names.txt | uniq -d
     ```
     
@@ -226,7 +226,7 @@ uniq [option] [input_file [output_file]]
     
 4.  **نمایش فقط خطوط منحصر‌به‌فرد (بدون تکرار):**
     
-    ```
+    ```bash
     sort names.txt | uniq -u
     ```
     
@@ -234,7 +234,7 @@ uniq [option] [input_file [output_file]]
     
 5.  **نادیده گرفتن فیلد اول در مقایسه (برای CSV):**
     
-    ```
+    ```bash
     sort data.csv | uniq -f 1 -c
     ```
     
@@ -242,19 +242,19 @@ uniq [option] [input_file [output_file]]
     
 6.  **نادیده گرفتن ۵ کاراکتر اول در مقایسه:**
     
-    ```
+    ```bash
     sort data.txt | uniq -s 5 -c
     ```
     
 7.  **مقایسه فقط ۱۰ کاراکتر اول هر خط:**
     
-    ```
+    ```bash
     sort data.txt | uniq -w 10 -c
     ```
     
 8.  **پیدا کردن آیپی‌های تکراری در لاگ (با فرض اینکه آیپی در ابتدای خط است):**
     
-    ```
+    ```bash
     cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr
     ```
     
@@ -262,13 +262,13 @@ uniq [option] [input_file [output_file]]
     
 9.  **پیدا کردن خطاهای تکراری در یک فایل لاگ:**
     
-    ```
+    ```bash
     grep "ERROR" log.txt | sort | uniq -c | sort -nr
     ```
     
 10.  **نادیده گرفتن حساسیت به بزرگ/کوچکی:**
      
-     ```
+     ```bash
      sort file.txt | uniq -i -c
      ```
      
@@ -281,7 +281,7 @@ uniq [option] [input_file [output_file]]
 
 **ساختار کلی:**
 
-```
+```bash
 wc [option] [file...]
 ```
 
@@ -301,7 +301,7 @@ wc [option] [file...]
 
 1.  **شمارش خطوط یک فایل:**
     
-    ```
+    ```bash
     wc -l file.txt
     # خروجی: 42 file.txt
     ```
@@ -310,26 +310,26 @@ wc [option] [file...]
     
 2.  **شمارش کلمات یک فایل:**
     
-    ```
+    ```bash
     wc -w file.txt
     ```
     
 3.  **شمارش کاراکترها (بایت‌ها):**
     
-    ```
+    ```bash
     wc -c file.txt
     ```
     
 4.  **نمایش همه‌ی آمار (خطوط، کلمات، کاراکترها) - پیش‌فرض:**
     
-    ```
+    ```bash
     wc file.txt
     # خروجی: 42  150 1024 file.txt
     ```
     
 5.  **شمارش خطوط چند فایل:**
     
-    ```
+    ```bash
     wc -l file1.txt file2.txt file3.txt
     # خروجی: 10 file1.txt
     #         20 file2.txt
@@ -339,7 +339,7 @@ wc [option] [file...]
     
 6.  **شمارش خطوط خروجی یک دستور (با Pipe):**
     
-    ```
+    ```bash
     ls -1 | wc -l
     ```
     
@@ -347,25 +347,25 @@ wc [option] [file...]
     
 7.  **شمارش تعداد فرآیندهای در حال اجرا:**
     
-    ```
+    ```bash
     ps aux | wc -l
     ```
     
 8.  **پیدا کردن طول بلندترین خط در یک فایل:**
     
-    ```
+    ```bash
     wc -L file.txt
     ```
     
 9.  **شمارش تعداد فایل‌های `.txt` در دایرکتوری فعلی:**
     
-    ```
+    ```bash
     find . -name "*.txt" | wc -l
     ```
     
 10.  **شمارش کلمات یک رشته (بدون فایل):**
      
-     ```
+     ```bash
      echo "Hello world" | wc -w
      # خروجی: 2
      ```
@@ -379,7 +379,7 @@ wc [option] [file...]
 
 ### ۱. پرتکرارترین دستورات در تاریخچه
 
-```
+```bash
 history | awk '{ print $2 }' | sort | uniq -c | sort -nr | head -10
 ```
 
@@ -398,7 +398,7 @@ history | awk '{ print $2 }' | sort | uniq -c | sort -nr | head -10
 
 ### ۲. پرتکرارترین کلمات در یک فایل متنی
 
-```
+```bash
 cat text.txt | tr -cs 'a-zA-Z' '\n' | sort | uniq -c | sort -nr | head -20
 ```
 
@@ -415,7 +415,7 @@ cat text.txt | tr -cs 'a-zA-Z' '\n' | sort | uniq -c | sort -nr | head -20
 
 ### ۳. پربازدیدترین صفحات وب از لاگ‌های Apache/Nginx
 
-```
+```bash
 awk '{ print $7 }' access.log | sort | uniq -c | sort -nr | head -10
 ```
 
@@ -432,7 +432,7 @@ awk '{ print $7 }' access.log | sort | uniq -c | sort -nr | head -10
 
 ### ۴. مجموع حجم فایل‌های با پسوند خاص
 
-```
+```bash
 find . -name "*.log" -exec ls -l {} \; | awk '{ sum += $5 } END { print "Total size:", sum, "bytes" }'
 ```
 
@@ -445,7 +445,7 @@ find . -name "*.log" -exec ls -l {} \; | awk '{ sum += $5 } END { print "Total s
 
 ### ۵. تعداد کاربران متصل به سیستم
 
-```
+```bash
 who | awk '{ print $1 }' | sort | uniq | wc -l
 ```
 
@@ -462,7 +462,7 @@ who | awk '{ print $1 }' | sort | uniq | wc -l
 
 ### ۶. پیدا کردن بزرگترین فایل‌های دایرکتوری
 
-```
+```bash
 du -sh * | sort -hr | head -10
 ```
 
@@ -475,7 +475,7 @@ du -sh * | sort -hr | head -10
 
 ### ۷. تعداد خطوط کد در یک پروژه (با حذف کامنت‌ها و خطوط خالی)
 
-```
+```bash
 find . -name "*.py" -exec cat {} \; | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$' | wc -l
 ```
 

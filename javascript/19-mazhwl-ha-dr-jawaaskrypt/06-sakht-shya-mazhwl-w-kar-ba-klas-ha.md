@@ -15,7 +15,7 @@ order: 6
 
 سینتکس این روش به صورت زیر است:
 
-```
+```js
 import * as Module from "./modules/module.js";
 ```
 
@@ -25,7 +25,7 @@ import * as Module from "./modules/module.js";
 
 حالا برای دسترسی به توابع، کافی است نام آن شیء را بنویسی و با یک نقطه (`.`) به آن‌ها دسترسی داشته باشی:
 
-```
+```js
 Module.function1();
 Module.function2();
 ```
@@ -34,13 +34,13 @@ Module.function2();
 
 فرض کن می‌خواهیم فایل‌های بوم نقاشی، مربع، دایره و مثلث را وارد فایل اصلی (`main.js`) کنیم. بخش `export` در فایل‌های ماژول بدون هیچ تغییری و کاملاً ساده باقی می‌ماند:
 
-```
+```js
 export { name, draw, reportArea, reportPerimeter };
 ```
 
 اما بخش `import` در فایل اصلی به این شکل فوق‌العاده تمیز و خلاصه می‌شود:
 
-```
+```js
 import * as Canvas from "./modules/canvas.js";
 import * as Square from "./modules/square.js";
 import * as Circle from "./modules/circle.js";
@@ -49,7 +49,7 @@ import * as Triangle from "./modules/triangle.js";
 
 حالا هر زمان که بخواهی از توابع مربع استفاده کنی، کافی است نام شیء `Square` را قبل از تابع بیاوری. به همین راحتی تداخل نام‌ها حل می‌شود و کد بسیار خواناتر است:
 
-```
+```js
 const square = Square.draw(myCanvas.ctx, 50, 50, 100, "blue");
 Square.reportArea(square.length, reportList);
 Square.square.reportPerimeter(square.length, reportList);
@@ -61,7 +61,7 @@ Square.square.reportPerimeter(square.length, reportList);
 
 شما می‌توانید یک کلاس کامل را درون یک فایل ماژول تعریف کنید و آن را صادر کنید. به عنوان مثال، فایل `square.js` تمام قابلیت‌هایش (توابع رسم، محاسبه مساحت و...) را درون یک کلاس واحد جمع می‌کند:
 
-```
+```js
 class Square {
   // متد سازنده کلاس برای مقداردهی اولیه
   constructor(ctx, listId, length, x, y, color) {
@@ -90,7 +90,7 @@ export { Square };
 
 حالا در فایل `main.js` ابتدا کلاس را وارد می‌کنیم و سپس با کلمه کلیدی `new` یک نمونه (Instance) از روی آن می‌سازیم:
 
-```
+```js
 // وارد کردن کلاس
 import { Square } from "./modules/square.js";
 

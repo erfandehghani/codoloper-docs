@@ -15,19 +15,19 @@ order: 6
 
 برای دبیان یا اوبونتو:
 
-```
+```bash
 sudo apt install rsync
 ```
 
 برای توزیع‌های مبتنی بر RHEL مانند CentOS، AlmaLinux یا Rocky Linux:
 
-```
+```bash
 sudo dnf install rsync
 ```
 
 برای بررسی نصب بودن و دیدن نسخه:
 
-```
+```bash
 rsync --version
 ```
 
@@ -37,7 +37,7 @@ rsync --version
 
 ساختار اصلی دستور `rsync` به شکل زیر است:
 
-```
+```bash
 rsync [OPTIONS] SOURCE [DEST]
 ```
 
@@ -82,7 +82,7 @@ rsync [OPTIONS] SOURCE [DEST]
 
 برای کپی کردن محتویات یک دایرکتوری به دایرکتوری دیگر روی همان سیستم:
 
-```
+```bash
 rsync -av /source/directory/ /destination/directory/
 ```
 
@@ -92,7 +92,7 @@ rsync -av /source/directory/ /destination/directory/
 
 برای ارسال یک فایل یا دایرکتوری از سیستم محلی به یک سرور راه‌دور از طریق SSH:
 
-```
+```bash
 rsync -avz /local/directory/ user@remote_host:/remote/destination/
 ```
 
@@ -102,7 +102,7 @@ rsync -avz /local/directory/ user@remote_host:/remote/destination/
 
 برای دریافت یک دایرکتوری از سرور راه‌دور و کپی آن روی سیستم محلی:
 
-```
+```bash
 rsync -avz user@remote_host:/remote/source/ /local/destination/
 ```
 
@@ -110,7 +110,7 @@ rsync -avz user@remote_host:/remote/source/ /local/destination/
 
 برای اینکه دایرکتوری مقصد دقیقاً تصویر دایرکتوری مبدأ باشد (یعنی فایل‌های اضافی در مقصد حذف شوند)، از گزینه `--delete` استفاده کنید:
 
-```
+```bash
 rsync -avz --delete /local/directory/ user@remote_host:/remote/destination/
 ```
 
@@ -118,7 +118,7 @@ rsync -avz --delete /local/directory/ user@remote_host:/remote/destination/
 
 اگر سرور SSH روی پورتی غیر از ۲۲ کار می‌کند، از گزینه `-e` استفاده کنید:
 
-```
+```bash
 rsync -avz -e "ssh -p 2264" /local/directory/ user@remote_host:/remote/destination/
 ```
 
@@ -130,7 +130,7 @@ rsync -avz -e "ssh -p 2264" /local/directory/ user@remote_host:/remote/destinati
 
 اگر می‌خواهید فایل‌های مبدأ پس از انتقال موفق حذف شوند (مشابه عمل `mv`)، از گزینه `--remove-source-files` استفاده کنید:
 
-```
+```bash
 rsync -av --remove-source-files /local/file.txt user@remote_host:/remote/destination/
 ```
 
@@ -138,13 +138,13 @@ rsync -av --remove-source-files /local/file.txt user@remote_host:/remote/destina
 
 گاهی لازم است برخی فایل‌ها (مثلاً فایل‌های موقت یا لاگ) در فرایند همگام‌سازی شرکت نکنند. برای این کار از گزینه `--exclude` استفاده می‌شود :
 
-```
+```bash
 rsync -av --exclude '*.log' --exclude 'temp/' /source/ /destination/
 ```
 
 برای حذف چندین الگو، می‌توان آن‌ها را در یک فایل لیست کرده و با `--exclude-from` اعمال کرد:
 
-```
+```bash
 rsync -av --exclude-from='exclude-list.txt' /source/ /destination/
 ```
 
@@ -154,7 +154,7 @@ rsync -av --exclude-from='exclude-list.txt' /source/ /destination/
 
 text
 
-```
+```bash
 [backup]
 path = /var/backup
 comment = Our backup target
@@ -162,7 +162,7 @@ comment = Our backup target
 
 سپس کلاینت‌ها می‌توانند با دستور زیر به آن متصل شوند:
 
-```
+```bash
 rsync -avz /local/data/ user@rsync_server::backup
 ```
 

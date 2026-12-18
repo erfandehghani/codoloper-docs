@@ -9,7 +9,7 @@ order: 4
 
 ماژول `sys` همچنین ویژگی‌هایی برای *stdin*، *stdout* و *stderr* دارد. دومی برای ارسال هشدارها و پیام‌های خطا مفید است تا حتی وقتی *stdout* تغییر مسیر داده شده قابل مشاهده باشند:
 
-```
+```pycon
 >>> sys.stderr.write('Warning, log file not found starting a new one\n')
 Warning, log file not found starting a new one
 ```

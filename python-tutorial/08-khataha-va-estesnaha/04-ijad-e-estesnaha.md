@@ -9,7 +9,7 @@ order: 4
 
 دستور `raise` به برنامه‌نویس اجازه می‌دهد یک استثنای مشخص را принуظاً ایجاد کند. به عنوان مثال:
 
-```
+```pycon
 >>> raise NameError('HiThere')
 Traceback (most recent call last):
   File "", line 1, in 
@@ -25,7 +25,7 @@ raise ValueError  # مخفف 'raise ValueError()'
 
 اگر نیاز به تعیین داشته باشید که آیا یک استثناء ایجاد شده اما قصد مدیریت آن را ندارید، فرم ساده‌تری از دستور `raise` به شما اجازه می‌دهد استثناء را بازایجاد کنید:
 
-```
+```pycon
 >>> try:
 ...     raise NameError('HiThere')
 ... except NameError:

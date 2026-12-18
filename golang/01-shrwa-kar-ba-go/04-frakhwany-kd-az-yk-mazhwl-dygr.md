@@ -33,9 +33,9 @@ cd hello
 
 برای فعال‌سازی رهگیری وابستگی‌ها برای کد خود، دستور `go mod init` را اجرا کرده و نام ماژولی که کد شما در آن قرار خواهد گرفت را به آن بدهید.
 
-برای اهداف این آموزش، از `[example.com/hello](https://example.com/hello)` برای مسیر ماژول استفاده کنید.
+برای اهداف این آموزش، از `example.com/hello` برای مسیر ماژول استفاده کنید.
 
-```
+```bash
 $ go mod init example.com/hello
 go: creating new go.mod: module example.com/hello
 ```
@@ -46,7 +46,7 @@ go: creating new go.mod: module example.com/hello
 
 برای انجام این کار، کد زیر را در فایل `hello.go` بچسبانید (Paste کنید):
 
-```
+```go
 package main
 
 import (
@@ -66,24 +66,24 @@ func main() {
 
 -   یک پکیج `main` تعریف می‌کنید. در گو، کدی که به عنوان یک برنامه اجرایی اجرا می‌شود، باید درون یک پکیج `main` قرار داشته باشد.
     
--   دو پکیج را Import (فراخوانی) می‌کنید: `[example.com/greetings](https://example.com/greetings)` و پکیج `fmt`. این کار به کد شما دسترسی به توابع موجود در آن پکیج‌ها را می‌دهد. Import کردن `[example.com/greetings](https://example.com/greetings)` (پکیجی که در ماژولی که قبلاً ساختید قرار دارد) به شما دسترسی به تابع `Hello` را می‌دهد. شما همچنین `fmt` را Import می‌کنید که حاوی توابعی برای مدیریت متن‌های ورودی و خروجی است (مانند چاپ متن در کنسول).
+-   دو پکیج را Import (فراخوانی) می‌کنید: `example.com/greetings` و پکیج `fmt`. این کار به کد شما دسترسی به توابع موجود در آن پکیج‌ها را می‌دهد. Import کردن `example.com/greetings` (پکیجی که در ماژولی که قبلاً ساختید قرار دارد) به شما دسترسی به تابع `Hello` را می‌دهد. شما همچنین `fmt` را Import می‌کنید که حاوی توابعی برای مدیریت متن‌های ورودی و خروجی است (مانند چاپ متن در کنسول).
     
 -   با فراخوانی تابع `Hello` از پکیج `greetings` یک پیام خوش‌آمدگویی دریافت می‌کنید.
     
 
-۵. **ماژول `[example.com/hello](https://example.com/hello)` را ویرایش کنید تا از ماژول محلی `[example.com/greetings](https://example.com/greetings)` استفاده کند.**
+۵. **ماژول `example.com/hello` را ویرایش کنید تا از ماژول محلی `example.com/greetings` استفاده کند.**
 
-برای استفاده در محیط عملیاتی (Production)، شما ماژول `[example.com/greetings](https://example.com/greetings)` را از مخزن آن (با مسیر ماژولی که محل انتشار آن را نشان می‌دهد) منتشر می‌کنید، جایی که ابزارهای گو بتوانند آن را برای دانلود پیدا کنند. در حال حاضر، چون هنوز ماژول را منتشر نکرده‌اید، باید ماژول `[example.com/hello](https://example.com/hello)` را طوری تنظیم کنید که بتواند کد `[example.com/greetings](https://example.com/greetings)` را روی فایل سیستم محلی (Local file system) شما پیدا کند.
+برای استفاده در محیط عملیاتی (Production)، شما ماژول `example.com/greetings` را از مخزن آن (با مسیر ماژولی که محل انتشار آن را نشان می‌دهد) منتشر می‌کنید، جایی که ابزارهای گو بتوانند آن را برای دانلود پیدا کنند. در حال حاضر، چون هنوز ماژول را منتشر نکرده‌اید، باید ماژول `example.com/hello` را طوری تنظیم کنید که بتواند کد `example.com/greetings` را روی فایل سیستم محلی (Local file system) شما پیدا کند.
 
-برای انجام این کار، از دستور `go mod edit` استفاده کنید تا ماژول `[example.com/hello](https://example.com/hello)` را ویرایش کرده و ابزارهای گو را از مسیر ماژول آن (جایی که ماژول وجود ندارد) به دایرکتوری محلی (جایی که ماژول قرار دارد) هدایت کنید.
+برای انجام این کار، از دستور `go mod edit` استفاده کنید تا ماژول `example.com/hello` را ویرایش کرده و ابزارهای گو را از مسیر ماژول آن (جایی که ماژول وجود ندارد) به دایرکتوری محلی (جایی که ماژول قرار دارد) هدایت کنید.
 
 از طریق خط فرمان درون دایرکتوری `hello`، دستور زیر را اجرا کنید:
 
-```
+```bash
 $ go mod edit -replace example.com/greetings=../greetings
 ```
 
-این دستور مشخص می‌کند که `[example.com/greetings](https://example.com/greetings)` برای پیدا کردن وابستگی باید با `greetings/..` جایگزین شود. پس از اجرای دستور، فایل `go.mod` در دایرکتوری `hello` باید شامل یک دستورالعمل `replace` باشد:
+این دستور مشخص می‌کند که `example.com/greetings` برای پیدا کردن وابستگی باید با `greetings/..` جایگزین شود. پس از اجرای دستور، فایل `go.mod` در دایرکتوری `hello` باید شامل یک دستورالعمل `replace` باشد:
 
 ```
 module example.com/hello
@@ -93,14 +93,14 @@ go 1.16
 replace example.com/greetings => ../greetings
 ```
 
-۶. **از طریق خط فرمان درون دایرکتوری `hello`، دستور `go mod tidy` را اجرا کنید تا وابستگی‌های ماژول `[example.com/hello](https://example.com/hello)` همگام‌سازی شوند.** این دستور مواردی را که کد به آن‌ها نیاز دارد اما هنوز در ماژول رهگیری نشده‌اند، اضافه می‌کند.
+۶. **از طریق خط فرمان درون دایرکتوری `hello`، دستور `go mod tidy` را اجرا کنید تا وابستگی‌های ماژول `example.com/hello` همگام‌سازی شوند.** این دستور مواردی را که کد به آن‌ها نیاز دارد اما هنوز در ماژول رهگیری نشده‌اند، اضافه می‌کند.
 
-```
+```bash
 $ go mod tidy
 go: found example.com/greetings in example.com/greetings v0.0.0-00010101000000-000000000000
 ```
 
-پس از اتمام دستور، فایل `go.mod` مربوط به ماژول `[example.com/hello](https://example.com/hello)` باید به این صورت باشد:
+پس از اتمام دستور، فایل `go.mod` مربوط به ماژول `example.com/hello` باید به این صورت باشد:
 
 ```
 module example.com/hello
@@ -112,7 +112,7 @@ replace example.com/greetings => ../greetings
 require example.com/greetings v0.0.0-00010101000000-000000000000
 ```
 
-دستور کدهای محلی را در دایرکتوری `greetings` پیدا کرد و سپس یک دستورالعمل `require` اضافه کرد تا مشخص کند که `[example.com/hello](https://example.com/hello)` به `[example.com/greetings](https://example.com/greetings)` نیاز دارد. شما این وابستگی را زمانی ایجاد کردید که پکیج `greetings` را در فایل `hello.go` فراخوانی (Import) کردید.
+دستور کدهای محلی را در دایرکتوری `greetings` پیدا کرد و سپس یک دستورالعمل `require` اضافه کرد تا مشخص کند که `example.com/hello` به `example.com/greetings` نیاز دارد. شما این وابستگی را زمانی ایجاد کردید که پکیج `greetings` را در فایل `hello.go` فراخوانی (Import) کردید.
 
 عددی که بعد از مسیر ماژول می‌آید یک **شماره شبه‌نسخه (Pseudo-version number)** است -- یک شماره تولیدشده که به جای شماره نسخه معنایی (Semantic version number) استفاده می‌شود (زیرا ماژول هنوز چنین نسخه‌ای ندارد).
 
@@ -126,7 +126,7 @@ require example.com/greetings v1.1.0
 
 ۷. **در خط فرمان درون دایرکتوری `hello`، کد خود را اجرا کنید تا از کارکرد صحیح آن مطمئن شوید.**
 
-```
+```bash
 $ go run .
 Hi, Gladys. Welcome!
 ```

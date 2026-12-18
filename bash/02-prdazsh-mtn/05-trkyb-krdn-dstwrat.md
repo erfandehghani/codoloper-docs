@@ -19,7 +19,7 @@ order: 5
 
 **ساختار کلی:**
 
-```
+```bash
 command1 | xargs [option] command2
 ```
 
@@ -29,7 +29,7 @@ command1 | xargs [option] command2
 
 **مثال ساده:**
 
-```
+```bash
 echo "file1 file2 file3" | xargs rm
 ```
 
@@ -58,7 +58,7 @@ echo "file1 file2 file3" | xargs rm
 
 1.  **حذف همه‌ی فایل‌های `.tmp`:**
     
-    ```
+    ```bash
     find . -name "*.tmp" | xargs rm
     ```
     
@@ -66,7 +66,7 @@ echo "file1 file2 file3" | xargs rm
     
 2.  **ایجاد دایرکتوری‌های لیست شده در یک فایل:**
     
-    ```
+    ```bash
     cat dirs.txt | xargs mkdir
     ```
     
@@ -74,14 +74,14 @@ echo "file1 file2 file3" | xargs rm
     
 3.  **استفاده از `xargs` با `echo` برای نمایش آرگومان‌ها:**
     
-    ```
+    ```bash
     echo "one two three" | xargs echo
     # خروجی: one two three
     ```
     
 4.  **محدود کردن تعداد آرگومان‌ها در هر بار (با `-n`):**
     
-    ```
+    ```bash
     echo "1 2 3 4 5 6" | xargs -n 2 echo
     # خروجی:
     # 1 2
@@ -93,7 +93,7 @@ echo "file1 file2 file3" | xargs rm
     
 5.  **جایگزینی آرگومان‌ها در یک دستور با `-I`:**
     
-    ```
+    ```bash
     echo "file1 file2" | xargs -I {} cp {} /backup/
     ```
     
@@ -101,7 +101,7 @@ echo "file1 file2 file3" | xargs rm
     
 6.  **استفاده از `xargs` برای اجرای دستورات با تأیید (با `-p`):**
     
-    ```
+    ```bash
     find . -name "*.log" | xargs -p rm
     ```
     
@@ -109,7 +109,7 @@ echo "file1 file2 file3" | xargs rm
     
 7.  **نمایش دستور در حال اجرا (با `-t`):**
     
-    ```
+    ```bash
     echo "file1 file2" | xargs -t rm
     # خروجی: rm file1 file2
     ```
@@ -125,7 +125,7 @@ echo "file1 file2 file3" | xargs rm
 
 1.  **حذف فایل‌های `*.tmp` با مدیریت نام‌های دارای فاصله:**
     
-    ```
+    ```bash
     find . -name "*.tmp" -print0 | xargs -0 rm
     ```
     
@@ -136,7 +136,7 @@ echo "file1 file2 file3" | xargs rm
         
 2.  **تغییر مجوزهای فایل‌ها:**
     
-    ```
+    ```bash
     find . -type f -name "*.sh" -print0 | xargs -0 chmod +x
     ```
     
@@ -144,19 +144,19 @@ echo "file1 file2 file3" | xargs rm
     
 3.  **جستجوی یک متن در فایل‌ها (با `grep`):**
     
-    ```
+    ```bash
     find . -name "*.py" -print0 | xargs -0 grep "TODO"
     ```
     
 4.  **استخراج محتوای فایل‌های فشرده:**
     
-    ```
+    ```bash
     find . -name "*.zip" -print0 | xargs -0 -I {} unzip {} -d /extracted/
     ```
     
 5.  **کپی فایل‌ها به یک دایرکتوری خاص (با `-I`):**
     
-    ```
+    ```bash
     find . -name "*.pdf" -print0 | xargs -0 -I {} cp {} ~/Documents/
     ```
     
@@ -171,7 +171,7 @@ echo "file1 file2 file3" | xargs rm
 
 1.  **جایگزینی یک متن در تمام فایل‌های `.txt`:**
     
-    ```
+    ```bash
     grep -l "old_text" *.txt | xargs sed -i 's/old_text/new_text/g'
     ```
     
@@ -181,7 +181,7 @@ echo "file1 file2 file3" | xargs rm
         
 2.  **حذف خطوط خالی از تمام فایل‌های `.log`:**
     
-    ```
+    ```bash
     find . -name "*.log" | xargs sed -i '/^$/d'
     ```
     
@@ -196,7 +196,7 @@ echo "file1 file2 file3" | xargs rm
 
 1.  **فشرده‌سازی همزمان چند فایل (با `gzip`):**
     
-    ```
+    ```bash
     ls *.log | xargs -P 4 -I {} gzip {}
     ```
     
@@ -204,7 +204,7 @@ echo "file1 file2 file3" | xargs rm
     
 2.  **دانلود همزمان چند فایل (با `wget`):**
     
-    ```
+    ```bash
     cat urls.txt | xargs -P 4 -I {} wget {}
     ```
     
@@ -212,7 +212,7 @@ echo "file1 file2 file3" | xargs rm
     
 3.  **پردازش همزمان فایل‌ها (با یک اسکریپت):**
     
-    ```
+    ```bash
     find . -name "*.data" | xargs -P 2 -I {} ./process.sh {}
     ```
     
@@ -225,7 +225,7 @@ echo "file1 file2 file3" | xargs rm
 
 **ساختار کلی:**
 
-```
+```bash
 command | tee [option] [file...]
 ```
 
@@ -241,7 +241,7 @@ command | tee [option] [file...]
 
 1.  **ذخیره‌ی خروجی `ls` در یک فایل و مشاهده‌ی آن روی صفحه:**
     
-    ```
+    ```bash
     ls -la | tee filelist.txt
     ```
     
@@ -249,19 +249,19 @@ command | tee [option] [file...]
     
 2.  **نوشتن در چند فایل به‌طور همزمان:**
     
-    ```
+    ```bash
     echo "Hello World" | tee file1.txt file2.txt file3.txt
     ```
     
 3.  **افزودن به یک فایل (با `-a`):**
     
-    ```
+    ```bash
     echo "New line" | tee -a log.txt
     ```
     
 4.  **استفاده با `sudo` برای نوشتن در فایل‌های محافظت‌شده:**
     
-    ```
+    ```bash
     echo "new_config" | sudo tee /etc/myapp/config.conf
     ```
     
@@ -269,13 +269,13 @@ command | tee [option] [file...]
     
 5.  **ذخیره‌ی خروجی و خطاها با استفاده از `tee` (با `2>&1`):**
     
-    ```
+    ```bash
     command 2>&1 | tee output.log
     ```
     
 6.  **ذخیره‌ی خروجی در یک فایل و ارسال به دستور بعدی (Pipeline):**
     
-    ```
+    ```bash
     dmesg | tee kernel.log | grep "error"
     ```
     
@@ -294,7 +294,7 @@ command | tee [option] [file...]
 
 **مثال:**
 
-```
+```bash
 ps aux | grep "python" | awk '{ print $2 }' | xargs kill -9
 ```
 
@@ -313,7 +313,7 @@ ps aux | grep "python" | awk '{ print $2 }' | xargs kill -9
 
 **مثال:**
 
-```
+```bash
 cat log.txt | tee raw.log | grep "ERROR" | tee errors.log | awk '{ print $1 }' > ip_list.txt
 ```
 
@@ -338,13 +338,13 @@ cat log.txt | tee raw.log | grep "ERROR" | tee errors.log | awk '{ print $1 }' >
 
 1.  **پیدا کردن و حذف فایل‌های قدیمی (بیش از ۳۰ روز):**
     
-    ```
+    ```bash
     find /var/log -name "*.log" -mtime +30 -print0 | xargs -0 rm
     ```
     
 2.  **پیدا کردن فایل‌های بزرگ و نمایش آن‌ها به‌صورت مرتب:**
     
-    ```
+    ```bash
     find . -type f -exec du -h {} + | sort -hr | head -10
     ```
     
@@ -352,13 +352,13 @@ cat log.txt | tee raw.log | grep "ERROR" | tee errors.log | awk '{ print $1 }' >
     
 3.  **جستجو و جایگزینی در چند فایل به‌صورت ایمن (با ساخت بکاپ):**
     
-    ```
+    ```bash
     grep -l "old" *.txt | xargs -I {} sed -i.bak 's/old/new/g' {}
     ```
     
 4.  **پیدا کردن فایل‌های حاوی یک متن و نمایش آن‌ها با `less` (صفحه‌به‌صفحه):**
     
-    ```
+    ```bash
     find . -name "*.py" -print0 | xargs -0 grep -l "TODO" | xargs less
     ```
     
@@ -367,7 +367,7 @@ cat log.txt | tee raw.log | grep "ERROR" | tee errors.log | awk '{ print $1 }' >
 
 **مثال:**
 
-```
+```bash
 cat urls.txt | xargs -I {} echo "wget -O output_{}.html {}" |
 ```
 
@@ -386,7 +386,7 @@ cat urls.txt | xargs -I {} echo "wget -O output_{}.html {}" |
 
 می‌توانید با `xargs -I {}` دستورات شرطی بسازید:
 
-```
+```bash
 find . -name "*.sh" -print0 | xargs -0 -I {} sh -c 'chmod +x "{}" && echo "Made executable: {}"'
 ```
 
@@ -394,7 +394,7 @@ find . -name "*.sh" -print0 | xargs -0 -I {} sh -c 'chmod +x "{}" && echo "Made 
 
 زمانی که دستور شما نمی‌تواند همه‌ی آرگومان‌ها را یکجا بپذیرد (مثلاً به دلیل محدودیت طول خط فرمان)، از `-n` استفاده کنید:
 
-```
+```bash
 ls *.jpg | xargs -n 10 convert -resize 800x600 {} thumbnails/
 ```
 
@@ -402,7 +402,7 @@ ls *.jpg | xargs -n 10 convert -resize 800x600 {} thumbnails/
 
 ### ۳. ترکیب `tee` با `xargs` برای نظارت و پردازش
 
-```
+```bash
 tail -f log.txt | tee /dev/tty | grep "ERROR" | xargs -I {} echo "ALERT: {}" >> alerts.txt
 ```
 
@@ -417,7 +417,7 @@ tail -f log.txt | tee /dev/tty | grep "ERROR" | xargs -I {} echo "ALERT: {}" >> 
 
 ### ۴. استفاده از `xargs` برای موازی‌سازی پردازش داده‌ها
 
-```
+```bash
 seq 1 100 | xargs -P 10 -I {} echo "Processing {}", {}
 ```
 
@@ -446,7 +446,7 @@ seq 1 100 | xargs -P 10 -I {} echo "Processing {}", {}
 
 گاهی می‌توان به‌جای `xargs` از حلقه‌های `while` استفاده کرد:
 
-```
+```bash
 # با xargs
 find . -name "*.txt" | xargs -I {} cp {} /backup/
 

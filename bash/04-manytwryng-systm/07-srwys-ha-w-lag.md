@@ -15,7 +15,7 @@ order: 7
 
 **ساختار کلی:**
 
-```
+```bash
 systemctl [command] [unit]
 ```
 
@@ -31,7 +31,7 @@ systemctl [command] [unit]
 
 **مثال‌ها:**
 
-```
+```bash
 sudo systemctl start nginx
 sudo systemctl stop apache2
 sudo systemctl status sshd
@@ -52,7 +52,7 @@ sudo systemctl status sshd
 
 **مثال‌ها:**
 
-```
+```bash
 sudo systemctl enable docker
 sudo systemctl disable bluetooth
 sudo systemctl mask httpd
@@ -62,7 +62,7 @@ sudo systemctl mask httpd
 
 -   **مشاهده وضعیت دقیق یک سرویس**:
     
-    ```
+    ```bash
     systemctl status sshd
     ```
     
@@ -70,7 +70,7 @@ sudo systemctl mask httpd
     
 -   **لیست سرویس‌های فعال**:
     
-    ```
+    ```bash
     systemctl list-units --type=service
     ```
     
@@ -78,7 +78,7 @@ sudo systemctl mask httpd
     
 -   **مشاهده سرویس‌های با مشکل**:
     
-    ```
+    ```bash
     systemctl --failed
     ```
     
@@ -91,7 +91,7 @@ sudo systemctl mask httpd
 
 **ساختار کلی:**
 
-```
+```bash
 journalctl [options]
 ```
 
@@ -112,19 +112,19 @@ journalctl [options]
 
 -   مشاهده لاگ‌های خطای سرویس `apache2` از بوت جاری:
     
-    ```
+    ```bash
     journalctl -u apache2 -p err -b
     ```
     
 -   دنبال کردن لاگ‌های سرویس `docker` از یک ساعت پیش به‌بعد:
     
-    ```
+    ```bash
     journalctl -u docker -f --since "1 hour ago"
     ```
     
 -   مشاهده لاگ‌های چند سرویس به‌طور همزمان :
     
-    ```
+    ```bash
     journalctl -u nginx -u mysql -f
     ```
     
@@ -137,7 +137,7 @@ journalctl [options]
 
 **ساختار کلی:**
 
-```
+```bash
 dmesg [options]
 ```
 
@@ -155,19 +155,19 @@ dmesg [options]
 
 -   مشاهده تمام پیام‌های هسته با زمان‌های خوانا:
     
-    ```
+    ```bash
     dmesg -T
     ```
     
 -   نمایش فقط پیام‌های خطا و هشدار:
     
-    ```
+    ```bash
     dmesg -l err,warn
     ```
     
 -   جستجوی پیام‌های مربوط به یک دستگاه خاص (مثلاً دیسک `sda`):
     
-    ```
+    ```bash
     dmesg -T | grep -i sda
     ```
     

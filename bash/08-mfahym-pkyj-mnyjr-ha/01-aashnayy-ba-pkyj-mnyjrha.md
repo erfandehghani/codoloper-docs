@@ -163,7 +163,7 @@ order: 1
 
 bash
 
-```
+```bash
 apt show <package-name>
 ```
 

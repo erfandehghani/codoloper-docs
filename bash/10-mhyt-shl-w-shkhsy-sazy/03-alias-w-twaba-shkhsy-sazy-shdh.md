@@ -17,7 +17,7 @@ Alias یک میانبر ساده است که به شما اجازه می‌ده�
 
 ### سینتکس تعریف Alias
 
-```
+```bash
 alias name='command'
 ```
 
@@ -30,7 +30,7 @@ alias name='command'
 
 ### مثال‌های پرکاربرد
 
-```
+```bash
 # میانبر برای لیست جزئیات
 alias ll='ls -alhF'
 
@@ -49,7 +49,7 @@ alias update='sudo apt update && sudo apt upgrade -y'
 
 برای مشاهده لیست تمام Aliasهای تعریف‌شده در شل جاری:
 
-```
+```bash
 alias
 ```
 
@@ -66,7 +66,7 @@ Alias فقط برای **جایگزینی ساده** متن اولیه کارب
 
 مثلاً فرض کنید می‌خواهید یک Alias برای ایجاد دایرکتوری و رفتن به آن تعریف کنید. تعریف زیر **نادرست** و **کار نخواهد کرد**:
 
-```
+```bash
 # این کار نمی‌کند (زیرا آرگومان $1 در Alias پشتیبانی نمی‌شود)
 alias mkcd='mkdir $1 && cd $1'  # ❌ این alias فقط literal "$1" را اجرا می‌کند!
 ```
@@ -83,13 +83,13 @@ Aliasهایی که در خط فرمان تعریف می‌شوند، تنها ت
 
 1.  فایل `~/.bashrc` را با یک ویرایشگر متنی باز کنید:
     
-    ```
+    ```bash
     vim ~/.bashrc
     ```
     
 2.  تعاریف Alias را در انتهای فایل اضافه کنید:
     
-    ```
+    ```bash
     # Aliases
     alias ll='ls -alhF'
     alias gs='git status'
@@ -98,7 +98,7 @@ Aliasهایی که در خط فرمان تعریف می‌شوند، تنها ت
     
 3.  فایل را ذخیره و اعمال تغییرات با دستور زیر انجام دهید:
     
-    ```
+    ```bash
     source ~/.bashrc
     # یا
     . ~/.bashrc
@@ -111,7 +111,7 @@ Aliasهایی که در خط فرمان تعریف می‌شوند، تنها ت
 
 محتوای `~/.bashrc` برای این روش:
 
-```
+```bash
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
@@ -131,7 +131,7 @@ fi
 
 **روش اول (استاندارد POSIX):**
 
-```
+```bash
 function_name() {
     commands
 }
@@ -139,7 +139,7 @@ function_name() {
 
 **روش دوم (خاص Bash با کلیدواژه `function`):**
 
-```
+```bash
 function function_name {
     commands
 }
@@ -161,7 +161,7 @@ function function_name {
 
 **۱. ایجاد دایرکتوری و ورود به آن (معروف به `mkcd`):**
 
-```
+```bash
 mkcd() {
     mkdir -pv "$1" && cd "$1"
 }
@@ -171,7 +171,7 @@ mkcd() {
 
 **۲. اکسترکت خودکار انواع فایل‌های فشرده:**
 
-```
+```bash
 extract() {
     if [ -f "$1" ]; then
         case "$1" in
@@ -196,7 +196,7 @@ extract() {
 
 **۳. اسکریپت جستجو در تاریخچه با فیلتر:**
 
-```
+```bash
 histgrep() {
     history | grep -i "$@"
 }
@@ -206,7 +206,7 @@ histgrep() {
 
 برای جلوگیری از تداخل متغیرها با محیط بیرونی، از کلیدواژه `local` استفاده کنید:
 
-```
+```bash
 myfunc() {
     local var="I am local"
     echo "$var"
@@ -241,13 +241,13 @@ myfunc() {
 
 ### حذف یک Alias
 
-```
+```bash
 unalias ll
 ```
 
 ### حذف یک تابع
 
-```
+```bash
 unset -f myfunc
 ```
 
@@ -255,7 +255,7 @@ unset -f myfunc
 
 برای مشاهده بدنه یک تابع تعریف‌شده، از دستور `type` استفاده کنید:
 
-```
+```bash
 type mkcd
 ```
 
@@ -267,7 +267,7 @@ type mkcd
 
 مثال محتوای انتهای `~/.bashrc`:
 
-```
+```bash
 # توابع سفارشی
 mkcd() {
     mkdir -pv "$1" && cd "$1"

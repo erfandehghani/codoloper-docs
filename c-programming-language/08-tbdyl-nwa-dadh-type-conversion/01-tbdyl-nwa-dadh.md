@@ -33,7 +33,7 @@ order: 1
 
 **۱. انجام عملیات بین انواع مختلف:**
 
-```
+```c
 int a = 10;
 double b = 3.5;
 double result = a + b;  // int به double تبدیل می‌شود تا جمع امکان‌پذیر شود
@@ -41,14 +41,14 @@ double result = a + b;  // int به double تبدیل می‌شود تا جمع 
 
 **۲. جلوگیری از از دست رفتن داده:**
 
-```
+```c
 int x = 10, y = 3;
 float result = (float)x / y;  // تبدیل به float برای حفظ دقت
 ```
 
 **۳. سازگاری با توابع و کتابخانه‌ها:**
 
-```
+```c
 #include <math.h>
 
 double x = 3.14;
@@ -57,7 +57,7 @@ int y = (int)floor(x);  // تبدیل double به int برای استفاده ا
 
 **۴. نمایش داده‌ها در خروجی:**
 
-```
+```c
 int num = 65;
 printf("%c\n", (char)num);  // چاپ 'A' با تبدیل int به char
 ```

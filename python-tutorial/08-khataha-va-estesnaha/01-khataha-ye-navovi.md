@@ -9,7 +9,7 @@ order: 1
 
 خطاهای نحوی، که به آن‌ها خطاهای تجزیه نیز می‌گویند، شاید رایج‌ترین نوع شکایت باشد که وقتی هنوز در حال یادگیری پایتون هستید دریافت می‌کنید:
 
-```
+```pycon
 >>> while True print('Hello world')
   File "", line 1
     while True print('Hello world')

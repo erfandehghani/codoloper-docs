@@ -17,7 +17,7 @@ order: 6
 
 سینتکس پایه برای تعریف یک enum:
 
-```
+```c
 enum enumName {
     constant1,
     constant2,
@@ -28,7 +28,7 @@ enum enumName {
 
 ### مثال ساده:
 
-```
+```c
 enum Weekday {
     Saturday,
     Sunday,
@@ -48,7 +48,7 @@ enum Weekday {
 
 می‌توانید به هر عضو enum یک مقدار صحیح مشخص اختصاص دهید:
 
-```
+```c
 enum Status {
     PENDING = 1,
     PROCESSING = 2,
@@ -59,7 +59,7 @@ enum Status {
 
 اگر به همه اعضا مقدار ندهید، اعضای بعدی به‌طور خودکار از آخرین مقدار مشخص‌شده ادامه پیدا می‌کنند:
 
-```
+```c
 enum Colors {
     RED = 10,
     GREEN,    // 11
@@ -71,7 +71,7 @@ enum Colors {
 
 مقادیر عضوها حتی می‌توانند تکراری باشند:
 
-```
+```c
 enum HttpStatus {
     OK = 200,
     CREATED = 201,
@@ -87,7 +87,7 @@ enum HttpStatus {
 
 ### تعریف متغیر از نوع enum:
 
-```
+```c
 enum Weekday today = Wednesday;
 enum Status currentStatus = PROCESSING;
 enum Colors favoriteColor = BLUE;
@@ -95,7 +95,7 @@ enum Colors favoriteColor = BLUE;
 
 ### استفاده در شرط‌ها:
 
-```
+```c
 #include <stdio.h>
 
 enum Status { PENDING = 1, PROCESSING = 2, COMPLETED = 3, FAILED = 4 };
@@ -117,7 +117,7 @@ int main() {
 
 ### استفاده در switch:
 
-```
+```c
 #include <stdio.h>
 
 enum HttpStatus { OK = 200, NOT_FOUND = 404, INTERNAL_ERROR = 500 };
@@ -149,7 +149,7 @@ int main() {
 
 ### ۱. حالت‌های یک برنامه یا سیستم:
 
-```
+```c
 enum GameState {
     MENU,
     PLAYING,
@@ -160,7 +160,7 @@ enum GameState {
 
 ### ۲. خطاهای سیستمی:
 
-```
+```c
 enum ErrorCode {
     ERR_NONE = 0,
     ERR_FILE_NOT_FOUND = -1,
@@ -171,7 +171,7 @@ enum ErrorCode {
 
 ### ۳. ماه‌های سال:
 
-```
+```c
 enum Month {
     JAN = 1, FEB, MAR, APR, MAY, JUN,
     JUL, AUG, SEP, OCT, NOV, DEC
@@ -180,7 +180,7 @@ enum Month {
 
 ### ۴. نقش‌های کاربری در یک سیستم:
 
-```
+```c
 enum UserRole {
     ADMIN = 10,
     MODERATOR = 20,
@@ -204,7 +204,7 @@ enum UserRole {
 
 ### مثال مقایسه:
 
-```
+```c
 // با #define
 #define RED 1
 #define GREEN 2
@@ -224,7 +224,7 @@ enum Color { RED = 1, GREEN = 2, BLUE = 3 };
 
 برای راحتی بیشتر، از `typedef` برای ایجاد نام کوتاه‌تر استفاده کنید:
 
-```
+```c
 typedef enum {
     MONDAY,
     TUESDAY,
@@ -243,7 +243,7 @@ Day today = FRIDAY;
 
 از enum برای تعریف **پرچم‌های بیتی** (bit flags) استفاده می‌شود:
 
-```
+```c
 enum Permission {
     READ = 1 << 0,    // ۱
     WRITE = 1 << 1,   // ۲
@@ -262,7 +262,7 @@ if (userPermissions & EXECUTE) {
 
 ### enum به‌عنوان آرگومان تابع:
 
-```
+```c
 #include <stdio.h>
 
 enum Operation { ADD, SUBTRACT, MULTIPLY, DIVIDE };
@@ -293,7 +293,7 @@ int main() {
 -   **بدون رشته**: نمی‌توان به‌طور مستقیم نام عضو enum را به‌عنوان رشته چاپ کرد.
     
 
-```
+```c
 enum Color { RED, GREEN, BLUE };
 enum Color c = RED;
 printf("%s", c);  // خطا - نام عضو را چاپ نمی‌کند
@@ -301,7 +301,7 @@ printf("%s", c);  // خطا - نام عضو را چاپ نمی‌کند
 
 برای چاپ نام متناظر، باید یک آرایه رشته‌ای تعریف کنید:
 
-```
+```c
 enum Color { RED, GREEN, BLUE };
 enum Color c = RED;
 
@@ -315,7 +315,7 @@ printf("رنگ: %s\n", colorNames[c]);  // چاپ "RED"
 
 **۱. مقایسه enumهای نامربوط:**
 
-```
+```c
 enum Weekday { SAT, SUN, MON };
 enum Status { OK, ERROR };
 
@@ -329,7 +329,7 @@ if (w == s) {  // مشکلی ندارد (چون هر دو عدد صحیح هست
 
 **۲. انتساب مقدار نامعتبر:**
 
-```
+```c
 enum Month { JAN = 1, FEB, MAR };
 enum Month m = 99;  // صحیح است اما مقدار نامعتبر
 ```

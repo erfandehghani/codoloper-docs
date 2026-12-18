@@ -24,7 +24,7 @@ order: 5
 
 تصور کنید برنامه‌ای برای مدیریت وظایف (Todo List) دارید. کامپوننت اصلی شما باید بتواند یک تسک را **اضافه**، **ویرایش** و یا **حذف** کند. در حالت عادی با `useState`، رویدادهای شما به این صورت پخش شده‌اند:
 
-```
+```js
 // لایه رویدادها که مستقیماً در حال تغییر استیت هستند
 function handleAddTask(text) {
   setTasks([...tasks, { id: nextId++, text: text, done: false }]);
@@ -47,7 +47,7 @@ function handleDeleteTask(taskId) {
 
 یک اکشن، صرفاً یک شیء (Object) ساده جاوااسکریپتی است:
 
-```
+```js
 function handleAddTask(text) {
   dispatch({
     type: 'added', // توصیف‌کننده کاری که انجام شده
@@ -77,7 +77,7 @@ function handleDeleteTask(taskId) {
 
 تابع ردیوسر جایی است که منطق اصلی آپدیت استیت در آن قرار می‌گیرد. این تابع دو آرگومان می‌پذیرد: **استیت فعلی (Current State)** و **شیء اکشن (Action)**. در نهایت، استیت بعدی (Next State) را محاسبه کرده و برمی‌گرداند:
 
-```
+```js
 function tasksReducer(tasks, action) {
   switch (action.type) {
     case 'added': {
@@ -109,7 +109,7 @@ function tasksReducer(tasks, action) {
 
 در نهایت هوک `useReducer` را از ری‌آکت ایمپورت کرده و جایگزین `useState` می‌کنید:
 
-```
+```js
 import { useReducer } from 'react';
 import tasksReducer from './tasksReducer.js'; // می‌توان ردیوسر را در فایلی کاملاً مجزا نوشت
 
@@ -148,7 +148,7 @@ export default function TaskApp() {
 
 درست مانند استیت‌های معمولی، اگر تمایلی به استفاده فراوان از سینتکس کپی `...` در آرایه‌ها و اشیاء تودرتو درون ردیوسر ندارید، می‌توانید از کتابخانه **Immer** و هوک `useImmerReducer` استفاده کنید. ایمر به شما اجازه می‌دهد استیت را به ظاهر به صورت مستقیم تغییر (Mutate) دهید، اما در پشت صحنه خودش کپی امن را برای ری‌آکت تولید می‌کند:
 
-```
+```js
 // نمونه کدهای خلاصه شده با Immer
 case 'added': {
   // به جای ریترن شیء جدید، مستقیماً به درافت پش می‌کنیم

@@ -26,7 +26,7 @@ order: 6
 
 به کد زیر نگاه کنید؛ ما `serverUrl` و `roomId` را درون افکت خوانده‌ایم، اما فقط `roomId` را در آرایه وابستگی آورده‌ایم:
 
-```
+```js
 const serverUrl = 'https://localhost:1234'; // 🟢 غیر واکنش‌پذیر (خارج از کامپوننت)
 
 function ChatRoom({ roomId }) { // 🔴 واکنش‌پذیر (پروپ)
@@ -44,7 +44,7 @@ function ChatRoom({ roomId }) { // 🔴 واکنش‌پذیر (پروپ)
 
 اما اگر `serverUrl` را به یک استیت تبدیل کنیم، داستان عوض می‌شود:
 
-```
+```js
 function ChatRoom({ roomId }) { 
   const [serverUrl, setServerUrl] = useState('https://localhost:1234'); // 🔴 واکنش‌پذیر (استیت)
 
@@ -64,7 +64,7 @@ function ChatRoom({ roomId }) {
 
 به این مثال توجه کنید:
 
-```
+```js
 function ChatRoom({ roomId, selectedServerUrl }) { // پروپ‌ها واکنش‌پذیرند
   const settings = useContext(SettingsContext); // کانتکست واکنش‌پذیر است
   
@@ -83,7 +83,7 @@ function ChatRoom({ roomId, selectedServerUrl }) { // پروپ‌ها واکنش
 
 اگر تمام متغیرها را به خارج از کامپوننت منتقل کنیم، افکت ما هیچ وابستگی واکنش‌پذیری نخواهد داشت:
 
-```
+```js
 const serverUrl = 'https://localhost:1234'; // غیر واکنش‌پذیر
 const roomId = 'general'; // غیر واکنش‌پذیر
 
@@ -102,7 +102,7 @@ function ChatRoom() {
 
 اگر افزونه ESLint مربوط به ری‌آکت (`eslint-plugin-react-hooks`) در سورس‌کد شما فعال باشد، به محض جا انداختن یک متغیر واکنش‌پذیر به شما خطای معروفی می‌دهد:
 
-```
+```js
   }, []); // 🚩 Lint Error: React Hook useEffect has missing dependencies...
 ```
 

@@ -39,7 +39,7 @@ order: 3
 
 ### کد HTML
 
-```
+```js
 <p>
   Enter your phone number (with area code) and then click "Check".
   <br />
@@ -54,7 +54,7 @@ order: 3
 
 ### کد JavaScript
 
-```
+```js
 const form = document.querySelector("#form");
 const input = document.querySelector("#phone");
 const output = document.querySelector("#output");

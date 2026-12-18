@@ -15,7 +15,7 @@ order: 3
 
 برای مثال، در اینجا آرایه‌ای از موجودی انبار (Inventory) داریم که حاوی اشیاء غذایی است و هر شیء یک نام (`name`) و یک نوع (`type`) دارد:
 
-```
+```js
 const inventory = [
   { name: "asparagus", type: "vegetables" },
   { name: "bananas", type: "fruit" },
@@ -31,7 +31,7 @@ const inventory = [
 
 نتیجه‌ی نهایی، شیئی است که ویژگی‌های (Properties) آن بر اساس رشته‌های منحصربه‌فردِ برگشت داده شده از تابع کالبک نام‌گذاری شده‌اند. به هر کدام از این ویژگی‌ها، آرایه‌ای اختصاص داده می‌شود که حاوی عناصر قرار گرفته در آن گروه است:
 
-```
+```js
 const result = Object.groupBy(inventory, ({ type }) => type);
 
 console.log(result);

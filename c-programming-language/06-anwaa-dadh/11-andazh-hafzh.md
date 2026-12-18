@@ -19,7 +19,7 @@ order: 11
 
 ### روش‌های استفاده از `sizeof`
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -84,13 +84,13 @@ int main() {
 
 پرکاربردترین کاربرد `sizeof` در توابع تخصیص حافظه مانند `malloc` است تا اندازهٔ صحیح حافظه برای نوع دادهٔ مورد نظر محاسبه شود :
 
-```
+```c
 int *ptr = (int*) malloc(10 * sizeof(int)); // تخصیص فضای ۱۰ عدد صحیح
 ```
 
 ### ۲. محاسبهٔ تعداد اعضای آرایه
 
-```
+```c
 int numbers[] = {10, 20, 30, 40, 50};
 int count = sizeof(numbers) / sizeof(numbers[0]); // محاسبه تعداد اعضا
 ```
@@ -103,7 +103,7 @@ int count = sizeof(numbers) / sizeof(numbers[0]); // محاسبه تعداد ا�
 
 ## مثال کامل
 
-```
+```c
 #include <stdio.h>
 
 int main() {

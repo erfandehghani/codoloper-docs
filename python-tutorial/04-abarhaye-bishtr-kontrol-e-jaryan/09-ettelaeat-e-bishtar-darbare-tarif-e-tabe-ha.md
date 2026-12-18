@@ -13,7 +13,7 @@ order: 9
 
 مفیدترین شکل، مشخص کردن یک مقدار پیش‌فرض برای یک یا چند آرگومان است. این یک تابع ایجاد می‌کند که می‌توان آن را با آرگومان‌های کمتری نسبت به آنچه تعریف شده فراخوانی کرد. به عنوان مثال:
 
-```
+```python
 def ask_ok(prompt, retries=4, reminder='Please try again!'):
     while True:
         reply = input(prompt)
@@ -37,7 +37,7 @@ def ask_ok(prompt, retries=4, reminder='Please try again!'):
 
 مقدارهای پیش‌فرض در نقطه تعریف تابع در *دامنه تعریف* ارزیابی می‌شوند، بنابراین:
 
-```
+```python
 i = 5
 
 def f(arg=i):
@@ -51,7 +51,7 @@ f()
 
 **هشدار مهم:** مقدار پیش‌فرض فقط یک بار ارزیابی می‌شود. این وقتی تفاوت ایجاد می‌کند که مقدار پیش‌فرض یک شیء تغییرپذیر مانند لیست، دیکشنری یا نمونه‌های اکثر کلاس‌ها باشد. برای مثال، تابع زیر آرگومان‌های منتقل شده در فراخوانی‌های بعدی را انباشت می‌کند:
 
-```
+```python
 def f(a, L=[]):
     L.append(a)
     return L
@@ -71,7 +71,7 @@ print(f(3))
 
 اگر نمی‌خواهید مقدار پیش‌فرض بین فراخوانی‌های بعدی مشترک باشد، تابع را به این شکل بنویسید:
 
-```
+```python
 def f(a, L=None):
     if L is None:
         L = []
@@ -83,7 +83,7 @@ def f(a, L=None):
 
 توابع همچنین می‌توانند با **آرگومان‌های کلیدی** به شکل `kwarg=value` فراخوانی شوند. مثلاً، تابع زیر:
 
-```
+```python
 def parrot(voltage, state='a stiff', action='voom', type='Norwegian Blue'):
     print("-- This parrot wouldn't", action, end=' ')
     print("if you put", voltage, "volts through it.")
@@ -115,7 +115,7 @@ parrot(actor='John Cleese')  # آرگومان کلیدی ناشناخته
 
 وقتی پارامتر نهایی رسمی به شکل `**name` وجود داشته باشد، یک دیکشنری حاوی تمام آرگومان‌های کلیدی به جز آن‌هایی که متناظر با پارامترهای رسمی هستند دریافت می‌کند. این می‌تواند با پارامتر رسمی به شکل `*name` ترکیب شود که حاوی یک تاپل از آرگومان‌های موقعیتی فراتر از لیست پارامترهای رسمی است. (`*name` باید قبل از `**name` بیاید.) به عنوان مثال:
 
-```
+```python
 def cheeseshop(kind, *arguments, **keywords):
     print("-- Do you have any", kind, "?")
     print("-- I'm sorry, we're all out of", kind)
@@ -128,7 +128,7 @@ def cheeseshop(kind, *arguments, **keywords):
 
 می‌تواند اینطور فراخوانی شود:
 
-```
+```python
 cheeseshop("Limburger", "It's very runny, sir.",
            "It's really very, VERY runny, sir.",
            shopkeeper="Michael Palin",
@@ -155,7 +155,7 @@ sketch : Cheese Shop Sketch
 
 تعریف تابع ممکن است این شکل را داشته باشد:
 
-```
+```python
 def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
       -----------    ----------     ----------
         |             |                  |
@@ -182,7 +182,7 @@ def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
 
 تعریف‌های تابع زیر را با دقت در نظر بگیرید و به نشانگرهای `/` و `*` توجه کنید:
 
-```
+```pycon
 >>> def standard_arg(arg):
 ...     print(arg)
 >>> def pos_only_arg(arg, /):
@@ -195,7 +195,7 @@ def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
 
 اولین تعریف تابع، `standard_arg`، شکل آشناتر است و هیچ محدودیتی در قرارداد فراخوانی ایجاد نمی‌کند و آرگومان‌ها می‌توانند از طریق موقعیت یا کلیدی منتقل شوند:
 
-```
+```pycon
 >>> standard_arg(2)
 2
 >>> standard_arg(arg=2)
@@ -204,7 +204,7 @@ def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
 
 دومین تابع `pos_only_arg` محدود شده فقط به استفاده از پارامترهای موقعیتی است زیرا `/` در تعریف تابع وجود دارد:
 
-```
+```pycon
 >>> pos_only_arg(1)
 1
 >>> pos_only_arg(arg=1)
@@ -215,7 +215,7 @@ TypeError: pos_only_arg() got some positional-only arguments passed as keyword a
 
 سومین تابع `kwd_only_arg` فقط آرگومان‌های کلیدی را مجاز می‌داند:
 
-```
+```pycon
 >>> kwd_only_arg(3)
 Traceback (most recent call last):
   File "", line 1, in 
@@ -226,7 +226,7 @@ TypeError: kwd_only_arg() takes 0 positional arguments but 1 was given
 
 و آخری هر سه قرارداد فراخوانی را در یک تعریف تابع واحد استفاده می‌کند:
 
-```
+```pycon
 >>> combined_example(1, 2, 3)
 Traceback (most recent call last):
   File "", line 1, in 
@@ -243,14 +243,14 @@ TypeError: combined_example() got some positional-only arguments passed as keywo
 
 در نهایت، این تعریف تابع را در نظر بگیرید که تداخل بالقوه‌ای بین پارامتر موقعیتی `name` و `**kwds` که `name` به عنوان کلید دارد ایجاد می‌کند:
 
-```
+```python
 def foo(name, **kwds):
     return 'name' in kwds
 ```
 
 هیچ فراخوانی ممکنی وجود ندارد که آن را `True` برگرداند زیرا کلمه کلیدی `'name'` همیشه به پارامتر اول متصل خواهد شد. اما با استفاده از `/` (آرگومان‌های فقط موقعیتی)، این امکان‌پذیر است:
 
-```
+```pycon
 >>> def foo(name, /, **kwds):
 ...     return 'name' in kwds
 >>> foo(1, **{'name': 2})
@@ -261,7 +261,7 @@ True
 
 موارد استفاده تعیین می‌کند از کدام پارامترها در تعریف تابع استفاده شود:
 
-```
+```python
 def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
 ```
 
@@ -275,14 +275,14 @@ def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
 
 در نهایت، کمترین گزینه پرکاربرد مشخص کردن این است که تابعی می‌تواند با تعداد دلخواه آرگومان فراخوانی شود. این آرگومان‌ها در یک تاپل بسته‌بندی می‌شوند. قبل از تعداد متغیر آرگومان‌ها، صفر یا آرگومان معمولی دیگر می‌تواند وجود داشته باشد.
 
-```
+```python
 def write_multiple_items(file, separator, *args):
     file.write(separator.join(args))
 ```
 
 معمولاً این آرگومان‌های *variadic* آخر در لیست پارامترهای رسمی هستند. هر پارامتر رسمی که بعد از پارامتر `*args` بیاید، آرگومان‌های «فقط کلیدی» هستند.
 
-```
+```pycon
 >>> def concat(*args, sep="/"):
 ...     return sep.join(args)
 >>> concat("earth", "mars", "venus")
@@ -295,7 +295,7 @@ def write_multiple_items(file, separator, *args):
 
 حالت عکس وقتی اتفاق می‌افتد که آرگومان‌ها قبلاً در یک لیست یا تاپل هستند اما باید برای فراخوانی تابع که آرگومان‌های موقعیتی جداگانه نیاز دارد بازپاکسازی شوند. برای مثال، تابع داخلی `range()` آرگومان‌های جداگانه *start* و *stop* را انتظار دارد. اگر جداگانه موجود نیستند، فراخوانی تابع را با عملگر `*` بنویسید تا آرگومان‌ها از لیست یا تاپل بازپاکسازی شوند:
 
-```
+```pycon
 >>> list(range(3, 6))            # فراخوانی معمولی با آرگومان‌های جداگانه
 [3, 4, 5]
 >>> args = [3, 6]
@@ -305,7 +305,7 @@ def write_multiple_items(file, separator, *args):
 
 به همین ترتیب، دیکشنری‌ها می‌توانند آرگومان‌های کلیدی را با عملگر `**` تحویل دهند:
 
-```
+```pycon
 >>> def parrot(voltage, state='a stiff', action='voom'):
 ...     print("-- This parrot wouldn't", action, end=' ')
 ...     print("if you put", voltage, "volts through it.", end=' ')
@@ -320,7 +320,7 @@ def write_multiple_items(file, separator, *args):
 
 توابع ناشناس کوچک می‌توانند با کلمه کلیدی `lambda` ایجاد شوند. این تابع مجموع دو آرگومان خود را برمی‌گرداند: `lambda a, b: a+b`. توابع lambda می‌توانند هرجا که اشیاء تابع مورد نیاز هستند استفاده شوند. از نظر نحوی به یک عبارت واحد محدود هستند. از نظر معنایی، فقط قند نحوی برای تعریف تابع معمولی هستند. مانند تعریف‌های تابع تودرتو، توابع lambda می‌توانند به متغیرها از دامنه محصورکننده مراجعه کنند:
 
-```
+```pycon
 >>> def make_incrementor(n):
 ...     return lambda x: x + n
 >>> f = make_incrementor(42)
@@ -332,7 +332,7 @@ def write_multiple_items(file, separator, *args):
 
 مثال بالا از یک عبارت lambda برای برگرداندن یک تابع استفاده می‌کند. استفاده دیگر انتقال یک تابع کوچک به عنوان آرگومان است. مثلاً `list.sort()` یک تابع کلید مرتب‌سازی *key* می‌گیرد که می‌تواند تابع lambda باشد:
 
-```
+```pycon
 >>> pairs = [(1, 'one'), (2, 'two'), (3, 'three'), (4, 'four')]
 >>> pairs.sort(key=lambda pair: pair[1])
 >>> pairs
@@ -351,7 +351,7 @@ def write_multiple_items(file, separator, *args):
 
 مثالی از یک رشته مستندات چندخطی:
 
-```
+```pycon
 >>> def my_function():
 ...     """Do nothing, but document it.
 ...
@@ -376,7 +376,7 @@ No, really, it doesn't do anything:
 
 **حاشیه‌نویسی‌ها** در ویژگی `__annotations__` تابع به صورت دیکشنری ذخیره می‌شوند و تأثیری بر بخش دیگری از تابع ندارند. حاشیه‌نویسی پارامترها با دونقطه بعد از نام پارامتر تعریف می‌شود، و سپس عبارتی که مقدار حاشیه‌نویسی را ارزیابی می‌کند. حاشیه‌نویسی مقدار برگشتی با لیترال `->` تعریف می‌شود. مثال زیر دارد:
 
-```
+```pycon
 >>> def f(ham: str, eggs: str = 'eggs') -> str:
 ...     print("Annotations:", f.__annotations__)
 ...     print("Arguments:", ham, eggs)

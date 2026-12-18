@@ -15,7 +15,7 @@ order: 9
 
 این تابع لیستی (یک آرایه) از تمام مقادیر پشتیبانی‌شده توسط مرورگر را برای یک گزینه خاص برمی‌گرداند. به عنوان مثال، می‌توانید از آن برای پر کردن خودکار یک لیست کشویی از تقویم‌های پشتیبانی‌شده استفاده کنید تا کاربر بتواند تقویم دلخواهش را انتخاب کند:
 
-```
+```js
 const supportedCal = Intl.supportedValuesOf("calendar");
 console.log(supportedCal);
 // خروجی: ['buddhist', 'chinese', 'coptic', 'dangi', ...]
@@ -46,7 +46,7 @@ console.log(supportedCal);
 
 #### ساختار HTML:
 
-```
+```js
 <select id="lang"></select>
 <select id="calendar"></select>
 <fieldset></fieldset>
@@ -55,7 +55,7 @@ console.log(supportedCal);
 
 #### کدهای جاوااسکریپت (JS):
 
-```
+```js
 const langSelect = document.getElementById("lang");
 const calSelect = document.getElementById("calendar");
 const fieldset = document.querySelector("fieldset");

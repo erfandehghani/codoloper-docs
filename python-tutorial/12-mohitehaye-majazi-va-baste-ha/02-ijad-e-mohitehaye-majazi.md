@@ -37,7 +37,7 @@ source tutorial-env/bin/activate
 
 فعال کردن محیط مجازی پرامپت shell شما را تغییر می‌دهد تا نشان دهد از کدام محیط مجازی استفاده می‌کنید و محیط را طوری تغییر می‌دهد که اجرای `python` آن نسخه و نصب خاص پایتون را به شما بدهد. به عنوان مثال:
 
-```
+```pycon
 $ source ~/envs/tutorial-env/bin/activate
 (tutorial-env) $ python
 Python 3.5.1 (default, May  6 2016, 10:59:36)

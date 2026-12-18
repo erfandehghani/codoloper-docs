@@ -32,7 +32,7 @@ order: 3
 
 در مثال زیر مقدار اعشاری به عدد صحیح تبدیل می‌شود:
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -63,7 +63,7 @@ Converted value: 19
 
 مثال:
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -88,7 +88,7 @@ int main() {
 
 راه حل:
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -117,28 +117,28 @@ int main() {
 
 ### int به float
 
-```
+```c
 int count = 10;
 float average = (float)count;
 ```
 
 ### float به double
 
-```
+```c
 float value = 15.5f;
 double result = (double)value;
 ```
 
 ### double به int
 
-```
+```c
 double number = 25.87;
 int integerPart = (int)number;
 ```
 
 ### char به int
 
-```
+```c
 char letter = 'A';
 int asciiCode = (int)letter;
 ```
@@ -155,7 +155,7 @@ int asciiCode = (int)letter;
 
 می‌توان یک عدد صحیح را به کاراکتر متناظر آن تبدیل کرد:
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -181,7 +181,7 @@ B
 
 مثال:
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -208,7 +208,7 @@ int main() {
 
 گاهی لازم است چند تبدیل پشت سر هم انجام شود:
 
-```
+```c
 double value = 100.75;
 
 char result = (char)(int)value;
@@ -228,7 +228,7 @@ char result = (char)(int)value;
 
 ### محاسبه میانگین
 
-```
+```c
 #include <stdio.h>
 
 int main() {
@@ -245,7 +245,7 @@ int main() {
 
 ### محاسبات مالی
 
-```
+```c
 double taxRate = 0.09;
 int amount = 250;
 
@@ -254,7 +254,7 @@ double tax = (double)amount * taxRate;
 
 ### کار با کاراکترها
 
-```
+```c
 char ch = 'Z';
 
 printf("%d\n", (int)ch);
@@ -266,7 +266,7 @@ printf("%d\n", (int)ch);
 
 مثال:
 
-```
+```c
 double value = 9999999999.99;
 
 int number = (int)value;
@@ -276,7 +276,7 @@ int number = (int)value;
 
 مثال دیگر:
 
-```
+```c
 float value = 3.99f;
 
 int number = (int)value;

@@ -37,7 +37,7 @@ order: 12
 
 در لینوکس یا مک:
 
-```
+```bash
 $ cd
 ```
 
@@ -49,14 +49,14 @@ C:\> cd %HOMEPATH%
 
 یک پوشه به نام `generics` بسازید و وارد آن شوید:
 
-```
+```bash
 $ mkdir generics
 $ cd generics
 ```
 
 یک ماژول Go برای مدیریت پروژه ایجاد کنید:
 
-```
+```bash
 $ go mod init example/generics
 go: creating new go.mod: module example/generics
 ```
@@ -71,13 +71,13 @@ go: creating new go.mod: module example/generics
 
 در بالای فایل عبارت زیر را قرار دهید:
 
-```
+```go
 package main
 ```
 
 توابع زیر را زیر عبارت فوق اضافه کنید:
 
-```
+```go
 // SumInts مقادیر درون m را جمع می‌زند.
 func SumInts(m map[string]int64) int64 {
     var s int64
@@ -99,7 +99,7 @@ func SumFloats(m map[string]float64) float64 {
 
 حالا تابع `main` و دستور `import` را اضافه کنید:
 
-```
+```go
 package main
 
 import "fmt"
@@ -125,7 +125,7 @@ func main() {
 
 فایل را ذخیره کرده و اجرا کنید:
 
-```
+```bash
 $ go run .
 Non-Generic Sums: 46 and 62.97
 ```
@@ -140,7 +140,7 @@ Non-Generic Sums: 46 and 62.97
 
 تابع ژنریک زیر را زیر توابع قبلی اضافه کنید:
 
-```
+```go
 // SumIntsOrFloats مقادیر map را جمع می‌زند.
 // این تابع از هر دو نوع int64 و float64 برای مقادیر map پشتیبانی می‌کند.
 func SumIntsOrFloats[K comparable, V int64 | float64](m map[K]V) V {
@@ -169,7 +169,7 @@ fmt.Printf("Generic Sums: %v and %v\n",
 
 برنامه را اجرا کنید:
 
-```
+```bash
 $ go run .
 Non-Generic Sums: 46 and 62.97
 Generic Sums: 46 and 62.97
@@ -191,7 +191,7 @@ fmt.Printf("Generic Sums, type parameters inferred: %v and %v\n",
 
 کد را اجرا کنید:
 
-```
+```bash
 $ go run .
 Non-Generic Sums: 46 and 62.97
 Generic Sums: 46 and 62.97
@@ -206,7 +206,7 @@ Generic Sums, type parameters inferred: 46 and 62.97
 
 بالای تابع `main` (زیر دستورات `import`)، اینترفیس زیر را تعریف کنید:
 
-```
+```go
 type Number interface {
     int64 | float64
 }
@@ -214,7 +214,7 @@ type Number interface {
 
 سپس تابع ژنریک زیر را که از این اینترفیس استفاده می‌کند اضافه نمایید:
 
-```
+```go
 // SumNumbers مقادیر map را جمع می‌زند.
 // از اعداد صحیح و اعشاری پشتیبانی می‌کند.
 func SumNumbers[K comparable, V Number](m map[K]V) V {
@@ -236,7 +236,7 @@ fmt.Printf("Generic Sums with Constraint: %v and %v\n",
 
 برنامه را اجرا کنید:
 
-```
+```bash
 $ go run .
 Non-Generic Sums: 46 and 62.97
 Generic Sums: 46 and 62.97
@@ -246,7 +246,7 @@ Generic Sums with Constraint: 46 and 62.97
 
 ### کد کامل پروژه (`main.go`)
 
-```
+```go
 package main
 
 import "fmt"

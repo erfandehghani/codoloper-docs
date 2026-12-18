@@ -27,14 +27,14 @@ order: 3
         
 -   **دریافت یک کامیت یا برنچ خاص با شناسه ریپازیتوری:**
     
-    ```
+    ```bash
     $ go get example.com/theirmodule@4cf76c2
     $ go get example.com/theirmodule@bugfixes
     ```
     
 -   **وابستگی‌های ابزاری (Tool Dependencies - در نسخه Go 1.24 و بالاتر):** مدیریت ابزارهای توسعه‌دهنده (مانند `stringer`):
     
-    ```
+    ```bash
     $ go get -tool golang.org/x/tools/cmd/stringer
     $ go tool stringer
     ```

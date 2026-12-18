@@ -13,7 +13,7 @@ order: 4
 
 در APIهای قدیمی که بر پایه کالبک (Callback-based) طراحی می‌شدند، زمان و چگونگیِ اجرا شدنِ کالبک کاملاً به تصمیم توسعه‌دهنده آن API بستگی داشت. مثلاً ممکن بود یک کالبک در یک شرایط به صورت هم‌گام (ایستاده و سریع) و در شرایطی دیگر به صورت ناهمگام (با تأخیر) اجرا شود.
 
-```
+```js
 function doSomething(callback) {
   if (Math.random() > 0.5) {
     callback(); // اجرای هم‌گام (Synchronous)
@@ -27,7 +27,7 @@ function doSomething(callback) {
 
 این مدل طراحیِ API، تحلیلِ اثرات جانبی (Side Effects) کد را غیرممکن یا بسیار سخت می‌کند. به این نمونه نگاه کنید:
 
-```
+```js
 let value = 1;
 doSomething(() => {
   value = 2;
@@ -46,7 +46,7 @@ console.log(value); // خروجی چنده؟ ۱ یا ۲؟ معلوم نیست!
 
 برای جلوگیری از غافلگیر شدن برنامه‌نویس، توابعی که به `.then()` پاس داده می‌شوند هیچ‌وقت به صورت هم‌گام صدا زده نمی‌شوند؛ حتی اگر پرامیس از قبل تایید شده و آماده (Already-resolved) باشد:
 
-```
+```js
 Promise.resolve().then(() => console.log(2));
 console.log(1);
 
@@ -55,7 +55,7 @@ console.log(1);
 
 دلیلش این است که این تابع به جای اجرای فوری، داخل یک صف مخصوص به نام **صف مایکروتسک‌ها (Microtask Queue)** قرار می‌گیرد. این یعنی تابع بعداً اجرا می‌شود (دقیقاً زمانی که تابع سازنده‌اش خارج شده و پشته اجرای جاوااسکریپت کاملاً خالی است)، درست قبل از اینکه کنترل دوباره به ایونت لوپ برگردد؛ یعنی خیلی زود:
 
-```
+```js
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 wait(0).then(() => console.log(4));
@@ -73,7 +73,7 @@ console.log(1);
 
 بیا با یک کد آزمایشی رفتار این دو را ببینیم:
 
-```
+```js
 const promise = new Promise((resolve, reject) => {
   console.log("Promise callback");
   resolve();
@@ -90,7 +90,7 @@ console.log("Promise (pending)", promise);
 
 اگر این کد را اجرا کنیم، خروجی به این صورت در کنسول ظاهر می‌شود:
 
-```
+```js
 Promise callback
 Promise (pending) Promise {<pending>}
 Promise callback (.then)

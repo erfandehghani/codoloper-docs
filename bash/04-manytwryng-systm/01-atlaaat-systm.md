@@ -17,7 +17,7 @@ order: 1
 
 **ساختار کلی:**
 
-```
+```bash
 uname [option]
 ```
 
@@ -39,19 +39,19 @@ uname [option]
 
 1.  **نمایش همه‌ی اطلاعات سیستم:**
     
-    ```
+    ```bash
     uname -a
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     Linux my-server 6.8.0-35-generic #35-Ubuntu SMP Mon Apr 22 09:39:18 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
     ```
     
 2.  **دریافت فقط نسخه‌ی هسته (برای استفاده در اسکریپت‌ها):**
     
-    ```
+    ```bash
     uname -r
     ```
     
@@ -59,7 +59,7 @@ uname [option]
     
 3.  **دریافت معماری سیستم (برای نصب بسته‌های مناسب):**
     
-    ```
+    ```bash
     uname -m
     ```
     
@@ -67,7 +67,7 @@ uname [option]
     
 4.  **دریافت نام سیستم‌عامل:**
     
-    ```
+    ```bash
     uname -o
     ```
     
@@ -82,7 +82,7 @@ uname [option]
 
 **ساختار کلی:**
 
-```
+```bash
 hostname [option] [new_hostname]
 ```
 
@@ -100,7 +100,7 @@ hostname [option] [new_hostname]
 
 1.  **نمایش نام میزبان:**
     
-    ```
+    ```bash
     hostname
     ```
     
@@ -108,7 +108,7 @@ hostname [option] [new_hostname]
     
 2.  **نمایش نام کامل (FQDN):**
     
-    ```
+    ```bash
     hostname -f
     ```
     
@@ -116,7 +116,7 @@ hostname [option] [new_hostname]
     
 3.  **نمایش همه‌ی آدرس‌های IP (برای اسکریپت‌ها):**
     
-    ```
+    ```bash
     hostname -I
     ```
     
@@ -124,7 +124,7 @@ hostname [option] [new_hostname]
     
 4.  **تغییر نام میزبان (نیاز به `sudo`):**
     
-    ```
+    ```bash
     sudo hostname new-hostname
     ```
     
@@ -139,7 +139,7 @@ hostname [option] [new_hostname]
 
 **ساختار کلی:**
 
-```
+```bash
 hostnamectl [option] [command]
 ```
 
@@ -147,7 +147,7 @@ hostnamectl [option] [command]
 
 1.  **نمایش اطلاعات کامل سیستم (شامل نام میزبان، سیستم‌عامل، هسته و معماری):**
     
-    ```
+    ```bash
     hostnamectl
     ```
     
@@ -155,7 +155,7 @@ hostnamectl [option] [command]
     
     text
     
-    ```
+    ```bash
        Static hostname: my-server
              Icon name: computer-vm
                Chassis: vm
@@ -169,19 +169,19 @@ hostnamectl [option] [command]
     
 2.  **تنظیم نام میزبان دائمی (نیاز به `sudo`):**
     
-    ```
+    ```bash
     sudo hostnamectl set-hostname new-hostname
     ```
     
 3.  **تنظیم نام میزبان با نام کامل (FQDN):**
     
-    ```
+    ```bash
     sudo hostnamectl set-hostname my-server.example.com
     ```
     
 4.  **تنظیم انواع مختلف نام میزبان:**
     
-    ```
+    ```bash
     sudo hostnamectl set-hostname --static new-hostname
     sudo hostnamectl set-hostname --pretty "My Server"
     ```
@@ -195,7 +195,7 @@ hostnamectl [option] [command]
 
 **ساختار کلی:**
 
-```
+```bash
 uptime [option]
 ```
 
@@ -203,7 +203,7 @@ uptime [option]
 
 text
 
-```
+```bash
 10:30:15 up 2 days,  4:20,  3 users,  load average: 0.15, 0.10, 0.05
 ```
 
@@ -228,13 +228,13 @@ text
 
 1.  **نمایش Uptime به‌صورت پیش‌فرض:**
     
-    ```
+    ```bash
     uptime
     ```
     
 2.  **نمایش Uptime به‌صورت قابل خواندن:**
     
-    ```
+    ```bash
     uptime -p
     ```
     
@@ -242,7 +242,7 @@ text
     
 3.  **نمایش زمان شروع سیستم:**
     
-    ```
+    ```bash
     uptime -s
     ```
     
@@ -270,7 +270,7 @@ text
 
 **ساختار کلی:**
 
-```
+```bash
 lscpu [option]
 ```
 
@@ -278,7 +278,7 @@ lscpu [option]
 
 text
 
-```
+```bash
 Architecture:            x86_64
 CPU op-mode(s):          32-bit, 64-bit
 Address sizes:           39 bits physical, 48 bits virtual
@@ -329,7 +329,7 @@ L3 cache:                8 MiB
 
 1.  **نمایش تعداد هسته‌های منطقی:**
     
-    ```
+    ```bash
     lscpu | grep "^CPU(s):" | awk '{print $2}'
     ```
     
@@ -337,13 +337,13 @@ L3 cache:                8 MiB
     
 2.  **نمایش اطلاعات هر هسته به‌صورت جدولی:**
     
-    ```
+    ```bash
     lscpu -e
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE MAXMHZ    MINMHZ
     0   0    0      0    0:0:0:0       yes    4600.0000 400.0000
     1   0    0      1    1:1:1:0       yes    4600.0000 400.0000
@@ -352,7 +352,7 @@ L3 cache:                8 MiB
     
 3.  **نمایش اطلاعات پردازنده به‌صورت فشرده:**
     
-    ```
+    ```bash
     lscpu -y
     ```
     
@@ -367,13 +367,13 @@ L3 cache:                8 MiB
 
 **ساختار کلی:**
 
-```
+```bash
 lsmem [option]
 ```
 
 **خروجی نمونه:**
 
-```
+```bash
 RANGE                                 SIZE  STATE REMOVABLE BLOCK
 0x0000000000000000-0x000000000fffffff  256M online       yes     0
 0x0000000010000000-0x000000001fffffff  256M online       yes     1
@@ -411,13 +411,13 @@ Total offline memory:      0B
 
 1.  **نمایش خلاصه‌ای از حافظه:**
     
-    ```
+    ```bash
     lsmem -s
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     Memory block size:       128M
     Total online memory:       8G
     Total offline memory:      0B
@@ -425,19 +425,19 @@ Total offline memory:      0B
     
 2.  **نمایش اطلاعات حافظه به‌صورت قابل خواندن:**
     
-    ```
+    ```bash
     lsmem -h
     ```
     
 3.  **نمایش همه‌ی بلوک‌ها (شامل offline):**
     
-    ```
+    ```bash
     lsmem -a
     ```
     
 4.  **گرفتن کل حافظه‌ی سیستم (برای اسکریپت‌ها):**
     
-    ```
+    ```bash
     lsmem -s | grep "Total online memory" | awk '{print $4}'
     ```
     

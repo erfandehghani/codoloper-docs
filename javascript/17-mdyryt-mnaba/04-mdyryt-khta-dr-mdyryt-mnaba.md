@@ -11,7 +11,7 @@ order: 4
 
 کار را با این کد شروع می‌کنیم که به لطف استفاده از دستور `using`، در برابر خطاها کاملاً مقاوم و پایدار است:
 
-```
+```js
 async function readUntil(stream, text) {
   // استفاده از using به جای await using چون متد releaseLock همگام (sync) است
   using reader = stream.getReader();
@@ -26,7 +26,7 @@ async function readUntil(stream, text) {
 
 تصور کنید مقدار `chunk` در یک مرحله `null` از آب دربیاید. در این صورت، خط کد `chunk.toUpperCase()` یک خطای نوع یا همان `TypeError` پرتاب می‌کند که باعث متوقف شدن فوری تابع می‌شود. اما نکته جادویی اینجاست: درست قبل از اینکه تابع کاملاً خارج شود، متد `[Symbol.dispose]()` مربوط به استریم خودکار صدا زده می‌شود و قفل استریم را آزاد می‌کند.
 
-```
+```js
 const stream = new ReadableStream({
   start(controller) {
     controller.enqueue("a");
@@ -51,7 +51,7 @@ readUntil(stream, "b")
 
 بیا یک مثال کمی عجیب اما واقعی را بررسی کنیم؛ فرض کنید خودِ متدِ پاک‌سازی منبع هم با خطا مواجه شود:
 
-```
+```js
 class MyReader {
   [Symbol.dispose]() {
     throw new Error("Failed to release lock"); // خطای بخش پاک‌سازی
@@ -90,7 +90,7 @@ try {
 
 بیا این چالش زنجیره‌ای را در کد زیر کالبدشکافی کنیم:
 
-```
+```js
 class MyReader {
   [Symbol.dispose]() {
     throw new Error("Failed to release lock on reader");

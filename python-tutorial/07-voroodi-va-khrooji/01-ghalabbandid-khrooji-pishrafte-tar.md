@@ -13,7 +13,7 @@ order: 1
 
 -   برای استفاده از **لیترال‌های رشته قالب‌بندی شده**، یک رشته را با `f` یا `F` قبل از علامت نقل قول اولیه شروع کنید. داخل این رشته، می‌توانید یک عبارت پایتون بین کاراکترهای `{` و `}` بنویسید که به متغیرها یا مقادیر لیترال ارجاع دهد:
 
-```
+```pycon
 >>> year = 2016
 >>> event = 'Referendum'
 >>> f'Results of the {year} {event}'
@@ -22,7 +22,7 @@ order: 1
 
 متد `str.format()` رشته‌ها تلاش دستی بیشتری نیاز دارد. هنوز از `{` و `}` برای علامت‌گذاری محل جایگزینی متغیر استفاده می‌کنید و می‌توانید دستورالعمل‌های قالب‌بندی دقیق ارائه دهید، اما همچنین باید اطلاعاتی که باید قالب‌بندی شوند را ارائه دهید:
 
-```
+```pycon
 >>> yes_votes = 42_572_654
 >>> total_votes = 85_705_149
 >>> percentage = yes_votes / total_votes
@@ -40,7 +40,7 @@ order: 1
 
 چند مثال:
 
-```
+```pycon
 >>> s = 'Hello, world.'
 >>> str(s)
 'Hello, world.'
@@ -71,7 +71,7 @@ The value of x is 32.5, and y is 40000...
 
 یک مشخص‌کننده قالب اختیاری می‌تواند بعد از عبارت بیاید. این کنترل بیشتری بر نحوه قالب‌بندی مقدار فراهم می‌کند. مثال زیر pi را به سه رقم بعد از اعشار گرد می‌کند:
 
-```
+```pycon
 >>> import math
 >>> print(f'The value of pi is approximately {math.pi:.3f}.')
 The value of pi is approximately 3.142.
@@ -79,7 +79,7 @@ The value of pi is approximately 3.142.
 
 عبور دادن یک عدد صحیح بعد از `':'` باعث می‌شود آن فیلد حداقل تعداد کاراکتر عرض داشته باشد. این برای مرتب کردن ستون‌ها مفید است.
 
-```
+```pycon
 >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 7678}
 >>> for name, phone in table.items():
 ...     print(f'{name:10} ==> {phone:10d}')
@@ -91,7 +91,7 @@ Dcab       ==>       7678
 
 تغییردهنده‌های دیگری وجود دارند که مقدار را قبل از قالب‌بندی تبدیل می‌کنند. `'!a'` `ascii()` را اعمال می‌کند، `'!s'` `str()` را اعمال می‌کند و `'!r'` `repr()` را اعمال می‌کند:
 
-```
+```pycon
 >>> animals = 'eels'
 >>> print(f'My hovercraft is full of {animals}.')
 My hovercraft is full of eels.
@@ -101,7 +101,7 @@ My hovercraft is full of 'eels'.
 
 مشخص‌کننده `=` می‌تواند برای گسترش یک عبارت به متن عبارت، یک علامت مساوی و سپس نمایش عبارت ارزیابی شده استفاده شود:
 
-```
+```pycon
 >>> bugs = 'roaches'
 >>> count = 13
 >>> area = 'living room'
@@ -115,14 +115,14 @@ Debugging bugs='roaches' count=13 area='living room'
 
 استفاده پایه از متد `str.format()` به این شکل است:
 
-```
+```pycon
 >>> print('We are the {} who say "{}"!'.format('knights', 'Ni!'))
 We are the knights who say "Ni!"
 ```
 
 براکت‌ها و کاراکترهای داخل آن‌ها (به نام فیلدهای قالب) با اشیایی که به متد `str.format()` منتقل می‌شوند جایگزین می‌شوند. عددی در براکت‌ها می‌تواند برای ارجاع به موقعیت شیء منتقل شده استفاده شود.
 
-```
+```pycon
 >>> print('{0} and {1}'.format('spam', 'eggs'))
 spam and eggs
 >>> print('{1} and {0}'.format('spam', 'eggs'))
@@ -131,7 +131,7 @@ eggs and spam
 
 اگر از آرگومان‌های کلیدی در متد `str.format()` استفاده شود، مقادیر آن‌ها با استفاده از نام آرگومان ارجاع داده می‌شوند.
 
-```
+```pycon
 >>> print('This {food} is {adjective}.'.format(
 ...       food='spam', adjective='absolutely horrible'))
 This spam is absolutely horrible.
@@ -139,7 +139,7 @@ This spam is absolutely horrible.
 
 آرگومان‌های موقعیتی و کلیدی می‌توانند به طور دلخواه ترکیب شوند:
 
-```
+```pycon
 >>> print('The story of {0}, {1}, and {other}.'.format('Bill', 'Manfred',
 ...                                                    other='Georg'))
 The story of Bill, Manfred, and Georg.
@@ -147,7 +147,7 @@ The story of Bill, Manfred, and Georg.
 
 اگر رشته قالب بسیار طولانی دارید که نمی‌خواهید آن را بشکنید، می‌توانید به متغیرها به جای موقعیت با نام ارجاع دهید. این با انتقال دیکشنری و استفاده از براکت‌های مربعی `'[]'` برای دسترسی به کلیدها انجام می‌شود:
 
-```
+```pycon
 >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678}
 >>> print('Jack: {0[Jack]:d}; Sjoerd: {0[Sjoerd]:d}; '
 ...      'Dcab: {0[Dcab]:d}'.format(table))
@@ -156,7 +156,7 @@ Jack: 4098; Sjoerd: 4127; Dcab: 8637678
 
 این همچنین می‌تواند با انتقال دیکشنری `table` به عنوان آرگومان‌های کلیدی با نماد `**` انجام شود:
 
-```
+```pycon
 >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678}
 >>> print('Jack: {Jack:d}; Sjoerd: {Sjoerd:d}; Dcab: {Dcab:d}'.format(**table))
 Jack: 4098; Sjoerd: 4127; Dcab: 8637678
@@ -164,7 +164,7 @@ Jack: 4098; Sjoerd: 4127; Dcab: 8637678
 
 این به طور خاص در ترکیب با تابع داخلی `vars()` مفید است که دیکشنری حاوی تمام متغیرهای محلی برمی‌گرداند:
 
-```
+```pycon
 >>> table = {k: str(v) for k, v in vars().items()}
 >>> message = " ".join([f'{k}: ' + '{' + k + '};' for k in table.keys()])
 >>> print(message.format(**table))
@@ -173,7 +173,7 @@ __name__: __main__; __doc__: None; __package__: None; __loader__: ...
 
 به عنوان مثال، خطوط زیر مجموعه‌ای از ستون‌های مرتب را ایجاد می‌کنند که اعداد صحیح و مربع و مکعب آن‌ها را نشان می‌دهد:
 
-```
+```pycon
 >>> for x in range(1, 11):
 ...     print('{0:2d} {1:3d} {2:4d}'.format(x, x*x, x*x*x))
 ...
@@ -195,7 +195,7 @@ __name__: __main__; __doc__: None; __package__: None; __loader__: ...
 
 در اینجا همان جدول مربع و مکعب، قالب‌بندی شده به صورت دستی:
 
-```
+```pycon
 >>> for x in range(1, 11):
 ...     print(repr(x).rjust(2), repr(x*x).rjust(3), end=' ')
 ...     # توجه به استفاده از 'end' در خط قبلی
@@ -219,7 +219,7 @@ __name__: __main__; __doc__: None; __package__: None; __loader__: ...
 
 متد دیگری `str.zfill()` وجود دارد که یک رشته عددی را در سمت چپ با صفرها پر می‌کند. این از علامت‌های مثبت و منفی آگاه است:
 
-```
+```pycon
 >>> '12'.zfill(5)
 '00012'
 >>> '-3.14'.zfill(7)
@@ -232,7 +232,7 @@ __name__: __main__; __doc__: None; __package__: None; __loader__: ...
 
 عملگر `%` (باقی‌مانده تقسیم) همچنین می‌تواند برای قالب‌بندی رشته استفاده شود. با داشتن `format % values` (که در آن *format* یک رشته است)، مشخص‌کننده‌های تبدیل `%` در *format* با صفر یا چند عنصر از *values* جایگزین می‌شوند. این عملیات معمولاً به عنوان درون‌ریزی رشته (string interpolation) شناخته می‌شود. به عنوان مثال:
 
-```
+```pycon
 >>> import math
 >>> print('The value of pi is approximately %5.3f.' % math.pi)
 The value of pi is approximately 3.142.

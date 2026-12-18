@@ -32,7 +32,7 @@ TAR یک قالب آرشیو سنتی در سیستم‌های یونیکس اس
 
 **مثال استفاده**:
 
-```
+```bash
 # ایجاد یک آرشیو TAR بدون فشرده‌سازی
 tar -cf archive.tar file1.txt file2.txt
 
@@ -57,7 +57,7 @@ tar -xf archive.tar
 
 **مثال استفاده**:
 
-```
+```bash
 # ایجاد آرشیو فشرده با GZip
 tar -czvf archive.tar.gz file1.txt file2.txt
 
@@ -86,7 +86,7 @@ tar -xzvf archive.tar.gz
 
 **مثال استفاده**:
 
-```
+```bash
 # ایجاد آرشیو فشرده با BZip2
 tar -cjvf archive.tar.bz2 file1.txt file2.txt
 
@@ -115,7 +115,7 @@ tar -xjvf archive.tar.bz2
 
 **مثال استفاده**:
 
-```
+```bash
 # ایجاد آرشیو فشرده با XZ
 tar -cJvf archive.tar.xz file1.txt file2.txt
 
@@ -146,7 +146,7 @@ tar -xJvf archive.tar.xz
 
 **مثال استفاده**:
 
-```
+```bash
 # ایجاد آرشیو ZIP (در لینوکس با دستور zip)
 zip archive.zip file1.txt file2.txt
 
@@ -179,7 +179,7 @@ unzip archive.zip
 
 **مثال استفاده** (با نرم‌افزار 7-Zip):
 
-```
+```bash
 # ایجاد آرشیو 7Z (خط فرمان 7-Zip)
 7z a archive.7z file1.txt file2.txt
 

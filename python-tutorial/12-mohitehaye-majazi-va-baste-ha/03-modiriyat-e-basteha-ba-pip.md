@@ -76,7 +76,7 @@ setuptools (16.0)
 
 `python -m pip freeze` لیست مشابهی از بسته‌های نصب شده تولید می‌کند، اما خروجی از فرمتی استفاده می‌کند که `python -m pip install` انتظار دارد. یک قرارداد رایج قرار دادن این لیست در فایل `requirements.txt` است:
 
-```
+```python
 (tutorial-env) $ python -m pip freeze > requirements.txt
 (tutorial-env) $ cat requirements.txt
 novas==3.1.1.3

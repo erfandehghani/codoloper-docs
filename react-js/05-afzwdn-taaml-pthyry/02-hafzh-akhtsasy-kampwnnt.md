@@ -26,7 +26,7 @@ order: 2
 
 فرض کنید یک کامپوننت اسلایدر عکس داریم. می‌خواهیم با کلیک روی دکمه "Next"، متغیر `index` یک واحد زیاد شود تا عکس بعدی را نشان دهیم. کدی شبیه به این می‌نویسیم:
 
-```
+```jsx
 // کدی که کار نمی‌کند!
 import { sculptureList } from './data.js';
 
@@ -70,13 +70,13 @@ export default function Gallery() {
 
 برای استفاده از این قابلیت، ابتدا `useState` را در بالاترین خط فایل از کتابخانه `react` ایمپورت کنید:
 
-```
+```js
 import { useState } from 'react';
 ```
 
 سپس خط `let index = 0;` را با ساختار زیر جایگزین کنید:
 
-```
+```js
 const [index, setIndex] = useState(0);
 ```
 
@@ -84,7 +84,7 @@ const [index, setIndex] = useState(0);
 
 حالا تابع کلیک را به این صورت اصلاح می‌کنیم:
 
-```
+```jsx
 // کدی که کاملاً کار می‌کند
 import { useState } from 'react';
 import { sculptureList } from './data.js';
@@ -132,7 +132,7 @@ export default function Gallery() {
 
 شما می‌توانید به هر تعداد که نیاز دارید، متغیرهای وضعیت متفاوتی را در یک کامپوننت تعریف کنید. در مثال زیر، دو استیت مستقل از هم داریم؛ یکی برای ذخیره شماره عکس (`index`) و دیگری یک مقدار بانیولین برای باز و بسته کردن بخش توضیحات (`showMore`):
 
-```
+```jsx
 import { useState } from 'react';
 import { sculptureList } from './data.js';
 
@@ -179,7 +179,7 @@ React در پشت صحنه، برای هر کامپوننت یک **آرایه ا
 
 استیت‌ها کاملاً به **نمونه فیزیکی کامپوننت روی صفحه** متصل هستند. به این معنی که اگر شما از یک کامپوننت `<Gallery />` دو بار در یک صفحه استفاده کنید، هر کدام از آن‌ها یک حافظه کاملاً مستقل و ایزوله خواهند داشت:
 
-```
+```jsx
 import Gallery from './Gallery.js';
 
 export default function Page() {

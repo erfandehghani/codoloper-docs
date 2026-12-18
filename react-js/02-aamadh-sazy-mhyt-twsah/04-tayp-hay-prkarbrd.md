@@ -15,7 +15,7 @@ order: 4
 
 در مثال زیر، برای یک المان ورودی متنی، از تایپ رسمی **`React.ChangeEvent`** استفاده شده که المان هدف آن نیز یک تگ اینپوت استاندارد واکشی شده است:
 
-```
+```jsx
 // App.tsx
 import { useState } from 'react';
 
@@ -51,7 +51,7 @@ export default function Form() {
 
 این تایپ شامل یک ساختار Union بزرگ از تمام مقادیر ممکنی است که می‌توان در JSX رندر کرد. این مقادیر شامل تگ‌های HTML، کامپوننت‌های راکت، رشته‌های متنی، اعداد، آرایه‌ها و حتی مقادیر `null` یا `undefined` می‌شود.
 
-```
+```js
 interface ModalProps {
   title: string;
   children: React.ReactNode; // پذیرش هر نوع محتوای مجاز در راکت
@@ -62,7 +62,7 @@ interface ModalProps {
 
 این تایپ بسیار محدودتر است و **فقط و فقط** شامل تگ‌های معتبر JSX یا کامپوننت‌ها می‌شود. این ساختار داده‌های اولیه جاوااسکریپت مانند متون ساده (Strings) یا اعداد را به عنوان فرزند قبول نمی‌کند.
 
-```
+```js
 interface StrictContainerProps {
   title: string;
   children: React.ReactElement; // فقط تگ یا کامپوننت قبول می‌کند، نه متن خالی!
@@ -75,7 +75,7 @@ interface StrictContainerProps {
 
 هنگامی که می‌خواهید استایل‌های خطی (Inline Styles) را از طریق پروپ‌ها به یک کامپوننت پاس دهید یا کدهای سی‌اس‌اس را در قالب یک شیء جاوااسکریپتی مدیریت کنید، باید از تایپ رسمی **`React.CSSProperties`** استفاده کنید.
 
-```
+```jsx
 interface BoxComponentProps {
   title: string;
   style: React.CSSProperties; // تضمین ساختار استاندارد CSS

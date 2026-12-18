@@ -41,7 +41,7 @@ order: 3
 
 **تنظیمات پایه (فقط پوشه modern):**
 
-```
+```js
 // babel.config.js
 module.exports = {
   plugins: [ /* پلاگین‌های سراسری */ ],
@@ -57,7 +57,7 @@ module.exports = {
 
 **گسترش مسیرها و افزودن تنظیمات اختصاصی:** هر زمان که از پایداری کدها مطمئن شدید، پوشه‌های بیشتری را اضافه کنید یا برای هر پوشه تنظیمات متفاوتی در نظر بگیرید:
 
-```
+```js
 // babel.config.js
 module.exports = {
   plugins: [],
@@ -80,7 +80,7 @@ module.exports = {
 
 **تنظیم فایل پیکربندی:**
 
-```
+```js
 // babel.config.js
 module.exports = {
   plugins: [
@@ -93,7 +93,7 @@ module.exports = {
 
 **نحوه استفاده در کد:** کافی است عبارت `"use memo"` را در اولین خط تابع کامپوننت یا هوک اختصاصی خود بنویسید:
 
-```
+```jsx
 function TodoList({ todos }) {
   "use memo"; // این کامپوننت وارد چرخه بهینه‌سازی کامپایلر می‌شود
 
@@ -121,7 +121,7 @@ function useSortedData(data) {
 
 **تنظیم فایل پیکربندی:**
 
-```
+```js
 // babel.config.js
 module.exports = {
   plugins: [
@@ -137,7 +137,7 @@ module.exports = {
 
 **پیاده‌سازی تابع پرچم (Feature Flag):** یک فایل مستقل بسازید و منطق بررسی دسترسی کاربر را در آن بنویسید:
 
-```
+```js
 // ReactCompilerFeatureFlags.js
 export function isCompilerEnabled() {
   // متصل به سیستم مدیریت پرچم‌های پروژه شما (مثلاً سرویس‌های آنلاین یا تنظیمات کاربر)

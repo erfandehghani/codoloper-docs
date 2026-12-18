@@ -24,7 +24,7 @@ order: 7
 
 جالب است بدانید تمام این موارد، همتایان خصوصی (Private) نیز دارند. برای مثال، می‌توانیم یک متد استاتیک به کلاس `Color` خودمان اضافه کنیم که بررسی کند آیا سه عدد ورودی، یک مقدار RGB معتبر تشکیل می‌دهند یا خیر:
 
-```
+```js
 class Color {
   static isValid(r, g, b) {
     return r >= 0 && r <= 255 && g >= 0 && g <= 255 && b >= 0 && b <= 255;
@@ -42,7 +42,7 @@ Color.isValid(1000, 0, 0);  // false
 2.  **از طریق نمونه‌ها (Instances) قابل دسترسی نیستند**.
     
 
-```
+```js
 console.log(new Color(0, 0, 0).isValid); // undefined
 ```
 
@@ -50,7 +50,7 @@ console.log(new Color(0, 0, 0).isValid); // undefined
 
 ساختار ویژه‌ای نیز به نام **Static initialization block** وجود دارد؛ این ساختار بلوکی از کد است که دقیقاً در اولین باری که کلاس در برنامه بارگذاری (Load) می‌شود، به صورت خودکار اجرا خواهد شد.
 
-```
+```js
 class MyClass {
   static {
     MyClass.myStaticProperty = "foo";

@@ -24,19 +24,19 @@ order: 1
 
 برای شروع، باید هوک `useRef` را از ری‌آکت ایمپورت کنید:
 
-```
+```js
 import { useRef } from 'react';
 ```
 
 در داخل کامپوننت، این هوک را صدا بزنید و مقدار اولیه را به عنوان تنها آرگومان به آن پاس دهید. به عنوان مثال، یک رف با مقدار اولیه `0`:
 
-```
+```js
 const myRef = useRef(0);
 ```
 
 هوک `useRef` یک شیء (Object) ساده با این ساختار برمی‌گرداند:
 
-```
+```js
 {
   current: 0 // مقداری که به useRef پاس داده‌اید
 }
@@ -46,7 +46,7 @@ const myRef = useRef(0);
 
 به این مثال ساده نگاه کنید:
 
-```
+```jsx
 import { useRef } from 'react';
 
 export default function ClickCounter() {
@@ -71,7 +71,7 @@ export default function ClickCounter() {
 
 شما می‌توانید Ref و State را در یک کامپوننت با هم ترکیب کنید. فرض کنید می‌خواهیم یک تایمر بسازیم. برای نشان دادن زمان سپری شده به کاربر، به دیتای زنده نیاز داریم که روی صفحه رندر شود؛ پس زمان شروع را در استیت نگه‌می‌داریم. اما برای متوقف کردن تایمر، به شناسه تایمر (`interval ID`) نیاز داریم تا متد `clearInterval` آن را بشناسد. از آنجا که این شناسه نقشی در ظاهر صفحه ندارد، آن را درون یک Ref ذخیره می‌کنیم:
 
-```
+```jsx
 import { useState, useRef } from 'react';
 
 export default function Stopwatch() {
@@ -148,7 +148,7 @@ export default function Stopwatch() {
     
     JavaScript
     
-    ```
+    ```js
     ref.current = 5;
     console.log(ref.current); // بلافاصله عدد 5 چاپ می‌شود
     ```

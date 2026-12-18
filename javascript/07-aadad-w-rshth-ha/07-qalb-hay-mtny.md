@@ -17,7 +17,7 @@ order: 7
 
 هر کاراکتر خط جدیدی (Newline) که در کد منبع وارد شود، به همان صورت بخشی از قالب متنی محسوب می‌شود. در رشته‌های معمولی، برای داشتن یک رشته‌ی چندخطی مجبور بودید از ساختار زیر استفاده کنید:
 
-```
+```js
 console.log(
   "string text line 1\n\
 string text line 2",
@@ -28,7 +28,7 @@ string text line 2",
 
 اما حالا برای گرفتن همان نتیجه با قالب‌های متنی، می‌توانید خیلی راحت بنویسید:
 
-```
+```js
 console.log(`string text line 1
 string text line 2`);
 // "string text line 1
@@ -39,7 +39,7 @@ string text line 2`);
 
 برای قرار دادن عبارت‌ها و محاسبات در میان رشته‌های معمولی، مجبور بودید از نحو زیر (و اتصال با علامت `+`) استفاده کنید:
 
-```
+```js
 const five = 5;
 const ten = 10;
 console.log(
@@ -50,7 +50,7 @@ console.log(
 
 اکنون با وجود قالب‌های متنی، می‌توانید از این سینتکسِ جذاب (Syntactic sugar) استفاده کنید که جایگذاری‌ها را بسیار خواناتر می‌کند:
 
-```
+```js
 const five = 5;
 const ten = 10;
 console.log(`Fifteen is ${five + ten} and not ${2 * five + ten}.`);

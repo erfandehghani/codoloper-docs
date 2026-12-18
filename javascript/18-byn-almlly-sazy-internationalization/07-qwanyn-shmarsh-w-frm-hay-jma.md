@@ -11,7 +11,7 @@ order: 7
 
 شما احتمالاً پیش از این در کدهای خود کارهایی شبیه به این انجام می‌دادید:
 
-```
+```js
 function formatMessage(n) {
   return `You have ${n} ${n === 1 ? "apple" : "apples"}.`;
 }
@@ -21,7 +21,7 @@ function formatMessage(n) {
 
 بیا با یک مثال واقعی ببینیم چطور `Intl.PluralRules` با دو نوع شمارش **اصلی (Cardinal)** و **ترتیبی (Ordinal)** این مشکل را به زیباترین شکل ممکن حل می‌کند:
 
-```
+```js
 // ۱. فرمت‌کننده برای اعداد اصلی (مثل ۱، ۲، ۳ ...)
 const prCard = new Intl.PluralRules("en-US");
 

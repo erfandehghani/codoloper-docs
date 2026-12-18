@@ -9,7 +9,7 @@ order: 6
 
 گاهی مفید است نوع داده‌ای مشابه «record» Pascal یا «struct» C داشته باشید که چند آیتم داده نام‌گذاری شده را با هم بسته‌بندی کند. رویکرد قراردادی استفاده از `dataclasses` برای این هدف است:
 
-```
+```pycon
 from dataclasses import dataclass
 
 @dataclass

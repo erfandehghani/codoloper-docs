@@ -46,7 +46,7 @@ order: 2
 
 ### دستورات پرکاربرد `gzip`
 
-```
+```bash
 # فشرده‌سازی یک فایل (فایل اصلی حذف می‌شود)
 gzip file.txt
 # خروجی: file.txt.gz
@@ -72,7 +72,7 @@ gzip -tv file.txt.gz
 
 ### دستورات پرکاربرد `bzip2`
 
-```
+```bash
 # فشرده‌سازی یک فایل (فایل اصلی حذف می‌شود)
 bzip2 file.txt
 # خروجی: file.txt.bz2
@@ -95,7 +95,7 @@ bzip2 -d file.txt.bz2
 
 ### دستورات پرکاربرد `xz`
 
-```
+```bash
 # فشرده‌سازی یک فایل (فایل اصلی حذف می‌شود)
 xz file.txt
 # خروجی: file.txt.xz
@@ -118,7 +118,7 @@ xz --decompress file.txt.xz
 
 ### دستورات پرکاربرد `zip`
 
-```
+```bash
 # فشرده‌سازی یک فایل
 zip archive.zip file.txt
 
@@ -145,7 +145,7 @@ unzip archive.zip
 
 ### دستورات پرکاربرد `7z`
 
-```
+```bash
 # ایجاد آرشیو 7z از چند فایل
 7z a archive.7z file1.txt file2.txt
 
@@ -183,7 +183,7 @@ unzip archive.zip
 | `.tar.bz2` | `-j` | `tar -cjvf archive.tar.bz2 /path/to/dir` |
 | `.tar.xz` | `-J` | `tar -cJvf archive.tar.xz /path/to/dir` |
 
-```
+```bash
 # مثال: ایجاد یک آرشیو فشرده با بالاترین سطح فشرده‌سازی xz
 tar -cJvf backup.tar.xz /home/user/documents/
 ```

@@ -13,7 +13,7 @@ order: 5
 
 کد زیر یک آرایه‌ی دو بعدی (Two-dimensional array) ایجاد می‌کند:
 
-```
+```js
 const a = new Array(4);
 
 for (let i = 0; i < 4; i++) {

@@ -26,13 +26,13 @@ order: 6
 
 حالا یک شیء را در استیت در نظر بگیرید:
 
-```
+```js
 const [position, setPosition] = useState({ x: 0, y: 0 });
 ```
 
 از نظر فنی در جاوااسکریپت، می‌توان محتوای خود این شیء را مستقیماً دستکاری کرد. به این کار **Mutation (جهش/تغییر ساختار)** می‌گویند:
 
-```
+```js
 position.x = 5; // این یک Mutation است!
 ```
 
@@ -42,7 +42,7 @@ position.x = 5; // این یک Mutation است!
 
 اگر متغیری را مستقیماً دستکاری کنید، ظاهر صفحه به‌روزرسانی نخواهد شد. به این بخش از کد یک کامپوننت که قرار است نقطه قرمزی را با حرکت موس جابجا کند نگاه کنید:
 
-```
+```js
 // کدی که کار نمی‌کند!
 onPointerMove={e => {
   position.x = e.clientX;
@@ -54,7 +54,7 @@ onPointerMove={e => {
 
 برای رفع این مشکل و کلید زدن رندر مجدد، باید یک شیء جدید بسازید و آن را به `setPosition` پاس دهید:
 
-```
+```js
 // روش درست و اصولی
 onPointerMove={e => {
   setPosition({
@@ -68,7 +68,7 @@ onPointerMove={e => {
 
 > 🔎 **چه زمانی Mutation مشکلی ندارد؟** > دستکاری مستقیم اشیاء **فقط زمانی جرم است** که آن شیء از قبل در استیت ری‌اکت جا خوش کرده باشد. اگر یک شیء کاملاً جدید را همین الان درون تابع ساخته‌اید، دستکاری آن کاملاً بی‌خطر است، چون هنوز هیچ بخش دیگری از برنامه به آن ارجاع (Reference) ندارد:
 > 
-> ```
+> ```js
 > const nextPosition = {};
 > nextPosition.x = e.clientX; // کپی محلی کاملاً مجاز است (Local Mutation)
 > setPosition(nextPosition);
@@ -80,7 +80,7 @@ onPointerMove={e => {
 
 برای اینکه مجبور نباشید تک‌تک ویژگی‌های قبلی را دستی بنویسید، از نحو **Spread Operator (`...`)** استفاده کنید:
 
-```
+```js
 import { useState } from 'react';
 
 export default function Form() {
@@ -109,7 +109,7 @@ export default function Form() {
 
 ساختار تودرتوی زیر را در نظر بگیرید:
 
-```
+```js
 const [person, setPerson] = useState({
   name: 'Niki de Saint Phalle',
   artwork: {
@@ -121,7 +121,7 @@ const [person, setPerson] = useState({
 
 اگر بخواهید `person.artwork.city` را به صورت اصولی و بدون شکستن قانون تغییرناپذیری (Immutability) ویرایش کنید، باید لایه به لایه کپی کنید. یعنی ابتدا شیء داخلی `artwork` را کپی کرده و مقدار جدید را بنویسید، سپس شیء اصلی `person` را کپی کرده و به `artwork` جدید اشاره کنید:
 
-```
+```js
 setPerson({
   ...person, // کپی لایه اول (نام و ارت‌ورک قدیمی)
   artwork: { 
@@ -139,7 +139,7 @@ setPerson({
 
 با استفاده از هوک **`useImmer`** به جای `useState` کدهای شما به این شکل ساده می‌شوند:
 
-```
+```js
 import { useImmer } from 'use-immer';
 
 export default function Form() {

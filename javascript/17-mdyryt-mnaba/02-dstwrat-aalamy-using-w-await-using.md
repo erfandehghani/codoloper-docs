@@ -11,7 +11,7 @@ order: 2
 
 با استفاده از همان مثال قبلی استریم، می‌توانیم کد را به این شکلِ ساده و تمیز بازنویسی کنیم:
 
-```
+```js
 {
   using reader1 = stream1.getReader();
   using reader2 = stream2.getReader();
@@ -39,7 +39,7 @@ order: 2
 
 مثلاً در نمونه‌ی مربوط به `reader`، ویژگی `[Symbol.dispose]` می‌تواند یک رپِر (Wrapper) یا یک نام مستعار (Alias) ساده برای همان متد قدیمی `releaseLock` باشد:
 
-```
+```js
 // روش اول: نوشتن یک رپر (پوشش کپسوله‌شده) - برای نمایش مفهوم
 class MyReader {
   [Symbol.dispose]() {
@@ -72,7 +72,7 @@ MyReader.prototype[Symbol.dispose] = MyReader.prototype.releaseLock;
 
 این قابلیت برای زمان‌هایی که عملیات بسته شدن منبع ناهمگام است (مثل متد `fileHandle.close()`) فوق‌العاده است؛ چرا که نتیجه‌ی نهایی پاک‌سازی صرفاً به صورت ناهمگام مشخص می‌شود:
 
-```
+```js
 {
   await using fileHandle = open("file.txt", "w");
   await fileHandle.write("Hello");

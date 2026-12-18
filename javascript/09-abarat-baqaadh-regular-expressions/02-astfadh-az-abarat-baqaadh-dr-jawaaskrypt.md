@@ -28,14 +28,14 @@ order: 2
 
 به عنوان مثال، در کد زیر از متد `exec()` برای پیدا کردن مطابقت در یک رشته استفاده شده است:
 
-```
+```js
 const myRe = /d(b+)d/g;
 const myArray = myRe.exec("cdbbdbsbz");
 ```
 
 اگر نیازی به دسترسی به ویژگی‌های عبارت باقاعده ندارید، یک راه جایگزین برای ساخت آرایه‌ی `myArray` به این صورت است:
 
-```
+```js
 const myArray = /d(b+)d/g.exec("cdbbdbsbz");
 
 // این کار شبیه به دستور زیر است:
@@ -47,7 +47,7 @@ const myArray = /d(b+)d/g.exec("cdbbdbsbz");
 
 اگر می‌خواهید عبارت باقاعده را از روی یک رشته متنی بسازید، راهکار دیگر به این صورت خواهد بود:
 
-```
+```js
 const myRe = new RegExp("d(b+)d", "g");
 const myArray = myRe.exec("cdbbdbsbz");
 ```
@@ -69,7 +69,7 @@ const myArray = myRe.exec("cdbbdbsbz");
 
 برای مثال، این کد را در نظر بگیرید:
 
-```
+```js
 const myRe = /d(b+)d/g;
 const myArray = myRe.exec("cdbbdbsbz");
 console.log(`The value of lastIndex is ${myRe.lastIndex}`);
@@ -78,7 +78,7 @@ console.log(`The value of lastIndex is ${myRe.lastIndex}`);
 
 اما اگر کد را به این شکل بنویسید:
 
-```
+```js
 const myArray = /d(b+)d/g.exec("cdbbdbsbz");
 console.log(`The value of lastIndex is ${/d(b+)d/g.lastIndex}`);
 // خروجی: "The value of lastIndex is 0"
@@ -103,13 +103,13 @@ console.log(`The value of lastIndex is ${/d(b+)d/g.lastIndex}`);
 
 برای گنجاندن یک فلگ در عبارت باقاعده، از این ساختارها استفاده کنید:
 
-```
+```js
 const re = /pattern/flags;
 ```
 
 یا:
 
-```
+```js
 const re = new RegExp("pattern", "flags");
 ```
 
@@ -117,7 +117,7 @@ const re = new RegExp("pattern", "flags");
 
 به عنوان مثال، عبارت `re = /\w+\s/g` یک عبارت باقاعده می‌سازد که به دنبال یک یا چند کاراکتر متنی می‌گردد که بعد از آن‌ها یک فاصله (Space) قرار دارد، و این ترکیب را در **سراسر رشته** جستجو می‌کند:
 
-```
+```js
 const re = /\w+\s/g;
 const str = "fee fi fo fum";
 const myArray = str.match(re);
@@ -127,7 +127,7 @@ console.log(myArray); // خروجی: ["fee ", "fi ", "fo "]
 
 شما می‌توانید خط اول را با ساختار زیر جایگزین کنید و دقیقاً همان نتیجه را بگیرید:
 
-```
+```js
 const re = new RegExp("\\w+\\s", "g");
 ```
 
@@ -139,7 +139,7 @@ const re = new RegExp("\\w+\\s", "g");
 
 متد `RegExp.prototype.exec()` در صورت استفاده از فلگ `g`، هر مطابقت و موقعیت آن را به صورت تکرارپذیر (ایترتیو) برمی‌گرداند:
 
-```
+```js
 const str = "fee fi fo fum";
 const re = /\w+\s/g;
 
@@ -151,7 +151,7 @@ console.log(re.exec(str)); // null (دیگر مطابقتی وجود ندارد)
 
 در مقابل، متد `String.prototype.match()` تمام مطابقت‌ها را به صورت یکجا، اما **بدون مشخص کردن موقعیت و ایندکس آن‌ها** برمی‌گرداند:
 
-```
+```js
 console.log(str.match(re)); // ["fee ", "fi ", "fo "]
 ```
 
@@ -159,7 +159,7 @@ console.log(str.match(re)); // ["fee ", "fi ", "fo "]
 
 فلگ `u` برای ایجاد عبارات باقاعده یونیکد استفاده می‌شود؛ یعنی عباراتی که از مطابقت با متون یونیکد پشتیبانی می‌کنند. یک ویژگی مهم که در حالت یونیکد فعال می‌شود، گریزهای ویژگی یونیکد (Unicode property escapes) است. برای مثال، از عبارت باقاعده زیر می‌توان برای مطابقت با یک «کلمه» دلخواه در سیستم یونیکد استفاده کرد:
 
-```
+```js
 /\p{L}*/u;
 ```
 

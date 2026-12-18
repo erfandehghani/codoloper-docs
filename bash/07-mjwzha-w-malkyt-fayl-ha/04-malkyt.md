@@ -20,7 +20,7 @@ order: 4
 
 برای مشاهدهٔ مالک و گروه فعلی یک فایل، از `ls -l` استفاده کنید:
 
-```
+```bash
 ls -l document.txt
 -rw-r--r-- 1 alireza developers 1024 Jan 1 12:00 document.txt
 ```
@@ -35,7 +35,7 @@ ls -l document.txt
 
 ### سینتکس کلی
 
-```
+```bash
 chown [OPTION]... [OWNER][:[GROUP]] FILE...
 ```
 
@@ -50,7 +50,7 @@ chown [OPTION]... [OWNER][:[GROUP]] FILE...
 
 ### مثال‌های کاربردی
 
-```
+```bash
 # 1. تغییر فقط مالک فایل به کاربر 'maryam'
 sudo chown maryam report.pdf
 
@@ -78,14 +78,14 @@ sudo chown :staff project_data.csv
 
 فرض کنید اسکریپتی دارید که باید مالکیت را تغییر دهد، اما نمی‌خواهید به‌اشتباه فایلی را تغییر دهید که قبلاً دست‌کاری شده است. گزینهٔ `--from` این اطمینان را ایجاد می‌کند:
 
-```
+```bash
 # فقط در صورتی مالکیت را به 'newuser' تغییر بده که مالک فعلی 'olduser' باشد
 sudo chown --from=olduser newuser important_file.txt
 ```
 
 ### کپی کردن مالکیت از یک فایل مرجع
 
-```
+```bash
 # تنظیم مالک و گروه file2 دقیقاً برابر با file1
 sudo chown --reference=file1 file2
 ```
@@ -98,13 +98,13 @@ sudo chown --reference=file1 file2
 
 ### سینتکس کلی
 
-```
+```bash
 chgrp [OPTION]... GROUP FILE...
 ```
 
 ### مثال‌های کاربردی
 
-```
+```bash
 # تغییر گروه فایل به 'developers'
 sudo chgrp developers app.js
 
@@ -127,7 +127,7 @@ sudo chgrp www-data /var/www/myapp/
 
 مانند `chmod`، هر دو دستور `chown` و `chgrp` با گزینهٔ `-R` می‌توانند مالکیت را در کل یک درخت دایرکتوری تغییر دهند.
 
-```
+```bash
 # تغییر مالک و گروه کل دایرکتوری پروژه به کاربر و گروه 'deployer'
 sudo chown -R deployer:deployer /home/deployer/myapp/
 
@@ -143,7 +143,7 @@ sudo chgrp -R apache /var/www/uploads/
 
 رفتار پیش‌فرض `chown` و `chgrp` این است که اگر مسیر موردنظر یک لینک سمبلیک باشد، دستور روی **فایل مقصد** (target) اعمال می‌شود، نه خود لینک. برای تغییر مالکیت خودِ لینک سمبلیک، باید از گزینهٔ `-h` (یا `--no-dereference`) استفاده کرد.
 
-```
+```bash
 # ایجاد یک لینک سمبلیک
 ln -s /etc/hosts my_link
 
@@ -184,7 +184,7 @@ lrwxrwxrwx 1 user1 user1 10 Jan 1 12:01 my_link -> /etc/hosts
 
 لینوکس **case-sensitive** است، پس نام کاربری `Alireza` با `alireza` تفاوت دارد. همچنین اگر نام کاربر یا گروه وجود نداشته باشد، خطای `invalid user` یا `invalid group` دریافت می‌کنید.
 
-```
+```bash
 # خطا: کاربر 'nonexistent' وجود ندارد
 sudo chown nonexistent file.txt
 chown: invalid user: ‘nonexistent’
@@ -192,7 +192,7 @@ chown: invalid user: ‘nonexistent’
 
 برای اطمینان از وجود کاربر یا گروه، از دستورات زیر استفاده کنید:
 
-```
+```bash
 # بررسی وجود کاربر
 id username
 

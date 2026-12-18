@@ -9,7 +9,7 @@ order: 4
 
 دستور `break` از داخلی‌ترین حلقه `for` یا `while` خارج می‌شود:
 
-```
+```pycon
 >>> for n in range(2, 10):
 ...     for x in range(2, n):
 ...         if n % x == 0:
@@ -24,7 +24,7 @@ order: 4
 
 دستور `continue` با تکرار بعدی حلقه ادامه می‌دهد:
 
-```
+```pycon
 >>> for num in range(2, 10):
 ...     if num % 2 == 0:
 ...         print(f"Found an even number {num}")

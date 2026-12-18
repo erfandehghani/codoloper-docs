@@ -26,7 +26,7 @@ order: 5
 
 به عنوان مثال:
 
-```
+```js
 const myObj = {
   a: 7,
   get b() {
@@ -61,7 +61,7 @@ console.log(myObj.a); // 25
 
 در ادامه مثالی را می‌بینید که دقیقاً همان گتر و ستر مثال قبل را به این روش پیاده‌سازی می‌کند:
 
-```
+```js
 const myObj = { a: 0 };
 
 Object.defineProperties(myObj, {

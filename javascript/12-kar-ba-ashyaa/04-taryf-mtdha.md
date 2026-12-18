@@ -13,7 +13,7 @@ order: 4
 
 به عنوان مثال، به روش‌های زیر می‌توان یک متد را تعریف کرد:
 
-```
+```js
 objectName.methodName = functionName;
 
 const myObj = {
@@ -32,13 +32,13 @@ const myObj = {
 
 سپس می‌توانید این متد را در بافتار (**Context**) آن شیء به صورت زیر فراخوانی کنید:
 
-```
+```js
 objectName.methodName(params);
 ```
 
 متدها معمولاً روی شیء پروتیپِ تابع سازنده (**Prototype object of the constructor**) تعریف می‌شوند تا همه اشیاء از یک نوع، یک متد یکسان را به اشتراک بگذارند و از آن استفاده کنند. به عنوان مثال، می‌توانید تابعی تعریف کنید که ویژگی‌های اشیاء `Car` (که قبلاً دیدیم) را فرمت‌دهی کرده و نمایش دهد:
 
-```
+```js
 Car.prototype.displayCar = function () {
   const result = `A Beautiful ${this.year} ${this.make} ${this.model}`;
   console.log(result);
@@ -47,7 +47,7 @@ Car.prototype.displayCar = function () {
 
 به استفاده از کلمه کلیدی **`this`** برای ارجاع به شیئی که متد به آن تعلق دارد، توجه کنید. حالا می‌توانید متد `displayCar` را برای هر یک از اشیاء به شکل زیر صدا بزنید:
 
-```
+```js
 car1.displayCar();
 car2.displayCar();
 ```
@@ -58,7 +58,7 @@ car2.displayCar();
 
 برای مثال، فرض کنید دو شیء به نام‌های `manager` و `intern` دارید. هر Object نام، سن و شغل مخصوص به خود را دارد. در تابع `()sayHi` به کاربرد `this.name` دقت کنید. وقتی این تابع را به هر دو شیء اضافه می‌کنیم، یک تابع واحد، پیام خوش‌آمدگویی را با نامِ همان شیئی چاپ می‌کند که به آن متصل شده است:
 
-```
+```js
 const manager = {
   name: "Karina",
   age: 27,

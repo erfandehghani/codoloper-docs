@@ -17,7 +17,7 @@ order: 8
 
 ۲. **در فایل `greetings_test.go` کد زیر را بچسبانید (Paste کنید) و فایل را ذخیره کنید:**
 
-```
+```go
 package greetings
 
 import (
@@ -65,7 +65,7 @@ func TestHelloEmpty(t *testing.T) {
 
 تست‌ها باید پاس شوند:
 
-```
+```bash
 $ go test
 PASS
 ok      example.com/greetings   0.364s
@@ -85,7 +85,7 @@ ok      example.com/greetings   0.372s
 
 در فایل `greetings/greetings.go` کد زیر را به جای تابع `Hello` بچسبانید (توجه داشته باشید که خطوط تغییر یافته باعث می‌شوند مقداری که تابع بازمی‌گرداند تغییر کند، انگار که آرگومان `name` به طور تصادفی حذف شده است):
 
-```
+```go
 // Hello returns a greeting for the named person.
 func Hello(name string) (string, error) {
     // If no name was given, return an error with a message.
@@ -103,7 +103,7 @@ func Hello(name string) (string, error) {
 
 این بار دستور `go test` را بدون پرچم `v-` اجرا کنید. خروجی فقط شامل نتایج تست‌هایی خواهد بود که مردود شده‌اند، که وقتی تست‌های زیادی دارید بسیار مفید است. تست `TestHelloName` باید رد شود، در حالی که `TestHelloEmpty` همچنان پاس می‌شود.
 
-```
+```bash
 $ go test
 --- FAIL: TestHelloName (0.00s)
     greetings_test.go:15: Hello("Gladys") = "Hail, %v! Well met!", <nil>, want match for `\bGladys\b`, nil

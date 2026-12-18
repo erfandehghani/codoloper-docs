@@ -43,7 +43,7 @@ order: 7
 
 بهترین ساختار این است که **دو Context مجزا** بسازیم؛ یکی برای خواندن دیتا و دیگری برای دیسپچ کردن اکشن‌ها. این تفکیک باعث می‌شود کامپوننتی که فقط نیاز به دیسپچ کردن یک دستور دارد، با تغییر دیتای اصلی بیهوده دوباره رندر (Re-render) نشود.
 
-```
+```jsx
 // ProjectContext.js
 import { createContext, useContext, useReducer } from 'react';
 
@@ -90,7 +90,7 @@ export function useProjectsDispatch() {
 
 حالا کامپوننت اصلی شما (`App`) عملاً هیچ بار سنگینی به دوش نمی‌کشد و صرفاً محیط نمایش را با `ProjectsProvider` محصور می‌کند:
 
-```
+```jsx
 // App.js
 import { ProjectsProvider } from './ProjectContext.js';
 import AddProject from './AddProject.js';
@@ -109,7 +109,7 @@ export default function App() {
 
 حالا به سراغ کامپوننت فرزند یعنی `AddProject` می‌رویم. این کامپوننت اصلاً نیازی به لیست پروژه‌ها ندارد و فقط می‌خواهد دکمه اضافه کردن را اعمال کند. به کمک هوک سفارشی ما، مستقیماً به `dispatch` وصل می‌شود:
 
-```
+```jsx
 // AddProject.js
 import { useState } from 'react';
 import { useProjectsDispatch } from './ProjectContext.js';

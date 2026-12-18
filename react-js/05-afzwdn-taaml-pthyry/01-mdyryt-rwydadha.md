@@ -32,7 +32,7 @@ order: 1
 
 ۳. ویژگی `onClick={handleClick}` را به تگ `<button>` اضافه کنید.
 
-```
+```jsx
 // App.js
 export default function Button() {
   // ۱. تعریف تابع مدیریت رویداد
@@ -60,7 +60,7 @@ export default function Button() {
 
 شما می‌توانید به جای تعریف جداگانه، تابع را مستقیماً درون JSX بنویسید (ترجیحاً با ساختار Arrow Function):
 
-```
+```jsx
 <button onClick={() => alert('کلیک شد!')}>کلیک سریع</button>
 ```
 
@@ -81,7 +81,7 @@ export default function Button() {
 
 از آنجا که این توابع درون بدنه کامپوننت تعریف می‌شوند، به تمام پراپ‌های کامپوننت دسترسی کامل دارند:
 
-```
+```jsx
 function AlertButton({ message, children }) {
   return (
     // دسترسی مستقیم به پراپ message
@@ -105,7 +105,7 @@ export default function Toolbar() {
 
 در سیستم‌های طراحی (Design Systems)، کامپوننت‌هایی مثل دکمه‌ها فقط حاوی استایل هستند و رفتار آن‌ها را کامپوننت والد مشخص می‌کند. برای این کار، می‌توانید تابع را از والد به فرزند پاس دهید:
 
-```
+```jsx
 // فرزند پراپ onClick را می‌گیرد و به دکمه اصلی مرورگر متصل می‌کند
 function Button({ onClick, children }) {
   return (
@@ -129,7 +129,7 @@ export default function Toolbar() {
 
 تگ‌های استاندارد مرورگر (مثل `button` با حروف کوچک) فقط رویدادهای رسمی مثل `onClick` را می‌فهمند. اما وقتی خودتان یک کامپوننت می‌سازید، نام پراپِ رویداد کاملاً دست خودتان است! طبق قرارداد، بهتر است نام آن با `on` شروع شده و حرف بعدی بزرگ باشد:
 
-```
+```jsx
 // استفاده از یک نام سفارشی مثل onSmash
 function Button({ onSmash, children }) {
   return (
@@ -146,7 +146,7 @@ function Button({ onSmash, children }) {
 
 فرض کنید ساختار زیر را دارید:
 
-```
+```jsx
 export default function Toolbar() {
   return (
     <div className="Toolbar" onClick={() => alert('شما روی نوار ابزار کلیک کردید!')}>
@@ -170,7 +170,7 @@ export default function Toolbar() {
 
 با صدا زدن متد **`e.stopPropagation()`**، رویداد در همان لایه قرنطینه شده و لایه‌های بالاتر باخبر نمی‌شوند:
 
-```
+```jsx
 function Button({ onClick, children }) {
   return (
     <button onClick={e => {
@@ -197,7 +197,7 @@ export default function Toolbar() {
 
 برخی رویدادها در مرورگر یک رفتار سنتی دارند؛ مثلاً وقتی روی دکمه داخل یک تگ `<form>` کلیک می‌کنید، مرورگر تلاش می‌کند کل صفحه را رفرش و فرم را ارسال کند. برای جلوگیری از این رفتار، از متد **`e.preventDefault()`** استفاده می‌شود:
 
-```
+```jsx
 export default function Signup() {
   return (
     <form onSubmit={e => {
@@ -222,7 +222,7 @@ export default function Signup() {
 
 در موارد بسیار نادر، ممکن است بخواهید تمام رویدادهای فرزندان را بگیرید، حتی اگر آن‌ها انتشار رویداد را با `stopPropagation` قطع کرده باشند (مثلاً برای سیستم‌های آنالیز دیتای کاربر یا لاگ‌گیری). برای این کار کافیست کلمه **`Capture`** را به آخر نام رویداد والد اضافه کنید:
 
-```
+```jsx
 <div onClickCapture={() => { /* این تابع قطعاً اول از همه اجرا می‌شود */ }}>
   <button onClick={e => e.stopPropagation()} />
 </div>

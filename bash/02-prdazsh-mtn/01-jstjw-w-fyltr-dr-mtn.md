@@ -19,7 +19,7 @@ order: 1
 
 **ساختار کلی:**
 
-```
+```bash
 grep [option] pattern [file...]
 ```
 
@@ -27,7 +27,7 @@ grep [option] pattern [file...]
 
 1.  **جستجوی یک کلمه در یک فایل:**
     
-    ```
+    ```bash
     grep "error" /var/log/syslog
     ```
     
@@ -35,7 +35,7 @@ grep [option] pattern [file...]
     
 2.  **جستجوی در چند فایل:**
     
-    ```
+    ```bash
     grep "TODO" *.py
     ```
     
@@ -43,7 +43,7 @@ grep [option] pattern [file...]
     
 3.  **استفاده با Pipe:**
     
-    ```
+    ```bash
     ps aux | grep "nginx"
     ```
     
@@ -51,7 +51,7 @@ grep [option] pattern [file...]
     
 4.  **نمایش خطوطی که با یک الگو شروع می‌شوند (با `^`):**
     
-    ```
+    ```bash
     grep "^root" /etc/passwd
     ```
     
@@ -59,7 +59,7 @@ grep [option] pattern [file...]
     
 5.  **نمایش خطوطی که به یک الگو ختم می‌شوند (با `$`):**
     
-    ```
+    ```bash
     grep "bash$" /etc/passwd
     ```
     
@@ -67,7 +67,7 @@ grep [option] pattern [file...]
     
 6.  **جستجوی معکوس (خطوطی که مطابقت ندارند، با گزینه `-v`):**
     
-    ```
+    ```bash
     grep -v "localhost" /etc/hosts
     ```
     
@@ -75,7 +75,7 @@ grep [option] pattern [file...]
     
 7.  **مشخص کردن رنگ برای نتایج (با گزینه `--color`):**
     
-    ```
+    ```bash
     grep --color=auto "error" log.txt
     ```
     
@@ -92,7 +92,7 @@ grep [option] pattern [file...]
 
 1.  **جستجوی `error` بدون حساسیت به بزرگ/کوچکی:**
     
-    ```
+    ```bash
     grep -i "error" log.txt
     ```
     
@@ -100,7 +100,7 @@ grep [option] pattern [file...]
     
 2.  **جستجوی یک کلمه با حروف مختلف:**
     
-    ```
+    ```bash
     grep -i "username" /etc/passwd
     ```
     
@@ -115,7 +115,7 @@ grep [option] pattern [file...]
 
 1.  **جستجوی یک عبارت در تمام فایل‌های یک پروژه:**
     
-    ```
+    ```bash
     grep -r "TODO" ~/myproject/
     ```
     
@@ -123,7 +123,7 @@ grep [option] pattern [file...]
     
 2.  **جستجوی فقط در فایل‌های خاص (ترکیب با `--include`):**
     
-    ```
+    ```bash
     grep -r "function" --include="*.js" .
     ```
     
@@ -131,7 +131,7 @@ grep [option] pattern [file...]
     
 3.  **چشم‌پوشی از دایرکتوری‌های خاص (با `--exclude-dir`):**
     
-    ```
+    ```bash
     grep -r "password" --exclude-dir={.git,node_modules} .
     ```
     
@@ -139,7 +139,7 @@ grep [option] pattern [file...]
     
 4.  **نمایش نام فایل برای هر نتیجه (با `-H` که در حالت `-r` پیش‌فرض است):**
     
-    ```
+    ```bash
     grep -rH "error" /var/log/
     ```
     
@@ -154,7 +154,7 @@ grep [option] pattern [file...]
 
 1.  **نمایش شماره‌ی خطوط حاوی الگو:**
     
-    ```
+    ```bash
     grep -n "ERROR" log.txt
     ```
     
@@ -162,7 +162,7 @@ grep [option] pattern [file...]
     
     text
     
-    ```
+    ```bash
     15:ERROR: Connection failed
     47:ERROR: Timeout occurred
     89:ERROR: Permission denied
@@ -170,7 +170,7 @@ grep [option] pattern [file...]
     
 2.  **استفاده در اسکریپت‌نویسی برای پیدا کردن مکان دقیق خطا:**
     
-    ```
+    ```bash
     grep -n "FATAL" /var/log/myapp.log
     ```
     
@@ -208,7 +208,7 @@ grep [option] pattern [file...]
 
 1.  **جستجوی کلماتی با ۳ حرف:**
     
-    ```
+    ```bash
     grep "\<[A-Za-z]\{3\}\>" words.txt
     ```
     
@@ -216,19 +216,19 @@ grep [option] pattern [file...]
     
 2.  **جستجوی شماره تلفن‌های با فرمت `xxx-xxx-xxxx`:**
     
-    ```
+    ```bash
     grep "[0-9]\{3\}-[0-9]\{3\}-[0-9]\{4\}" contacts.txt
     ```
     
 3.  **جستجوی خطوطی که با حروف بزرگ شروع می‌شوند:**
     
-    ```
+    ```bash
     grep "^[A-Z]" text.txt
     ```
     
 4.  **جستجوی آدرس‌های IP (ساده):**
     
-    ```
+    ```bash
     grep "[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}" log.txt
     ```
     
@@ -253,7 +253,7 @@ grep [option] pattern [file...]
 
 1.  **یک یا چند کاراکتر (با `+`):**
     
-    ```
+    ```bash
     grep -E "a+" text.txt
     ```
     
@@ -261,7 +261,7 @@ grep [option] pattern [file...]
     
 2.  **صفر یا یک بار (با `?`):**
     
-    ```
+    ```bash
     grep -E "colou?r" text.txt
     ```
     
@@ -269,7 +269,7 @@ grep [option] pattern [file...]
     
 3.  **استفاده از `|` بدون Escape:**
     
-    ```
+    ```bash
     grep -E "error|warning|fatal" log.txt
     ```
     
@@ -277,7 +277,7 @@ grep [option] pattern [file...]
     
 4.  **گروه‌بندی با `()`:**
     
-    ```
+    ```bash
     grep -E "(http|https)://[a-zA-Z0-9.-]+" text.txt
     ```
     
@@ -285,7 +285,7 @@ grep [option] pattern [file...]
     
 5.  **استفاده از `{}` بدون Escape:**
     
-    ```
+    ```bash
     grep -E "[0-9]{3}-[0-9]{2}-[0-9]{4}" file.txt
     ```
     
@@ -293,7 +293,7 @@ grep [option] pattern [file...]
     
 6.  **ترکیب همه‌ی موارد:**
     
-    ```
+    ```bash
     grep -E "^[A-Z][a-z]+ [A-Z][a-z]+$" names.txt
     ```
     
@@ -306,13 +306,13 @@ grep [option] pattern [file...]
 
 -   **`egrep`** معادل `grep -E` است و از Extended Regular Expressions پشتیبانی می‌کند.
     
-    ```
+    ```bash
     egrep "error|warning" log.txt
     ```
     
 -   **`fgrep`** (یا `grep -F`) جستجوی **رشته‌های ثابت (Fixed Strings)** را انجام می‌دهد و کاراکترهای خاص را به‌عنوان کاراکتر معمولی در نظر می‌گیرد.
     
-    ```
+    ```bash
     fgrep "a*b" text.txt
     ```
     
@@ -340,7 +340,7 @@ grep [option] pattern [file...]
 
 1.  **نمایش زمینه (Context) اطراف خطا:**
     
-    ```
+    ```bash
     grep -C 3 "ERROR" log.txt
     ```
     
@@ -348,19 +348,19 @@ grep [option] pattern [file...]
     
 2.  **استخراج فقط آدرس‌های IP از یک فایل:**
     
-    ```
+    ```bash
     grep -E -o "[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}" log.txt
     ```
     
 3.  **پیدا کردن فایل‌هایی که حاوی یک الگو هستند (و نام آن‌ها را نمایش می‌دهد):**
     
-    ```
+    ```bash
     grep -l "password" /etc/*.conf
     ```
     
 4.  **استفاده از `grep` با کد خروجی در اسکریپت:**
     
-    ```
+    ```bash
     if grep -q "ERROR" log.txt; then
         echo "Errors found in log!"
     else

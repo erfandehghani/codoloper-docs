@@ -37,7 +37,7 @@ order: 7
 
 ارسال پیام باید **فقط و فقط** زمانی رخ دهد که کاربر روی دکمه کلیک می‌کند. اگر این کد در هر زمان دیگری اجرا شود، کاربر به شدت ناراضی خواهد بود! پس جایش دقیقاً در یک Event Handler است:
 
-```
+```jsx
 function ChatRoom({ roomId }) {
   const [message, setMessage] = useState('');
 
@@ -58,7 +58,7 @@ function ChatRoom({ roomId }) {
 
 اتصال به سرور چت به هیچ دکمه خاصی وابسته نیست. فرقی نمی‌کند کاربر چطور به این صفحه هدایت شده است؛ همین که صفحه جلوی چشمان اوست، کامپوننت باید متصل بماند. بنابراین این منطق متعلق به یک Effect است:
 
-```
+```js
 useEffect(() => {
   const connection = createConnection(serverUrl, roomId);
   connection.connect();
@@ -70,7 +70,7 @@ useEffect(() => {
 
 فرض کنید می‌خواهید به محض برقراری اتصال چت، یک اعلان (Notification) به کاربر نشان دهید. برای اینکه رنگ اعلان با تم انتخابی کاربر (تاریک یا روشن) هماهنگ باشد، پروپ `theme` را درون افکت می‌خوانید:
 
-```
+```js
 function ChatRoom({ roomId, theme }) {
   useEffect(() => {
     const connection = createConnection(serverUrl, roomId);
@@ -93,7 +93,7 @@ function ChatRoom({ roomId, theme }) {
 
 برای حل این پارادوکس، ری‌آکت هوک ویژه‌ای به نام **`useEffectEvent`** را معرفی کرده است. این هوک به شما اجازه می‌دهد تکه‌ای از کدهای درون افکت را که مایلید «غیرواکنش‌پذیر» باشند، بیرون بکشید:
 
-```
+```js
 import { useEffect, useEffectEvent } from 'react';
 
 function ChatRoom({ roomId, theme }) {
@@ -121,7 +121,7 @@ function ChatRoom({ roomId, theme }) {
 
 بیایید سناریوی ثبت آمار بازدید از صفحات (`logVisit`) را بررسی کنیم. می‌خواهیم با هر بار تغییر آدرس صفحه (`url`)، آمار ثبت شود؛ همچنین می‌خواهیم تعداد آیتم‌های سبد خرید کاربر (`numberOfItems`) را هم در کنار آمار بفرستیم:
 
-```
+```js
 function Page({ url }) {
   const { items } = useContext(ShoppingCartContext);
   const numberOfItems = items.length;
@@ -152,7 +152,7 @@ function Page({ url }) {
 
 به این نمونه **اشتباه** و نحوه اصلاح آن نگاه کنید:
 
-```
+```jsx
 // ❌ ساختار اشتباه: پاس دادن Effect Event به یک هوک دیگر
 function Timer() {
   const [count, setCount] = useState(0);
@@ -165,7 +165,7 @@ function Timer() {
 
 **اصلاح اصولی:** همیشه `useEffectEvent` را دقیقاً در همان جایی تعریف کنید که افکت مصرف‌کننده آن قرار دارد:
 
-```
+```jsx
 // ✅ ساختار درست و استاندارد
 function Timer() {
   const [count, setCount] = useState(0);

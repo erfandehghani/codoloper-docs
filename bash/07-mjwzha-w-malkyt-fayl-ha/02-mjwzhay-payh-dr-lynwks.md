@@ -13,7 +13,7 @@ order: 2
 
 هنگامی که محتویات یک دایرکتوری را با دستور `ls -l` لیست می‌کنید، مجوزها به‌صورت یک رشته ۹ کاراکتری نمایش داده می‌شوند.
 
-```
+```bash
 ls -l myfile.txt
 -rw-r--r-- 1 user group 1024 Jan 1 12:00 myfile.txt
 ```
@@ -97,7 +97,7 @@ ls -l myfile.txt
 
 #### سینتکس کلی
 
-```
+```bash
 chmod [OPTION]... MODE FILE...
 ```
 
@@ -105,7 +105,7 @@ chmod [OPTION]... MODE FILE...
 
 در این روش، عدد سه‌رقمی مستقیماً مجوزهای هر سه دسته را تعیین می‌کند.
 
-```
+```bash
 # تنظیم مجوز 755 (rwxr-xr-x) روی فایل script.py
 chmod 755 script.py
 
@@ -136,7 +136,7 @@ chmod 644 document.txt
 
 **مثال‌ها:**
 
-```
+```bash
 # افزودن مجوز اجرا برای مالک
 chmod u+x script.sh
 
@@ -156,7 +156,7 @@ chmod u+w,o-x file.txt
 
 برای اعمال تغییرات روی تمام فایل‌ها و زیردایرکتوری‌ها، از گزینه `-R` استفاده می‌شود.
 
-```
+```bash
 # تنظیم مجوز 755 روی تمام محتوای دایرکتوری پروژه
 chmod -R 755 /home/project/
 ```
@@ -183,14 +183,14 @@ chmod -R 755 /home/project/
 
 برای مشاهدهٔ مقدار فعلی `umask`:
 
-```
+```bash
 umask
 022
 ```
 
 برای تغییر مقدار `umask`:
 
-```
+```bash
 # تنظیم umask روی 027
 umask 027
 ```
@@ -210,7 +210,7 @@ umask 027
 -   **مثال**: `/bin/passwd` که به کاربران عادی اجازه می‌دهد رمز خود را تغییر دهند
     
 
-```
+```bash
 ls -l /bin/passwd
 -rwsr-xr-x. 1 root root 27768 Feb 11 2017 /bin/passwd
 # 's' در جای مجوز اجرای مالک نشان‌دهندهٔ SUID است
@@ -225,7 +225,7 @@ ls -l /bin/passwd
 -   **اثر روی دایرکتوری‌ها**: فایل‌های جدید ایجادشده درون دایرکتوری، **گروه دایرکتوری والد** را به ارث می‌برند، نه گروه پیش‌فرض کاربر
     
 
-```
+```bash
 ls -ld test/
 drwxrwsr-x. 2 user group 4096 Nov 1 17:25 test/
 # 's' در جای مجوز اجرای گروه نشان‌دهندهٔ SGID است
@@ -240,7 +240,7 @@ drwxrwsr-x. 2 user group 4096 Nov 1 17:25 test/
 -   **مثال**: دایرکتوری `/tmp`
     
 
-```
+```bash
 ls -ld /tmp/
 drwxrwxrwt. 14 root root 4096 Jan 1 12:00 /tmp/
 # 't' در جای مجوز اجرای سایرین نشان‌دهندهٔ Sticky Bit است
@@ -250,7 +250,7 @@ drwxrwxrwt. 14 root root 4096 Jan 1 12:00 /tmp/
 
 **روش عددی** (عدد چهاررقمی):
 
-```
+```bash
 # تنظیم SUID (4) + 755 → 4755
 chmod 4755 executable
 
@@ -263,7 +263,7 @@ chmod 1777 /shared_temp
 
 **روش سمبلیک**:
 
-```
+```bash
 # افزودن SUID
 chmod u+s executable
 

@@ -22,7 +22,7 @@ order: 3
 
 به عنوان مثال، ما می‌توانیم چند عملیات را دقیقاً در یک زمان با هم استارت بزنیم و منتظر بمانیم تا همه‌ی آن‌ها به پایان برسند:
 
-```
+```js
 Promise.all([func1(), func2(), func3()]).then(([result1, result2, result3]) => {
   // استفاده از result1، result2 و result3
 });
@@ -38,7 +38,7 @@ Promise.all([func1(), func2(), func3()]).then(([result1, result2, result3]) => {
 
 اگر بخواهید پرامیس‌ها را پشت سر هم و به ترتیب اجرا کنید، می‌توانید با استفاده از ترفندهای هوشمندانه جاوااسکریپت این کار را انجام دهید:
 
-```
+```js
 [func1, func2, func3]
   .reduce((p, f) => p.then(f), Promise.resolve())
   .then((result3) => {
@@ -48,7 +48,7 @@ Promise.all([func1(), func2(), func3()]).then(([result1, result2, result3]) => {
 
 در این مثال، ما یک آرایه از توابع ناهمگام را به کمک متد `reduce` کاهش داده و به یک زنجیره پرامیس تبدیل کرده‌ایم. کد بالا دقیقاً معادل کد زیر است:
 
-```
+```js
 Promise.resolve()
   .then(func1)
   .then(func2)
@@ -60,7 +60,7 @@ Promise.resolve()
 
 شما می‌توانید این منطق را به یک تابع ترکیبی قابل استفاده مجدد (Reusable Compose Function) تبدیل کنید، چیزی که در برنامه‌نویسی تابعی (Functional Programming) بسیار رایج است:
 
-```
+```js
 const applyAsync = (acc, val) => acc.then(val);
 const composeAsync =
   (...funcs) =>
@@ -70,14 +70,14 @@ const composeAsync =
 
 تابع `composeAsync()` هر تعدادی از توابع را به عنوان آرگومان ورودی می‌پذیرد و یک تابع جدید برمی‌گرداند. این تابع جدید، یک مقدار اولیه را می‌گیرد و آن را از میان خط لوله ترکیبی (Composition Pipeline) عبور می‌دهد:
 
-```
+```js
 const transformData = composeAsync(func1, func2, func3);
 const result3 = transformData(data);
 ```
 
 ترکیب توالی را می‌توان خیلی خلاصه‌تر و راحت‌تر به کمک ساختار **async/await** نیز انجام داد:
 
-```
+```js
 let result;
 for (const f of [func1, func2, func3]) {
   result = await f(result);

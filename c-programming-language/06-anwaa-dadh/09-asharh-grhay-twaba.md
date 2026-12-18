@@ -17,13 +17,13 @@ order: 9
 
 سینتکس کلی برای تعریف یک اشاره‌گر به تابع:
 
-```
+```c
 returnType (*pointerName)(parameterTypes);
 ```
 
 ### مثال‌های ساده:
 
-```
+```c
 int (*funcPtr)(int, int);        // اشاره‌گر به تابعی که دو int گرفته و int برمی‌گرداند
 void (*voidPtr)(char*);          // اشاره‌گر به تابعی که char* گرفته و void برمی‌گرداند
 double (*mathPtr)(double, int);  // اشاره‌گر به تابعی که double و int گرفته و double برمی‌گرداند
@@ -35,7 +35,7 @@ double (*mathPtr)(double, int);  // اشاره‌گر به تابعی که doubl
 
 ### مثال پایه:
 
-```
+```c
 #include <stdio.h>
 
 // دو تابع نمونه
@@ -73,7 +73,7 @@ int main() {
 
 یکی از رایج‌ترین کاربردها، ارسال یک تابع به تابع دیگر است:
 
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>  // برای qsort
 
@@ -113,7 +113,7 @@ int main() {
 
 ### ۲. پیاده‌سازی استراتژی (Strategy Pattern)
 
-```
+```c
 #include <stdio.h>
 
 // توابع مختلف برای عملیات روی آرایه
@@ -158,7 +158,7 @@ int main() {
 
 ### ۳. پیاده‌سازی منوی پویا
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -219,7 +219,7 @@ int main() {
 
 ### با پارامترهای متعدد:
 
-```
+```c
 #include <stdio.h>
 
 double calculate(double x, double y, int operation) {
@@ -242,7 +242,7 @@ double multiplyDouble(double a, double b) { return a * b; }
 
 ### با پارامترهای متغیر (Variadic):
 
-```
+```c
 #include <stdio.h>
 #include <stdarg.h>
 
@@ -270,7 +270,7 @@ int main() {
 
 استفاده از `typedef` باعث می‌شود کد خواناتر و قابل‌نگهداری‌تر شود:
 
-```
+```c
 #include <stdio.h>
 
 // تعریف نوع برای اشاره‌گر به تابع
@@ -315,7 +315,7 @@ int main() {
 
 می‌توانید آرایه‌ای از اشاره‌گرهای تابع تعریف کنید:
 
-```
+```c
 #include <stdio.h>
 
 int add(int a, int b) { return a + b; }
@@ -341,7 +341,7 @@ int main() {
 
 ## اشاره‌گرهای تابع به‌عنوان عضو ساختار
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -400,19 +400,19 @@ int main() {
 
 ### اشاره‌گر به تابعی که اشاره‌گر برمی‌گرداند:
 
-```
+```c
 int* (*funcPtr)(int);  // تابعی که int گرفته و int* برمی‌گرداند
 ```
 
 ### اشاره‌گر به تابعی که اشاره‌گر به تابع برمی‌گرداند:
 
-```
+```c
 int (* (*funcPtr)() )(int, int);  // تابعی که اشاره‌گر به تابع برمی‌گرداند
 ```
 
 ### تابعی که اشاره‌گر به تابع را برمی‌گرداند:
 
-```
+```c
 int (*getOperation(char op))(int, int) {
     switch (op) {
         case '+': return add;
@@ -429,7 +429,7 @@ int (*getOperation(char op))(int, int) {
 
 ### استفاده از qsort:
 
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -482,28 +482,28 @@ int main() {
 
 **۱. فراموشی پرانتز در تعریف:**
 
-```
+```c
 int *funcPtr(int, int);  // اشتباه - این یک تابع است، نه اشاره‌گر!
 int (*funcPtr)(int, int);  // صحیح - اشاره‌گر به تابع
 ```
 
 **۲. استفاده از اشاره‌گر بدون مقداردهی:**
 
-```
+```c
 int (*funcPtr)(int, int);
 int result = funcPtr(5, 3);  // خطا - اشاره‌گر مقداردهی نشده
 ```
 
 **۳. عدم تطابق نوع تابع:**
 
-```
+```c
 int add(int a, int b) { return a + b; }
 void (*funcPtr)(int, int) = add;  // خطا - نوع بازگشتی متفاوت
 ```
 
 **۴. فراموشی استفاده از اشاره‌گر در آرایه‌ها:**
 
-```
+```c
 int operations[3](int, int);  // خطا
 int (*operations[3])(int, int);  // صحیح
 ```

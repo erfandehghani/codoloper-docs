@@ -9,7 +9,7 @@ order: 2
 
 شاید یادتان باشد که در آن «جهنم کالبک‌ها» یا همان هرم مرگ، مجبور بودیم تابع `failureCallback` را ۳ بار تکرار کنیم! اما در زنجیره پرامیس‌ها، ما فقط و فقط **یک‌بار** آن را در انتهای زنجیره می‌نویسیم:
 
-```
+```js
 doSomething()
   .then((result) => doSomethingElse(result))
   .then((newResult) => doThirdThing(newResult))
@@ -19,7 +19,7 @@ doSomething()
 
 در این حالت، اگر در هر کجای زنجیره یک استثنا (Exception) یا خطا رخ دهد، مرورگر کل زنجیره را به سمت پایین طی می‌کند تا به متد `.catch()` یا مدیریت‌کننده‌های خطای `onRejected` برسد. این رفتار دقیقاً از روی نحوه کارکرد کدهای همگام (Synchronous) الگوبرداری شده است؛ به این کدهای همگام نگاه کنید:
 
-```
+```js
 try {
   const result = syncDoSomething();
   const newResult = syncDoSomethingElse(result);
@@ -32,7 +32,7 @@ try {
 
 این هماهنگی و تقارن بی‌نظیر بین کدهای ناهمگام و همگام، در ساختار مدرن `async/await` به اوج خود می‌رسد:
 
-```
+```js
 async function foo() {
   try {
     const result = await doSomething();
@@ -53,7 +53,7 @@ async function foo() {
 
 با این حال، تودرتویی یک ابزار کنترل ساختار است که به ما اجازه می‌دهد **قلمرو (Scope) دستورات catch** را محدود کنیم. به زبان ساده‌تر، یک `.catch()` تودرتو و داخلی، فقط و فقط خطاهای مربوط به قلمروی خودش و لایه‌های پایین‌ترش را می‌گیرد، نه خطاهای مراحل بالاتر در زنجیره اصلی را! اگر از این ویژگی درست استفاده کنیم، می‌توانیم بازیابی و مدیریت خطاها را با دقت بسیار بالاتری انجام دهیم:
 
-```
+```js
 doSomethingCritical()
   .then((result) =>
     doSomethingOptional(result)
@@ -70,7 +70,7 @@ doSomethingCritical()
 
 اگر بخواهیم همین کد تودرتو را با ساختار **async/await** بنویسیم، این شکلی می‌شود:
 
-```
+```js
 async function main() {
   try {
     const result = await doSomethingCritical();
@@ -93,7 +93,7 @@ async function main() {
 
 شما می‌توانید حتی بعد از یک شکست (یعنی بعد از یک متد `.catch()`) هم زنجیره را ادامه بدهید! این کار برای زمانی مفید است که می‌خواهید حتی در صورت خراب شدن یک کار، اقدامات جدیدی را در طول زنجیره انجام دهید. به این مثال نگاه کنید:
 
-```
+```js
 doSomething()
   .then(() => {
     throw new Error("Something failed");
@@ -119,7 +119,7 @@ Do this, no matter what happened before
 
 همین منطق در ساختار **async/await** به این صورت پیاده‌سازی می‌شود:
 
-```
+```js
 async function main() {
   try {
     await doSomething();
@@ -153,7 +153,7 @@ async function main() {
 
 در محیط Node.js، قضیه کمی متفاوت است. شما برای کپچر کردن پرامیس‌های مدیریت‌نشده، باید یک شنونده (Handler) برای رویداد اختصاصی نودجی‌اس یعنی `unhandledRejection` ثبت کنید (به بزرگ بودن حرف R در نام رویداد دقت کنید)، چیزی شبیه به این:
 
-```
+```js
 process.on("unhandledRejection", (reason, promise) => {
   // کدهای شما برای بررسی مقدار "promise" و "reason" اینجا قرار می‌گیرد
 });

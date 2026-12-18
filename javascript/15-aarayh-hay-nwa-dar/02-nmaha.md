@@ -84,7 +84,7 @@ order: 2
 
 بیا با یک مثال کد این رفتارها را ببینیم:
 
-```
+```js
 const uint8 = new Uint8Array([1, 2, 3]);
 console.log(uint8[0]); // خروجی: 1
 
@@ -116,7 +116,7 @@ Object.freeze(uint8); // خطا می‌دهد: TypeError: Cannot freeze array bu
 
 در مثال زیر، از یک `DataView` استفاده کرده‌ایم تا به کمک آن بتوانیم نمایش باینری (دودویی) هر عددی را به دست آوریم:
 
-```
+```js
 function toBinary(
   x,
   { type = "Float64", littleEndian = false, separator = " ", radix = 16 } = {},

@@ -37,7 +37,7 @@ JSON از دو ساختار اصلی تشکیل شده است:
 
 json
 
-```
+```bash
 {
   "name": "John Doe",
   "age": 35,
@@ -59,7 +59,7 @@ json
 
 **ساختار کلی:**
 
-```
+```bash
 jq [options] 'filter' [file...]
 ```
 
@@ -70,7 +70,7 @@ jq [options] 'filter' [file...]
 
 **نصب:**
 
-```
+```bash
 # در اوبونتو/دبیان
 sudo apt install jq
 
@@ -89,7 +89,7 @@ sudo pacman -S jq
 
 ساده‌ترین و رایج‌ترین فیلتر، نقطه (`.`) است که ورودی را بدون تغییر به خروجی می‌فرستد. کاربرد اصلی آن **قالب‌بندی (Pretty Print)** و اعتبارسنجی JSON است:
 
-```
+```bash
 echo '{"name":"Ali","age":30}' | jq '.'
 ```
 
@@ -97,7 +97,7 @@ echo '{"name":"Ali","age":30}' | jq '.'
 
 json
 
-```
+```bash
 {
   "name": "Ali",
   "age": 30
@@ -108,7 +108,7 @@ json
 
 برای دسترسی به مقدار یک کلید خاص در یک شیء از `.key` استفاده کنید:
 
-```
+```bash
 echo '{"name": "Ali", "age": 30}' | jq '.name'
 ```
 
@@ -116,7 +116,7 @@ echo '{"name": "Ali", "age": 30}' | jq '.name'
 
 اگر نام کلید شامل کاراکترهای خاص (مانند `-` یا `.`) باشد، باید از `.["key"]` استفاده کنید:
 
-```
+```bash
 echo '{"first-name": "Ali"}' | jq '.["first-name"]'
 ```
 
@@ -126,7 +126,7 @@ echo '{"first-name": "Ali"}' | jq '.["first-name"]'
 
 برای دسترسی به یک المان خاص در آرایه از `.[index]` استفاده کنید. ایندکس‌ها از صفر شروع می‌شوند:
 
-```
+```bash
 echo '["apple", "banana", "cherry"]' | jq '.[1]'
 ```
 
@@ -134,7 +134,7 @@ echo '["apple", "banana", "cherry"]' | jq '.[1]'
 
 برای دریافت **همه‌ی** المان‌های آرایه، ایندکس را خالی بگذارید: `.[]`:
 
-```
+```bash
 echo '["apple", "banana", "cherry"]' | jq '.[]'
 ```
 
@@ -142,7 +142,7 @@ echo '["apple", "banana", "cherry"]' | jq '.[]'
 
 text
 
-```
+```bash
 "apple"
 "banana"
 "cherry"
@@ -162,14 +162,14 @@ text
 
 json
 
-```
+```bash
 [
   {"username": "alice", "id": 1},
   {"username": "bob", "id": 2}
 ]
 ```
 
-```
+```bash
 jq '.[] | .username' data.json
 ```
 
@@ -177,7 +177,7 @@ jq '.[] | .username' data.json
 
 text
 
-```
+```bash
 "alice"
 "bob"
 ```
@@ -193,7 +193,7 @@ text
 
 **مثال:** انتخاب کاربرانی که `id` آن‌ها بزرگتر از ۱ است:
 
-```
+```bash
 echo '[{"username": "alice", "id": 1}, {"username": "bob", "id": 2}]' | jq '.[] | select(.id > 1)'
 ```
 
@@ -201,7 +201,7 @@ echo '[{"username": "alice", "id": 1}, {"username": "bob", "id": 2}]' | jq '.[] 
 
 json
 
-```
+```bash
 {
   "username": "bob",
   "id": 2
@@ -210,7 +210,7 @@ json
 
 با ترکیب `select` و `map` می‌توانید یک آرایه‌ی جدید از نتایج فیلترشده بسازید:
 
-```
+```bash
 jq 'map(select(.id > 1))'
 ```
 
@@ -220,7 +220,7 @@ jq 'map(select(.id > 1))'
 
 **مثال:** تبدیل همه‌ی `id`ها به دو برابر:
 
-```
+```bash
 echo '[1, 2, 3]' | jq 'map(. * 2)'
 ```
 
@@ -228,7 +228,7 @@ echo '[1, 2, 3]' | jq 'map(. * 2)'
 
 json
 
-```
+```bash
 [2, 4, 6]
 ```
 
@@ -236,7 +236,7 @@ json
 
 **مثال:** انتخاب کاربرانی با `id` بزرگتر از ۱ و استخراج فقط `username` آن‌ها:
 
-```
+```bash
 echo '[{"username": "alice", "id": 1}, {"username": "bob", "id": 2}]' | jq 'map(select(.id > 1)) | .[].username'
 ```
 
@@ -255,7 +255,7 @@ echo '[{"username": "alice", "id": 1}, {"username": "bob", "id": 2}]' | jq 'map(
 
 **مثال با `-r`:** استخراج `username` بدون نقل‌قول
 
-```
+```bash
 echo '{"username": "alice"}' | jq -r '.username'
 ```
 
@@ -271,7 +271,7 @@ echo '{"username": "alice"}' | jq -r '.username'
 
 json
 
-```
+```bash
 {
   "response": {
     "segments": [
@@ -284,7 +284,7 @@ json
 
 برای استخراج `id` و `short_name` از همه‌ی `segments`ها:
 
-```
+```bash
 curl -s 'https://api.example.com/segment' | jq '.response.segments[] | {id, short_name}'
 ```
 
@@ -292,7 +292,7 @@ curl -s 'https://api.example.com/segment' | jq '.response.segments[] | {id, shor
 
 json
 
-```
+```bash
 {"id": 1, "short_name": "cookie_birthday"}
 {"id": 123, "short_name": "creative_macro_test_seg"}
 ```
@@ -303,7 +303,7 @@ json
 
 -   **جمع کردن اعداد یک آرایه:**
     
-    ```
+    ```bash
     echo '[1, 2, 3, 4]' | jq 'add'
     ```
     
@@ -311,7 +311,7 @@ json
     
 -   **میانگین گرفتن:**
     
-    ```
+    ```bash
     echo '[1, 2, 3, 4]' | jq 'add / length'
     ```
     
@@ -326,7 +326,7 @@ json
 
 json
 
-```
+```bash
 {
   "Country": "India",
   "States": [
@@ -338,7 +338,7 @@ json
 
 **راه‌حل با `jq`:**
 
-```
+```bash
 jq '.States[] |= {Name, City: .Cities}' data.json
 ```
 
@@ -351,7 +351,7 @@ jq '.States[] |= {Name, City: .Cities}' data.json
 
 json
 
-```
+```bash
 {
   "Country": "India",
   "States": [
@@ -365,7 +365,7 @@ json
 
 با استفاده از `--slurp` می‌توانید چند فایل JSON را به‌عنوان یک آرایه خوانده و آن‌ها را ادغام کنید:
 
-```
+```bash
 jq -s 'add' file1.json file2.json
 ```
 

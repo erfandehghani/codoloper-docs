@@ -43,7 +43,7 @@ order: 3
 
 ابتدا هوک `useEffect` را ایمپورت کرده و آن را در بالاترین سطح کامپوننت صدا می‌زنیم:
 
-```
+```jsx
 import { useEffect } from 'react';
 
 function MyComponent() {
@@ -59,7 +59,7 @@ function MyComponent() {
 
 اگر این متدها را مستقیماً در بدنه رندر صدا بزنید، برنامه کرش خواهد کرد؛ زیرا در اولین رندر، هنوز المان DOM ایجاد نشده است! راهکار درست، انتقال این کار به داخل `useEffect` است:
 
-```
+```jsx
 import { useEffect, useRef } from 'react';
 
 function VideoPlayer({ src, isPlaying }) {
@@ -84,7 +84,7 @@ function VideoPlayer({ src, isPlaying }) {
 
 برای حل این چالش، آرایه‌ای از وابستگی‌ها (Dependency Array) را به عنوان **آرگومان دوم** به `useEffect` پاس می‌دهیم:
 
-```
+```js
   useEffect(() => {
     if (isPlaying) {
       videoRef.current.play();
@@ -107,7 +107,7 @@ function VideoPlayer({ src, isPlaying }) {
 
 یک سناریوی دیگر را در نظر بگیرید: کامپوننت اتاق گفتگو (`ChatRoom`) به محض باز شدن باید به سرور متصل شود. کد آن را با آرایه وابستگی خالی می‌نویسیم تا فقط یک‌بار زمان باز شدن اجرا شود:
 
-```
+```js
 useEffect(() => {
   const connection = createConnection();
   connection.connect();
@@ -118,7 +118,7 @@ useEffect(() => {
 
 برای جلوگیری از این باگ، باید یک **تابع پاک‌سازی (Cleanup Function)** از درون افکت ریترن (return) کنیم:
 
-```
+```js
 useEffect(() => {
   const connection = createConnection();
   connection.connect();

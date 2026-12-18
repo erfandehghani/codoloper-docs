@@ -9,7 +9,7 @@ order: 5
 
 ماژول `logging` یک سیستم ثبت رویداد کامل و منعطف فراهم می‌کند. در ساده‌ترین حالت، پیام‌های ثبت به یک فایل یا `sys.stderr` ارسال می‌شوند:
 
-```
+```python
 import logging
 logging.debug('Debugging information')
 logging.info('Informational message')

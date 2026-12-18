@@ -17,7 +17,7 @@ order: 1
 
 برای ساخت یک شیء `Date` از ساختار زیر استفاده می‌شود:
 
-```
+```js
 const dateObjectName = new Date([parameters]);
 ```
 
@@ -68,7 +68,7 @@ const dateObjectName = new Date([parameters]);
 
 برای مثال، فرض کنید تاریخ زیر را تعریف کرده‌ایم:
 
-```
+```js
 const xmas95 = new Date("1995-12-25");
 ```
 
@@ -78,7 +78,7 @@ const xmas95 = new Date("1995-12-25");
 
 برای نمونه، کد زیر تعداد روزهای باقی‌مانده از سال جاری را محاسبه کرده و نمایش می‌دهد:
 
-```
+```js
 const today = new Date();
 const endYear = new Date(1995, 11, 31, 23, 59, 59, 999); // تنظیم روز و ماه
 
@@ -93,7 +93,7 @@ daysLeft = Math.round(daysLeft); // روزهای باقی‌مانده از سا
 
 متد `parse` نیز برای اختصاص دادن مقادیر از روی یک رشته‌ی متنیِ تاریخ به اشیاءِ تاریخِ موجود، بسیار مفید است. برای نمونه، کد زیر از `parse` و `setTime` استفاده می‌کند تا یک مقدار تاریخ مشخص را به شیء `ipoDate` اختصاص دهد:
 
-```
+```js
 const ipoDate = new Date();
 ipoDate.setTime(Date.parse("Aug 9, 1995"));
 ```
@@ -102,7 +102,7 @@ ipoDate.setTime(Date.parse("Aug 9, 1995"));
 
 در مثال زیر، تابع `JSClock` زمان فعلی را در قالب فرمت یک ساعت دیجیتال برمی‌گرداند:
 
-```
+```js
 function JSClock() {
   const time = new Date();
   const hour = time.getHours();

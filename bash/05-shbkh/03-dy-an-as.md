@@ -15,7 +15,7 @@ order: 3
 
 **ساختار کلی:**
 
-```
+```bash
 dig [@server] [name] [type] [options]
 ```
 
@@ -30,7 +30,7 @@ dig [@server] [name] [type] [options]
 
 **مشاهده‌ی رکورد A (آدرس IPv4):**
 
-```
+```bash
 dig example.com
 ```
 
@@ -38,7 +38,7 @@ dig example.com
 
 **دریافت خروجی خلاصه (فقط پاسخ):**
 
-```
+```bash
 dig example.com +short
 ```
 
@@ -46,7 +46,7 @@ dig example.com +short
 
 **پرس‌وجوی رکوردهای خاص:**
 
-```
+```bash
 dig example.com MX       # رکوردهای Mail Exchange
 dig example.com NS       # رکوردهای Name Server
 dig example.com TXT      # رکوردهای متنی (مانند SPF)
@@ -55,7 +55,7 @@ dig example.com AAAA     # رکورد IPv6
 
 **استفاده از یک سرور DNS خاص (برای عیب‌یابی و دورزدن کش محلی):**
 
-```
+```bash
 dig @8.8.8.8 example.com
 ```
 
@@ -63,7 +63,7 @@ dig @8.8.8.8 example.com
 
 **Reverse Lookup (یافتن نام دامنه از روی IP):**
 
-```
+```bash
 dig -x 8.8.8.8
 ```
 
@@ -71,7 +71,7 @@ dig -x 8.8.8.8
 
 **ردیابی مسیر کامل پرس‌وجو (`+trace`):**
 
-```
+```bash
 dig example.com +trace
 ```
 
@@ -79,7 +79,7 @@ dig example.com +trace
 
 **نمایش فقط بخش پاسخ (`+noall +answer`):**
 
-```
+```bash
 dig example.com +noall +answer
 ```
 
@@ -87,7 +87,7 @@ dig example.com +noall +answer
 
 **درخواست تمام رکوردها:**
 
-```
+```bash
 dig example.com ANY
 ```
 
@@ -101,13 +101,13 @@ dig example.com ANY
 
 ساختار کلی:
 
-```
+```bash
 nslookup [options] [host] [server]
 ```
 
 **مثال‌ها:**
 
-```
+```bash
 nslookup example.com
 nslookup example.com 8.8.8.8       # استفاده از سرور خاص
 nslookup -type=MX example.com      # جستجوی رکورد MX
@@ -119,7 +119,7 @@ nslookup 8.8.8.8                   # Reverse Lookup
 
 با وارد کردن `nslookup` بدون آرگومان، وارد حالت تعاملی می‌شوید. در این حالت می‌توانید تنظیمات را تغییر دهید و چندین پرس‌وجو پشت سر هم انجام دهید .
 
-```
+```bash
 $ nslookup
 > server 8.8.8.8       # تغییر سرور پیش‌فرض
 > set type=MX          # تغییر نوع پرس‌وجو به MX
@@ -146,7 +146,7 @@ $ nslookup
 
 پیکربندی DNS سیستم معمولاً در فایل `/etc/resolv.conf` یا توسط `systemd-resolved` و `NetworkManager` مدیریت می‌شود .
 
-```
+```bash
 cat /etc/resolv.conf
 ```
 
@@ -154,14 +154,14 @@ cat /etc/resolv.conf
 
 text
 
-```
+```bash
 nameserver 192.168.1.1
 nameserver 8.8.8.8
 ```
 
 برای مشاهده تنظیمات NetworkManager:
 
-```
+```bash
 nmcli dev show | grep DNS
 ```
 
@@ -173,7 +173,7 @@ nmcli dev show | grep DNS
 **۲. تست با سرورهای عمومی**:  
 اگر رزولوشن دامنه با سرور پیش‌فرض سیستم کار نمی‌کند، آن را با یک سرور عمومی تست کنید:
 
-```
+```bash
 dig @1.1.1.1 example.com
 ```
 
@@ -182,13 +182,13 @@ dig @1.1.1.1 example.com
 **۳. بررسی تأخیر و زمان‌بندی**:  
 اگر پاسخ‌دهی کند است، می‌توانید زمان پاسخ‌دهی را با گزینه `stats+` در `dig` بررسی کنید یا timeout را در `nslookup` تنظیم کنید.
 
-```
+```bash
 dig example.com +stats
 ```
 
 در `nslookup` می‌توان مقدار timeout را تغییر داد :
 
-```
+```bash
 nslookup -timeout=5 example.com
 ```
 
@@ -204,14 +204,14 @@ nslookup -timeout=5 example.com
 **۵. ردیابی کامل مسیر با `+trace`**:  
 برای دیدن دقیقاً کدام بخش از زنجیره DNS با مشکل مواجه است :
 
-```
+```bash
 dig example.com +trace
 ```
 
 **۶. بررسی کش DNS محلی**:  
 برخی سرویس‌ها مانند `systemd-resolved` کش محلی دارند. برای پاک کردن کش (در صورت نیاز):
 
-```
+```bash
 sudo systemd-resolve --flush-caches
 ```
 

@@ -91,7 +91,7 @@ order: 1
 
 محتوای پیشنهادی برای فایل `~/.bash_profile`:
 
-```
+```bash
 # متغیرهای محیطی
 export EDITOR=vim
 export PATH="$HOME/.local/bin:$PATH"
@@ -104,7 +104,7 @@ fi
 
 و یک `~/.bashrc` نمونه:
 
-```
+```bash
 # اگر شل تعاملی نیست، ادامه نده
 case $- in
     *i*) ;;

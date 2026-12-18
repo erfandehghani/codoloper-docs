@@ -34,7 +34,7 @@ order: 6
 
 ابتدا یک فایل مجزا (مثلاً `ThemeContext.js`) می‌سازیم و ریشه بافت داده را با یک مقدار پیش‌فرض (اینجا `'light'`) ایجاد می‌کنیم:
 
-```
+```js
 // ThemeContext.js
 import { createContext } from 'react';
 
@@ -46,7 +46,7 @@ export const ThemeContext = createContext('light');
 
 حالا در بالاترین کامپوننت (مثلاً `App`)، فرزندان را درون کامپوننتِ Context متولد شده قرار می‌دهیم و مقدار زنده را به آن تزریق می‌کنیم:
 
-```
+```jsx
 // App.js
 import { useState } from 'react';
 import { ThemeContext } from './ThemeContext.js';
@@ -74,7 +74,7 @@ export default function App() {
 
 حالا کامپوننت `Button` را فرض کنید که در اعماق کامپوننت `Card` قرار دارد. این کامپوننت بدون اینکه مزاحم `Card` شود، مستقیماً به لطف هوک `useContext` تم را می‌خواند:
 
-```
+```jsx
 // Button.js
 import { useContext } from 'react';
 import { ThemeContext } from './ThemeContext.js';
@@ -97,7 +97,7 @@ export default function Button() {
 
 تصور کنید کل برنامه شما تم `light` دارد، اما می‌خواهید یک بخش خاص از سایت (مثلاً سایدبار جانبی) کاملاً تیره (`dark`) باشد. کافی است آن بخش را دوباره در یک Provider جدید با مقدار متفاوت محصور کنید:
 
-```
+```jsx
 <ThemeContext value="light">
   <Header /> {/* تم روشن می‌گیرد */}
   

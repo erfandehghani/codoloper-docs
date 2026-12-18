@@ -47,7 +47,7 @@ order: 4
 
 **کد HTML:**
 
-```
+```js
 <!doctype html>
 <html lang="fa">
   <head>
@@ -70,7 +70,7 @@ order: 4
 
 **کد فایل `render.js`:**
 
-```
+```js
 /* فایل ماژول */
 document.getElementById("main").innerText = text;
 ```

@@ -24,7 +24,7 @@ order: 5
 
 ### مثال‌های مربوط به عملگر `&&` (AND منطقی)
 
-```
+```js
 const a1 = true && true;       // true && true مقدار true برمی‌گرداند
 const a2 = true && false;      // true && false مقدار false برمی‌گرداند
 const a3 = false && true;      // false && true مقدار false برمی‌گرداند
@@ -36,7 +36,7 @@ const a7 = "Cat" && false;     // true && false مقدار false برمی‌گر
 
 ### مثال‌های مربوط به عملگر `||` (OR منطقی)
 
-```
+```js
 const o1 = true || true;       // true || true مقدار true برمی‌گرداند
 const o2 = false || true;      // false || true مقدار true برمی‌گرداند
 const o3 = true || false;      // true || false مقدار true برمی‌گرداند
@@ -48,7 +48,7 @@ const o7 = "Cat" || false;     // true || false مقدار "Cat" برمی‌گر
 
 ### مثال‌های مربوط به عملگر `??` (Nullish coalescing)
 
-```
+```js
 const n1 = null ?? 1;          // مقدار 1
 const n2 = undefined ?? 2;     // مقدار 2
 const n3 = false ?? 3;         // مقدار false
@@ -59,7 +59,7 @@ const n4 = 0 ?? 4;             // مقدار 0
 
 ### مثال‌های مربوط به عملگر `!` (NOT منطقی)
 
-```
+```js
 const n1 = !true;              // !true مقدار false برمی‌گرداند
 const n2 = !false;             // !false مقدار true برمی‌گرداند
 const n3 = !"Cat";             // !"Cat" (نقیض مقدار true) مقدار false برمی‌گرداند

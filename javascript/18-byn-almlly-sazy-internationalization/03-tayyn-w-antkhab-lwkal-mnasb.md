@@ -11,7 +11,7 @@ order: 3
 
 بدیهی‌ترین پاسخ این است: «همان زبانی که کاربر ترجیح می‌دهد». مرورگرها لیست زبان‌های مورد علاقه و ترجیحی کاربر را از طریق ویژگی **`navigator.languages`** لو می‌دهند. این ویژگی یک آرایه از شناسه‌های زبان است که می‌توانید آن را مستقیماً به متد سازنده‌ی فرمت‌کننده‌ها پاس بدهید (کمی جلوتر بیشتر در این باره صحبت می‌کنیم). کاربر می‌تواند این لیست را در تنظیمات مرورگر خود تغییر دهد. علاوه بر این، شما می‌توانید یک آرایه خالی `[]` یا `undefined` را هم پاس بدهید که هر دو باعث می‌شوند مرورگر از لوکال پیش‌فرض خودش استفاده کند:
 
-```
+```js
 const numberFormatter = new Intl.NumberFormat(navigator.languages);
 console.log(numberFormatter.format(1234567.89));
 
@@ -30,7 +30,7 @@ const numberFormatter2 = new Intl.NumberFormat([]);
 
 اگر سایت شما یک دکمه تعویض زبان (Language Switcher) دارد که انتخاب کاربر را در جایی (مثل LocalStorage یا کوکی) ذخیره می‌کند، می‌توانید مستقیماً از همان استفاده کنید:
 
-```
+```js
 // فرض کنید این تنظیمات توسط کنترلر تغییر زبان در سراسر سایت قابل تغییر است
 const userSettings = {
   locale: "en-US",
@@ -45,7 +45,7 @@ console.log(numberFormatter.format(1234567.89));
 
 اگر سایت شما یک بخش بک‌اند (Backend) دارد که زبان را بر اساس هدر `Accept-Language` کاربر به صورت داینامیک انتخاب می‌کند و بر همان اساس HTML متفاوتی می‌فرستد، می‌توانید زبان را از ویژگی `lang` در تگ روت HTML بخوانید:
 
-```
+```js
 const numberFormatter = new Intl.NumberFormat(document.documentElement.lang);
 ```
 
@@ -53,7 +53,7 @@ const numberFormatter = new Intl.NumberFormat(document.documentElement.lang);
 
 اگر سایت شما کلاً و فقط به یک زبان ارائه می‌شود، می‌توانید آن لوکال را به صورت ثابت (Hardcode) در کد خود بنویسید:
 
-```
+```js
 const numberFormatter = new Intl.NumberFormat("en-US");
 ```
 
@@ -63,7 +63,7 @@ const numberFormatter = new Intl.NumberFormat("en-US");
 
 شما می‌توانید این لیست را به صورت دستی هم بسازید. در مثال زیر، ما لیستی از لوکال‌ها را به ترتیب کاهش اهمیت و جزئیات می‌نویسیم که همگی زبان‌هایی هستند که یک فرد چینی‌زبان در هنگ‌کنگ آن‌ها را متوجه می‌شود؛ بنابراین فرمت‌کننده دقیق‌ترین و اولین گزینه‌ای را که پشتیبانی می‌کند، انتخاب خواهد کرد:
 
-```
+```js
 const numberFormatter = new Intl.NumberFormat([
   "yue-Hant",    // کانتونی (خط سنتی)
   "zh-Hant-HK", // چینی سنتی (هنگ‌کنگ)

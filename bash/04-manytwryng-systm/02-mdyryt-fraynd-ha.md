@@ -15,7 +15,7 @@ order: 2
 
 ساختار کلی این دستور به شکل زیر است:
 
-```
+```bash
 ps [option ...]
 ```
 
@@ -34,27 +34,27 @@ ps [option ...]
 
 مشاهده همه فرآیندهای سیستم با فرمت استاندارد Unix:
 
-```
+```bash
 ps -e
 ps -ef
 ```
 
 مشاهده همه فرآیندها با فرمت BSD که وضعیت فرآیند (STAT) و آرگومان‌های کامل دستور را نیز نشان می‌دهد :
 
-```
+```bash
 ps aux
 ```
 
 مشاهده درخت فرآیندها برای درک روابط والد-فرزندی:
 
-```
+```bash
 ps -ejH
 ps axjf
 ```
 
 مشاهده فرآیندهای متعلق به یک کاربر خاص (نمایش همه فرآیندهای متعلق به کاربر root):
 
-```
+```bash
 ps -U root -u root u
 ```
 
@@ -62,7 +62,7 @@ ps -U root -u root u
 
 مشاهده فرآیندهای مرتبط با یک نام خاص (مثلاً پیدا کردن PID فرآیند syslogd):
 
-```
+```bash
 ps -C syslogd -o pid=
 ```
 
@@ -74,7 +74,7 @@ ps -C syslogd -o pid=
 
 برای اجرا، کافی است در ترمینال تایپ کنید:
 
-```
+```bash
 top
 ```
 
@@ -97,7 +97,7 @@ top
 
 اجرای `top` با فیلتر از پیش تعیین‌شده برای یک کاربر خاص:
 
-```
+```bash
 top -u www-data
 ```
 
@@ -105,13 +105,13 @@ top -u www-data
 
 نمایش فقط فرآیندهای فعال (غیربیکار) با مخفی‌سازی فرآیندهای بیکار:
 
-```
+```bash
 top -i
 ```
 
 اجرای `top` در حالت غیرتعاملی (batch mode) برای اسکریپت‌نویسی و دریافت یک خروجی تکی:
 
-```
+```bash
 top -b -n 1
 ```
 
@@ -132,7 +132,7 @@ top -b -n 1
 
 ساختار دستور:
 
-```
+```bash
 htop [-dCFhpustvH]
 ```
 
@@ -175,7 +175,7 @@ htop [-dCFhpustvH]
 
 ساختار کلی:
 
-```
+```bash
 pgrep [options] pattern
 ```
 
@@ -202,19 +202,19 @@ pgrep [options] pattern
 
 پیدا کردن PID تمام فرآیندهای `sshd` که متعلق به کاربر `root` هستند (هر دو شرط باید برقرار باشد):
 
-```
+```bash
 pgrep -u root sshd
 ```
 
 پیدا کردن PID فرآیندهایی که متعلق به کاربر `root` یا `daemon` هستند (شرط OR) :
 
-```
+```bash
 pgrep -u root,daemon
 ```
 
 پیدا کردن PID دقیق فرآیند `xterm` و سپس دریافت اطلاعات کامل آن با `ps`:
 
-```
+```bash
 ps -fp $(pgrep -x xterm)
 ```
 
@@ -226,7 +226,7 @@ ps -fp $(pgrep -x xterm)
 
 ساختارهای مختلف فراخوانی:
 
-```
+```bash
 kill pid ...                                # ارسال SIGTERM
 kill -signal pid_or_pgid ...                # ارسال سیگنال مشخص
 kill -s signal pid_or_pgid ...              # ارسال سیگنال با گزینه -s
@@ -257,7 +257,7 @@ kill -L                                     # لیست سیگنال‌ها به�
 
 ارسال سیگنال HUP (hangup) به همه فرآیندهایی که کاربر اجازه دارد:
 
-```
+```bash
 kill -HUP -1
 ```
 
@@ -265,19 +265,19 @@ kill -HUP -1
 
 تبدیل شماره سیگنال ۱۱ به نام آن:
 
-```
+```bash
 kill -l 11
 ```
 
 ارسال SIGTERM به فرآیندهای ۱۲۳ و ۵۴۳:
 
-```
+```bash
 kill 123 543
 ```
 
 ارسال SIGTERM به کل گروه فرآیند ۱۲۳ (توجه به علامت منفی):
 
-```
+```bash
 kill -SIGTERM -123
 ```
 
@@ -289,7 +289,7 @@ kill -SIGTERM -123
 
 ساختار کلی:
 
-```
+```bash
 pkill [options] pattern
 ```
 
@@ -316,25 +316,25 @@ pkill [options] pattern
 
 کشتن تمام فرآیندهای با نام `chrome` (ارسال SIGTERM):
 
-```
+```bash
 pkill chrome
 ```
 
 ارسال سیگنال HUP به فرآیند `syslogd` برای بازخوانی تنظیمات:
 
-```
+```bash
 pkill -HUP syslogd
 ```
 
 کشتن دقیق فرآیندی با نام `sshd` (تطبیق exact) که متعلق به کاربر خاصی نیست:
 
-```
+```bash
 pkill -x sshd
 ```
 
 کشتن تمام فرآیندهای `python` که توسط کاربر `www-data` اجرا شده‌اند، با تطبیق کل خط فرمان (مثلاً اسکریپت‌های خاص):
 
-```
+```bash
 pkill -u www-data -f python
 ```
 
@@ -344,7 +344,7 @@ pkill -u www-data -f python
 
 ساختار کلی:
 
-```
+```bash
 killall [options] name ...
 ```
 
@@ -371,25 +371,25 @@ killall [options] name ...
 
 پایان دادن به تمام فرآیندهای `firefox`:
 
-```
+```bash
 killall firefox
 ```
 
 کشتن تمام فرآیندهای `nginx` با سیگنال `SIGTERM`، اما فقط آن‌هایی که متعلق به کاربر `www-data` هستند:
 
-```
+```bash
 killall -u www-data nginx
 ```
 
 کشتن تعاملی (با تأیید) فرآیندهای `myapp`:
 
-```
+```bash
 killall -i myapp
 ```
 
 کشتن فرآیندهای `old-service` که بیش از ۳۰ روز از شروع آن‌ها می‌گذرد:
 
-```
+```bash
 killall -o 30d old-service
 ```
 

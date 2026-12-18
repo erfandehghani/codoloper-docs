@@ -36,7 +36,7 @@ order: 5
 
 این تابع اصطلاحاً **Updater Function** نام دارد. با این روش شما به React می‌گویید: «یک عملیات روی این مقدار انجام بده»، به جای اینکه بگویید «این مقدار را کلاً جایگزین کن».
 
-```
+```jsx
 import { useState } from 'react';
 
 export default function Counter() {
@@ -79,7 +79,7 @@ export default function Counter() {
 
 اگر یک مقدار خام را با یک تابع آپدیت‌کننده ترکیب کنیم چه اتفاقی می‌افتد؟ به این مثال توجه کنید:
 
-```
+```jsx
 <button onClick={() => {
   setNumber(number + 5);
   setNumber(n => n + 1);
@@ -105,7 +105,7 @@ export default function Counter() {
 
 اگر ترتیب را برعکس کنیم چه؟ به کد زیر نگاه کنید:
 
-```
+```jsx
 <button onClick={() => {
   setNumber(number + 5);
   setNumber(n => n + 1);
@@ -146,7 +146,7 @@ export default function Counter() {
 
 در دنیای برنامه‌نویسی React، مرسوم است که نام آرگومان ورودی تابع آپدیت‌کننده را بر اساس **حروف اول متغیر استیت** انتخاب کنند:
 
-```
+```js
 setEnabled(e => !e);
 setLastName(ln => ln.reverse());
 setFriendCount(fc => fc * 2);
@@ -154,7 +154,7 @@ setFriendCount(fc => fc * 2);
 
 اگر کدهای خواناتر و طولانی‌تر را ترجیح می‌دهید، استفاده از خود نام استیت یا اضافه کردن پیشوند `prev` (مخفف Previous) نیز بسیار رایج و استاندارد است:
 
-```
+```js
 setEnabled(enabled => !enabled);
 setEnabled(prevEnabled => !prevEnabled);
 ```

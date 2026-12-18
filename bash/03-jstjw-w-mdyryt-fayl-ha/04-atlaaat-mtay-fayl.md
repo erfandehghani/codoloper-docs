@@ -17,7 +17,7 @@ order: 4
 
 **ساختار کلی:**
 
-```
+```bash
 file [option] [file...]
 ```
 
@@ -38,91 +38,91 @@ file [option] [file...]
 
 1.  **تشخیص نوع یک فایل ساده:**
     
-    ```
+    ```bash
     file myfile.txt
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     myfile.txt: ASCII text
     ```
     
 2.  **تشخیص نوع یک تصویر:**
     
-    ```
+    ```bash
     file image.jpg
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     image.jpg: JPEG image data, JFIF standard 1.01
     ```
     
 3.  **تشخیص نوع یک فایل باینری (اجرایی):**
     
-    ```
+    ```bash
     file /bin/ls
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     /bin/ls: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked
     ```
     
 4.  **تشخیص نوع یک اسکریپت پایتون:**
     
-    ```
+    ```bash
     file script.py
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     script.py: Python script, ASCII text executable
     ```
     
 5.  **نمایش خروجی مختصر (بدون نام فایل):**
     
-    ```
+    ```bash
     file -b script.py
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     Python script, ASCII text executable
     ```
     
 6.  **نمایش نوع MIME فایل (برای کاربردهای وب):**
     
-    ```
+    ```bash
     file -i image.png
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     image.png: image/png; charset=binary
     ```
     
 7.  **بررسی یک فایل فشرده و نمایش محتوای واقعی آن (`-z`):**
     
-    ```
+    ```bash
     file -z archive.gz
     ```
     
     **خروجی:**
     
-    ```
+    ```bash
     archive.gz: gzip compressed data, from FAT filesystem (MS-DOS), original size 1024
     ```
     
 8.  **بررسی یک لینک سمبلیک (`-L`):**
     
-    ```
+    ```bash
     file -L link_to_file
     ```
     
@@ -137,7 +137,7 @@ file [option] [file...]
 
 **ساختار کلی:**
 
-```
+```bash
 stat [option] [file...]
 ```
 
@@ -145,13 +145,13 @@ stat [option] [file...]
 
 یک خروجی نمونه از `stat`:
 
-```
+```bash
 stat myfile.txt
 ```
 
 **خروجی:**
 
-```
+```bash
   File: myfile.txt
   Size: 1024      	Blocks: 8          IO Block: 4096   regular file
 Device: 802h/2050d	Inode: 123456      Links: 1
@@ -218,13 +218,13 @@ Change: 2024-07-29 10:16:20.112233445 +0330
 
 1.  **نمایش اطلاعات کامل یک فایل:**
     
-    ```
+    ```bash
     stat myfile.txt
     ```
     
 2.  **نمایش فقط اندازه و نام فایل:**
     
-    ```
+    ```bash
     stat -c "%n: %s bytes" myfile.txt
     ```
     
@@ -232,7 +232,7 @@ Change: 2024-07-29 10:16:20.112233445 +0330
     
 3.  **نمایش مجوزها به‌صورت عددی و سمبلیک:**
     
-    ```
+    ```bash
     stat -c "%a %A" myfile.txt
     ```
     
@@ -240,19 +240,19 @@ Change: 2024-07-29 10:16:20.112233445 +0330
     
 4.  **نمایش زمان آخرین تغییر (Modification Time):**
     
-    ```
+    ```bash
     stat -c "%y" myfile.txt
     ```
     
 5.  **نمایش اطلاعات سیستم فایل:**
     
-    ```
+    ```bash
     stat -f /
     ```
     
     **خروجی نمونه:**
     
-    ```
+    ```bash
       File: "/"
         ID: aabbccdd12345678 Namelen: 255     Type: ext2/ext3
     Block size: 4096       Fundamental block size: 4096
@@ -262,7 +262,7 @@ Change: 2024-07-29 10:16:20.112233445 +0330
     
 6.  **نمایش فقط زمان تغییر محتوا به‌صورت Timestamp:**
     
-    ```
+    ```bash
     stat -c "%Y" myfile.txt
     ```
     
@@ -270,7 +270,7 @@ Change: 2024-07-29 10:16:20.112233445 +0330
     
 7.  **مقایسه‌ی زمان دو فایل در یک اسکریپت:**
     
-    ```
+    ```bash
     if [ $(stat -c "%Y" file1.txt) -gt $(stat -c "%Y" file2.txt) ]; then
         echo "file1.txt is newer than file2.txt"
     fi

@@ -11,13 +11,13 @@ order: 5
 
 برای اتصال به یک سرور، از سینتکس زیر استفاده می‌شود:
 
-```
+```bash
 ssh [user@]hostname
 ```
 
 به‌عنوان مثال، برای اتصال با کاربر `alice` به سرور با آدرس `192.168.1.100`:
 
-```
+```bash
 ssh alice@192.168.1.100
 ```
 
@@ -31,7 +31,7 @@ ssh alice@192.168.1.100
 
 پس از احراز هویت (معمولاً با درخواست رمز عبور)، یک شل روی سیستم راه‌دور دریافت می‌کنید. همچنین می‌توانید با اضافه کردن یک دستور به انتهای خط، آن را مستقیماً روی هاست راه‌دور اجرا کنید:
 
-```
+```bash
 ssh alice@192.168.1.100 ls -l /var/log
 ```
 
@@ -49,7 +49,7 @@ ssh alice@192.168.1.100 ls -l /var/log
 
 برای تولید کلید، از دستور `ssh-keygen` استفاده می‌شود. الگوریتم `ed25519` به دلیل امنیت بالا و اندازه کلید کوتاه‌تر، گزینه پیشنهادی است.
 
-```
+```bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
@@ -72,7 +72,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 برای فعال‌سازی احراز هویت، محتوای کلید عمومی باید به فایل `~/.ssh/authorized_keys` در سرور راه‌دور اضافه شود. ساده‌ترین روش، استفاده از دستور `ssh-copy-id` است:
 
-```
+```bash
 ssh-copy-id -i ~/.ssh/id_ed25519.pub alice@192.168.1.100
 ```
 
@@ -84,14 +84,14 @@ ssh-copy-id -i ~/.ssh/id_ed25519.pub alice@192.168.1.100
 
 text
 
-```
+```bash
 PasswordAuthentication no
 PubkeyAuthentication yes
 ```
 
 سپس سرویس SSH را مجدداً راه‌اندازی کنید:
 
-```
+```bash
 sudo systemctl restart sshd
 ```
 
@@ -105,7 +105,7 @@ sudo systemctl restart sshd
 
 سینتکس کلی به این شکل است:
 
-```
+```bash
 scp [OPTIONS] source destination
 ```
 
@@ -113,13 +113,13 @@ scp [OPTIONS] source destination
 
 #### کپی کردن یک فایل از محلی به راه‌دور
 
-```
+```bash
 scp /path/to/local/file.txt alice@192.168.1.100:/path/on/remote/
 ```
 
 #### کپی کردن یک فایل از راه‌دور به محلی
 
-```
+```bash
 scp alice@192.168.1.100:/path/on/remote/file.txt /path/to/local/
 ```
 
@@ -127,13 +127,13 @@ scp alice@192.168.1.100:/path/on/remote/file.txt /path/to/local/
 
 برای کپی کردن کل محتویات یک دایرکتوری از کلید `-r` (recursive) استفاده می‌شود.
 
-```
+```bash
 scp -r /path/to/local/folder/ alice@192.168.1.100:/path/on/remote/
 ```
 
 #### کپی کردن فایل از یک سرور راه‌دور به سرور راه‌دور دیگر
 
-```
+```bash
 scp alice@server1.com:/some/file.txt bob@server2.com:/some/
 ```
 
@@ -141,13 +141,13 @@ scp alice@server1.com:/some/file.txt bob@server2.com:/some/
 
 اگر سرور روی پورتی غیر از ۲۲ کار می‌کند، از گزینه `-P` (با حرف بزرگ) استفاده می‌شود.
 
-```
+```bash
 scp -P 2264 file.txt alice@192.168.1.100:/path/
 ```
 
 #### انتقال همزمان چندین فایل
 
-```
+```bash
 scp file1.txt file2.txt file3.txt alice@192.168.1.100:/path/
 ```
 
@@ -166,7 +166,7 @@ scp file1.txt file2.txt file3.txt alice@192.168.1.100:/path/
 
 برای شروع یک جلسه تعاملی با سرور:
 
-```
+```bash
 sftp alice@192.168.1.100
 ```
 
@@ -191,7 +191,7 @@ sftp alice@192.168.1.100
 
 `sftp` می‌تواند با استفاده از یک فایل اسکریپت، دستورات را به صورت خودکار و غیرتعاملی (مثلاً در اسکریپت‌های cron) اجرا کند. این کار با گزینه `-b` و یک فایل متنی حاوی دستورات انجام می‌شود. در این حالت باید از احراز هویت با کلید SSH استفاده شود.
 
-```
+```bash
 sftp -b batchfile.txt alice@192.168.1.100
 ```
 
@@ -199,7 +199,7 @@ sftp -b batchfile.txt alice@192.168.1.100
 
 مشابه `ssh` و `scp`، می‌توان پورت را با گزینه `-P` مشخص کرد:
 
-```
+```bash
 sftp -P 2222 alice@192.168.1.100
 ```
 

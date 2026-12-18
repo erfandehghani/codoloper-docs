@@ -13,7 +13,7 @@ order: 1
 
 ساختار کلی یک حلقه `for` به این صورت هست:
 
-```
+```js
 for (initialization; condition; afterthought) {
   // کدهایی که باید تکرار بشن
 }
@@ -36,7 +36,7 @@ for (initialization; condition; afterthought) {
 
 فرض کن یک فرم HTML داری که کاربر می‌تونه چندین سبک موسیقی رو هم‌زمان انتخاب کنه:
 
-```
+```js
 <form name="selectForm">
   <label for="musicTypes">چندتا از سبک‌های موسیقی زیر رو انتخاب کن و دکمه رو بزن:</label>
   <select id="musicTypes" name="musicTypes" multiple>
@@ -53,7 +53,7 @@ for (initialization; condition; afterthought) {
 
 حالا می‌خوایم با جاوااسکریپت و یک حلقه `for`، تک‌تکِ گزینه‌ها رو چک کنیم و ببینیم کاربر کلاً چندتا گزینه رو تیک زده:
 
-```
+```js
 function countSelected(selectObject) {
   let numberSelected = 0; // یک شمارنده برای تعداد انتخاب‌ها
   

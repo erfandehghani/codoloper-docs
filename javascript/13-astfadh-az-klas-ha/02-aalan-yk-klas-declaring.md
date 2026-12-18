@@ -9,7 +9,7 @@ order: 2
 
 کلاس‌ها معمولاً با استفاده از دستورات اعلان کلاس (**Class declarations**) ساخته می‌شوند:
 
-```
+```js
 class MyClass {
   // بدنه کلاس...
 }
@@ -17,7 +17,7 @@ class MyClass {
 
 درون بدنه یک کلاس (Class body)، قابلیت‌ها و ویژگی‌های متنوعی در دسترس شماست:
 
-```
+```js
 class MyClass {
   // Constructor (سازنده)
   constructor() {
@@ -53,7 +53,7 @@ class MyClass {
 
 اگر از دنیای قبل از نسخه ES6 آمده باشید، احتمالاً با استفاده از توابع به عنوان سازنده (**Function constructors**) آشنایی بیشتری دارید. الگوی کلاسی بالا، در ساختار قدیمیِ توابع سازنده تقریباً به شکل زیر ترجمه و پیاده‌سازی می‌شد:
 
-```
+```js
 function MyClass() {
   this.myField = "foo";
   // بدنه سازنده
@@ -80,7 +80,7 @@ MyClass.prototype.myMethod = function () {
 
 پس از اینکه یک کلاس اعلان شد، شما می‌توانید با استفاده از عملگر **`new`**، نمونه‌هایی (Instances) از روی آن خلق کنید:
 
-```
+```js
 const myInstance = new MyClass();
 console.log(myInstance.myField); // خروجی: 'foo'
 myInstance.myMethod();
@@ -88,7 +88,7 @@ myInstance.myMethod();
 
 توابع سازنده‌ی سنتی و قدیمی را هم می‌شد با عملگر `new` به عنوان سازنده استفاده کرد و هم می‌شد آن‌ها را بدون `new` مانند یک تابع معمولی صدا زد. اما تلاش برای فراخوانی یا "صدا زدن" یک کلاس بدون استفاده از کلمه کلیدی `new`، منجر به خطا خواهد شد:
 
-```
+```js
 const myInstance = MyClass(); 
 // خطا رخ می‌دهد:
 // TypeError: Class constructor MyClass cannot be invoked without 'new'
@@ -98,7 +98,7 @@ const myInstance = MyClass();
 
 برخلاف اعلان‌های تابع (Function declarations)، اعلان‌های کلاس شامل فرآیند **Hoisting** یا بالا بردن نمی‌شوند (یا در برخی تفاسیر، بالا برده می‌شوند اما با محدودیت منطقه مرده موقت یا همان **Temporal Dead Zone**). این یعنی شما نمی‌توانید قبل از اعلان یک کلاس، از آن استفاده کنید:
 
-```
+```js
 new MyClass(); 
 // خطا رخ می‌دهد:
 // ReferenceError: Cannot access 'MyClass' before initialization
@@ -112,7 +112,7 @@ class MyClass {}
 
 دقیقاً مانند توابع، اعلان‌های کلاس نیز همتای عبارتی یا همان **Class expression** دارند:
 
-```
+```js
 const MyClass = class {
   // بدنه کلاس...
 };
@@ -120,7 +120,7 @@ const MyClass = class {
 
 عبارات کلاسی می‌توانند نام‌گذاری هم بشوند. با این حال، نامِ انتخاب شده برای عبارت (Expression's name) **فقط و فقط در داخل بدنه خود کلاس** قابل مشاهده و دسترسی است:
 
-```
+```js
 const MyClass = class MyClassLongerName {
   // بدنه کلاس. در اینجا هم MyClass و هم MyClassLongerName به یک کلاس اشاره می‌کنند.
 };

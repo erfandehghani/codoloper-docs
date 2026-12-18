@@ -9,7 +9,7 @@ order: 7
 
 تعدادی ماژول برای دسترسی به اینترنت و پردازش پروتکل‌های اینترنتی وجود دارد. دو تا از ساده‌ترین آن‌ها `urllib.request` برای بازیابی داده از URLها و `smtplib` برای ارسال ایمیل هستند:
 
-```
+```pycon
 >>> from urllib.request import urlopen
 >>> with urlopen('https://docs.python.org/3/') as response:
 ...     for line in response:

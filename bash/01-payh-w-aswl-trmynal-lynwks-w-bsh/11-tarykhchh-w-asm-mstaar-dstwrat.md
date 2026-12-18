@@ -17,7 +17,7 @@ order: 11
 
 **ساختار کلی:**
 
-```
+```bash
 history [option] [n]
 ```
 
@@ -25,7 +25,7 @@ history [option] [n]
 
 1.  **نمایش کل تاریخچه:**
     
-    ```
+    ```bash
     history
     ```
     
@@ -33,7 +33,7 @@ history [option] [n]
     
     text
     
-    ```
+    ```bash
     1  ls
     2  cd /var/log
     3  cat syslog
@@ -42,13 +42,13 @@ history [option] [n]
     
 2.  **نمایش ۱۰ دستور آخر:**
     
-    ```
+    ```bash
     history 10
     ```
     
 3.  **پاک کردن تاریخچه (با گزینه `-c`):**
     
-    ```
+    ```bash
     history -c
     ```
     
@@ -56,7 +56,7 @@ history [option] [n]
     
 4.  **حذف یک دستور خاص از تاریخچه (با گزینه `-d`):**
     
-    ```
+    ```bash
     history -d 5
     ```
     
@@ -64,7 +64,7 @@ history [option] [n]
     
 5.  **اجرای مجدد یک دستور از تاریخچه:**
     
-    ```
+    ```bash
     !123
     ```
     
@@ -72,7 +72,7 @@ history [option] [n]
     
 6.  **جستجو در تاریخچه با `grep`:**
     
-    ```
+    ```bash
     history | grep "docker"
     ```
     
@@ -90,7 +90,7 @@ history [option] [n]
     -   `HISTFILESIZE`: تعداد دستوراتی که در فایل تاریخچه ذخیره می‌شوند.
         
 
-```
+```bash
 echo $HISTSIZE
 # خروجی: 1000
 ```
@@ -117,7 +117,7 @@ echo $HISTSIZE
 
 1.  **تکرار آخرین دستور:**
     
-    ```
+    ```bash
     ls -la
     # ... (خروجی)
     !!
@@ -126,20 +126,20 @@ echo $HISTSIZE
     
 2.  **اجرای دستور شماره‌ی ۱۲۳:**
     
-    ```
+    ```bash
     !123
     ```
     
 3.  **اجرای آخرین دستوری که با `docker` شروع شده:**
     
-    ```
+    ```bash
     !docker
     # اگر آخرین دستور docker ps بوده باشد، اجرا می‌شود
     ```
     
 4.  **جایگزینی در آخرین دستور:**
     
-    ```
+    ```bash
     echo "hello world"
     # خروجی: hello world
     
@@ -150,7 +150,7 @@ echo $HISTSIZE
     
 5.  **استفاده از آرگومان‌های دستور قبلی:**
     
-    ```
+    ```bash
     # آرگومان‌های دستور قبلی
     echo !:2     # آرگومان دوم دستور قبلی
     echo !:0     # نام خود دستور
@@ -160,7 +160,7 @@ echo $HISTSIZE
     
 6.  **اجرای دستور با افزودن آرگومان جدید:**
     
-    ```
+    ```bash
     ls /home
     !:0 /var
     # معادل: ls /var
@@ -173,7 +173,7 @@ echo $HISTSIZE
 
 -   **یک فاصله قبل از دستور:** شل دستوراتی که با فاصله شروع می‌شوند را در تاریخچه ذخیره نمی‌کند.
     
-    ```
+    ```bash
      docker login   # این دستور در تاریخچه ذخیره نمی‌شود (چون با فاصله شروع شده)
     ```
     
@@ -181,7 +181,7 @@ echo $HISTSIZE
     
 -   **غیرفعال کردن موقت تاریخچه:**
     
-    ```
+    ```bash
     set +o history   # غیرفعال کردن
     command          # این دستور ذخیره نمی‌شود
     set -o history   # فعال کردن مجدد
@@ -196,7 +196,7 @@ echo $HISTSIZE
 
 **ساختار کلی:**
 
-```
+```bash
 alias [name[=value]...]
 ```
 
@@ -204,7 +204,7 @@ alias [name[=value]...]
 
 1.  **ایجاد یک Alias ساده:**
     
-    ```
+    ```bash
     alias ll='ls -alF'
     alias la='ls -A'
     alias l='ls -CF'
@@ -212,7 +212,7 @@ alias [name[=value]...]
     
 2.  **Alias برای دستورات با گزینه‌های ثابت:**
     
-    ```
+    ```bash
     alias grep='grep --color=auto'
     alias rm='rm -i'
     alias cp='cp -i'
@@ -223,14 +223,14 @@ alias [name[=value]...]
     
 3.  **Alias با استفاده از چند دستور (با `;` یا `&&`):**
     
-    ```
+    ```bash
     alias update='sudo apt update && sudo apt upgrade'
     alias ll='ls -la && echo "Done"'
     ```
     
 4.  **Alias برای دستورات پیچیده:**
     
-    ```
+    ```bash
     alias myip='curl -s https://api.ipify.org'
     alias d='docker'
     alias dc='docker-compose'
@@ -239,14 +239,14 @@ alias [name[=value]...]
     
 5.  **Alias برای مسیرهای پرکاربرد:**
     
-    ```
+    ```bash
     alias projects='cd ~/Projects'
     alias logs='cd /var/log'
     ```
     
 6.  **مشاهده‌ی لیست تمام Aliasهای تعریف شده:**
     
-    ```
+    ```bash
     alias
     ```
     
@@ -262,7 +262,7 @@ Aliasهایی که در ترمینال تعریف می‌شوند، فقط بر�
 -   **~/.bash\_aliases** (یک فایل جداگانه که اغلب از `.bashrc` فراخوانی می‌شود)
     
 
-```
+```bash
 echo "alias ll='ls -alF'" >> ~/.bash_aliases
 source ~/.bashrc   # برای اعمال تغییرات در جلسه‌ی فعلی
 ```
@@ -275,7 +275,7 @@ source ~/.bashrc   # برای اعمال تغییرات در جلسه‌ی فع�
 
 **ساختار کلی:**
 
-```
+```bash
 unalias [-a] [name...]
 ```
 
@@ -283,7 +283,7 @@ unalias [-a] [name...]
 
 1.  **حذف یک Alias خاص:**
     
-    ```
+    ```bash
     unalias ll
     ```
     
@@ -291,7 +291,7 @@ unalias [-a] [name...]
     
 2.  **حذف یک Alias به‌طور موقت (برای یک بار استفاده):**
     
-    ```
+    ```bash
     \ll
     ```
     
@@ -299,7 +299,7 @@ unalias [-a] [name...]
     
 3.  **حذف همه‌ی Aliasها (با گزینه `-a`):**
     
-    ```
+    ```bash
     unalias -a
     ```
     
@@ -312,7 +312,7 @@ unalias [-a] [name...]
 
 1.  **استفاده از بک‌اسلش قبل از دستور:**
     
-    ```
+    ```bash
     \rm myfile.txt
     ```
     
@@ -320,20 +320,20 @@ unalias [-a] [name...]
     
 2.  **استفاده از نقل‌قول:**
     
-    ```
+    ```bash
     "rm" myfile.txt
     'rm' myfile.txt
     ```
     
 3.  **استفاده از مسیر کامل:**
     
-    ```
+    ```bash
     /usr/bin/rm myfile.txt
     ```
     
 4.  **استفاده از `command`:**
     
-    ```
+    ```bash
     command rm myfile.txt
     ```
     
@@ -370,7 +370,7 @@ unalias [-a] [name...]
     6.  برای لغو جستجو، `Ctrl+G` یا `Ctrl+C` را فشار دهید.
         
 
-```
+```bash
 (reverse-i-search)`dock': docker ps -a
 ```
 
@@ -396,7 +396,7 @@ unalias [-a] [name...]
 
 1.  **ایجاد یک دایرکتوری و بلافاصله رفتن به آن:**
     
-    ```
+    ```bash
     mkdir project
     cd !$
     # معادل: cd project
@@ -404,7 +404,7 @@ unalias [-a] [name...]
     
 2.  **جایگزینی یک فایل در دستور قبلی:**
     
-    ```
+    ```bash
     cat file1.txt
     less !:1
     # معادل: less file1.txt
@@ -412,7 +412,7 @@ unalias [-a] [name...]
     
 3.  **تغییر پسوند فایل در دستور قبلی:**
     
-    ```
+    ```bash
     convert image.png image.jpg
     # حالا می‌خواهیم دستور را با یک فایل دیگر اجرا کنیم
     !:0 !:1 !:2:s/jpg/png/
@@ -421,7 +421,7 @@ unalias [-a] [name...]
     
 4.  **پیدا کردن و اجرای آخرین دستور با یک کلمه‌ی کلیدی:**
     
-    ```
+    ```bash
     !?error?
     # آخرین دستوری که شامل "error" است را اجرا می‌کند
     ```
@@ -447,7 +447,7 @@ unalias [-a] [name...]
 
 1.  **تاریخچه‌ی اشتراکی بین ترمینال‌ها:**
     
-    ```
+    ```bash
     shopt -s histappend   # تاریخچه را به فایل اضافه کن، نه بازنویسی
     PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
     ```
@@ -456,7 +456,7 @@ unalias [-a] [name...]
     
 2.  **نادیده گرفتن دستورات تکراری در تاریخچه:**
     
-    ```
+    ```bash
     export HISTCONTROL=ignoredups   # دستورات تکراری را ذخیره نکن
     export HISTCONTROL=ignorespace  # دستورات با فاصله را ذخیره نکن
     export HISTCONTROL=ignoreboth   # ترکیب هر دو
@@ -464,14 +464,14 @@ unalias [-a] [name...]
     
 3.  **افزایش ظرفیت تاریخچه:**
     
-    ```
+    ```bash
     export HISTSIZE=5000
     export HISTFILESIZE=10000
     ```
     
 4.  **ذخیره‌ی تاریخچه با timestamp:**
     
-    ```
+    ```bash
     export HISTTIMEFORMAT="%F %T "   # تاریخچه با زمان ذخیره شود
     history
     # خروجی:
@@ -481,6 +481,6 @@ unalias [-a] [name...]
     
 5.  **تاریخچه‌ی دستورات با اجرای زمان‌دار (با `ts`):**
     
-    ```
+    ```bash
     history | ts "[%Y-%m-%d %H:%M:%S]"
     ```

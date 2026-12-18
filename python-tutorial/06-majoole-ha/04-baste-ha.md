@@ -43,7 +43,7 @@ sound/                          بسته سطح بالا
 
 کاربران بسته می‌توانند ماژول‌های منفردی از بسته را وارد کنند. به عنوان مثال:
 
-```
+```python
 import sound.effects.echo
 ```
 
@@ -55,14 +55,14 @@ sound.effects.echo.echofilter(input, output, delay=0.7, atten=4)
 
 روش جایگزین:
 
-```
+```python
 from sound.effects import echo
 echo.echofilter(input, output, delay=0.7, atten=4)
 ```
 
 یا وارد کردن مستقیم تابع یا متغیر مورد نظر:
 
-```
+```python
 from sound.effects.echo import echofilter
 echofilter(input, output, delay=0.7, atten=4)
 ```
@@ -75,7 +75,7 @@ echofilter(input, output, delay=0.7, atten=4)
 
 وقتی کاربر `from sound.effects import *` می‌نویسد، راه حل این است که نویسنده بسته یک فهرست صریح از بسته فراهم کند. دستور `import` از این قرارداد پیروی می‌کند: اگر کد `__init__.py` یک بسته لیستی به نام `__all__` تعریف کند، آن به عنوان لیست نام ماژول‌هایی که باید import شوند در نظر گرفته می‌شود. به عنوان مثال:
 
-```
+```python
 __all__ = ["echo", "surround", "reverse"]
 ```
 
@@ -87,13 +87,13 @@ __all__ = ["echo", "surround", "reverse"]
 
 وقتی بسته‌ها به زیربسته‌ها ساختاردهی شده باشند، می‌توانید از import مطلق برای ارجاع به ماژول‌های فرعی بسته‌های خواهر استفاده کنید. برای مثال:
 
-```
+```python
 from sound.effects import echo
 ```
 
 همچنین می‌توانید import نسبی بنویسید. این import‌ها از نقاط ابتدایی برای نشان دادن بسته‌های جاری و والد استفاده می‌کنند. از ماژول `surround` می‌توانید از این نحو استفاده کنید:
 
-```
+```python
 from . import echo
 from .. import formats
 from ..filters import equalizer

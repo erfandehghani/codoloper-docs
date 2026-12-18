@@ -18,7 +18,7 @@ order: 5
 
 بیا یک نمونه استفاده واقعی از `Intl.NumberFormat` و تفاوت این دو متد را ببینیم:
 
-```
+```js
 // ۱. ساخت یک شیء فرمت‌کننده برای واحد پولی دلار آمریکا:
 const price = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -45,7 +45,7 @@ console.log(price.formatToParts(5.259));
 
 شما همیشه مجبور نیستید برای فرمت کردن، یک شیء فرمت‌کننده کامل بسازید. برای استفاده‌های گذری و ساده، می‌توانید مستقیماً متد **`toLocaleString()`** را روی خودِ داده صدا بزنید و لوکال و تنظیمات را به عنوان آرگومان به آن پاس بدهید. این متد در نمونه‌های مختلفی مثل `Temporal.PlainDate.prototype.toLocaleString()`، `Temporal.Duration.prototype.toLocaleString()` و `Number.prototype.toLocaleString()` پیاده‌سازی شده است:
 
-```
+```js
 console.log(
   (5.259).toLocaleString("en-US", {
     style: "currency",
@@ -84,7 +84,7 @@ console.log(
 
 بیا در کد زیر ببینیم چطور ترکیب تقویم‌ها و مناطق زمانی مختلف، خروجی‌های متفاوتی از یک لحظه زمانیِ کاملاً یکسان تولید می‌کند (فرض کنید منطقه زمانی سیستم روی UTC تنظیم شده است):
 
-```
+```js
 const targetDate = new Date(2022, 0, 1); // اول ژانویه ۲۰۲۲ نیمه‌شب به وقت محلی
 const results = [];
 
@@ -129,7 +129,7 @@ console.table(results);
 
 بیا چند روش رایج برای فرمت کردن این اجزاء را ببینیم:
 
-```
+```js
 const df1 = new Intl.DateTimeFormat("en-US", {
   dateStyle: "full",
   timeStyle: "full",
@@ -161,7 +161,7 @@ console.log(df3.format(targetDate)); // 12:34:56 PM GMT
 
 به غیر از متد معمولی، متد بسیار کاربردی دیگری به نام **`formatRange()`** وجود دارد که یک بازه و محدوده زمانی را فرمت می‌کند. این متد دو شیء تاریخ-زمان از یک نوع را می‌گیرد، هر کدام را فرمت کرده، آن‌ها را با یک جداکننده استاندارد بازه (مثل خط تیره بلند `–`) به هم متصل می‌کند و بخش‌های مشترک آن‌ها (مثلاً سال یا ماه مشترک) را به طور هوشمند حذف می‌کند تا از تکرار جلوگیری شود:
 
-```
+```js
 const springBreak = {
   start: new Date(2023, 2, 10),
   end: new Date(2023, 2, 26),
@@ -193,7 +193,7 @@ console.log(df.formatRange(springBreak.start, springBreak.end));
 
 برای تعیین شکل ظاهری، ابتدا باید سیستم عددی (`numberingSystem`) و سپس استایل کلی (`style`) را انتخاب کنید. گزینه `style` بافتار و مفهوم اصلی عدد را مشخص می‌کند و روی مقادیر پیش‌فرض بقیه گزینه‌ها تأثیر می‌گذارد. مقدار آن می‌تواند یکی از گزینه‌های `"decimal"` (اعشاری معمولی)، `"percent"` (درصد)، `"currency"` (واحد پول) یا `"unit"` (واحد اندازه‌گیری) باشد. اگر ارز یا واحد اندازه‌گیری را انتخاب کنید، باید گزینه‌های مربوط به خودشان یعنی `currency` یا `unit` را هم حواستان باشد که پاس بدهید:
 
-```
+```js
 const results = [];
 const num = 1234567.89;
 
@@ -223,7 +223,7 @@ console.table(results);
 
 گروه بعدی گزینه‌ها مشخص می‌کنند که بخش عددی باید چه ظاهری داشته باشد. اگر می‌خواهید اعداد بسیار بزرگ را به شکلی خواناتر نمایش دهید، می‌توانید گزینه **`notation`** را روی `"scientific"` (علمی) یا `"engineering"` (مهندسی) تنظیم کنید که هر دو از ساختار نمادین `1.23e+6` استفاده می‌کنند. تفاوتشان در این است که مدل مهندسی همیشه توان را مضربی از عدد ۳ قرار می‌دهد تا عدد اصلی بین ۱ و ۱۰۰۰ باقی بماند. همچنین می‌توانید `notation` را روی **`"compact"`** تنظیم کنید تا از عبارت‌های انسانی و خلاصه استفاده شود:
 
-```
+```js
 const results = [];
 for (const options of [
   { notation: "scientific" },
@@ -272,7 +272,7 @@ console.table(results);
 
 ایده کلی کار با این گزینه‌ها ساده است: سیستم ابتدا تعداد رقم‌های اعشاری که می‌خواهید حفظ کنید را مشخص می‌کند و سپس بقیه ارقام اضافی را بر اساس متد گرد کردن درخواستی شما به بالا یا پایین هدایت می‌کند:
 
-```
+```js
 const results = [];
 const targetNum = 1234.56789;
 
@@ -303,7 +303,7 @@ console.table(results);
 
 احتمالاً شما هم پیش از این برای چسباندن اعضای یک آرایه کدی شبیه به این نوشته‌اید:
 
-```
+```js
 const fruits = ["apple", "banana", "cherry"];
 console.log(`I like ${fruits.join(", ")}.`); // I like apple, banana, cherry.
 ```
@@ -312,7 +312,7 @@ console.log(`I like ${fruits.join(", ")}.`); // I like apple, banana, cherry.
 
 شیء **`Intl.ListFormat`** دقیقاً برای حل همین چالش ساخته شده است. این ابزار آرایه‌ای از رشته‌ها را می‌گیرد و آن‌ها را کاملاً بر اساس قوانین زبانی به هم متصل می‌کند تا مفاهیمی مثل اجتماع (and)، انتخاب (or) یا لیستی از واحدها را نشان دهد:
 
-```
+```js
 const fruits = ["apple", "banana", "cherry"];
 
 // حالت اجتماع (Conjunction) به معنی «و»
@@ -339,7 +339,7 @@ console.log(`I can give you ${lfOr.format(fruits)}.`);
 -   در صورت تنظیم، عبارات خاص و بومی برای بازه‌های نزدیک را جایگزین می‌کند (مثلاً به جای "1 day ago" کلمه خودمانیِ "yesterday" را می‌نویسد).
     
 
-```
+```js
 const rtf = new Intl.RelativeTimeFormat("en-US", { numeric: "auto" });
 
 console.log(rtf.format(1, "day"));   // tomorrow (به خاطر تنظیم حالت auto)
@@ -353,7 +353,7 @@ console.log(rtf.format(-1, "hour")); // 1 hour ago
 
 این شیء ورودی خود را به صورت یک شیء استاندارد `Temporal.Duration` یا یک شیء معمولی جاوااسکریپتی با همان ویژگی‌ها دریافت می‌کند:
 
-```
+```js
 console.log(
   new Intl.DurationFormat("en-US", { style: "long" })
     .format({ hours: 3, minutes: 4, seconds: 5 })

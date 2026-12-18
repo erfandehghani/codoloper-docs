@@ -15,7 +15,7 @@ order: 1
 
 نحوِ (Syntax) ساخت یک شیء با استفاده از Object initializer به این صورت است:
 
-```
+```js
 const obj = {
   property1: value1,     // نام ویژگی می‌تواند یک شناسه (Identifier) باشد
   2: value2,             // یا یک عدد (Number)
@@ -31,7 +31,7 @@ const obj = {
 
 دستور زیر یک Object ایجاد کرده و آن را به متغیر `x` اختصاص می‌دهد، **فقط و فقط اگر** عبارت شرطی `cond` برقرار (True) باشد:
 
-```
+```js
 let x;
 if (cond) {
   x = { greeting: "hi there" };
@@ -40,7 +40,7 @@ if (cond) {
 
 مثال زیر شیئی به نام `myHonda` با سه ویژگی می‌سازد. توجه داشته باشید که ویژگی `engine` خودش یک Object دیگر با ویژگی‌های مخصوص به خود است:
 
-```
+```js
 const myHonda = {
   color: "red",
   wheels: 4,
@@ -61,7 +61,7 @@ const myHonda = {
 
 برای تعریف نوع شیء، تابعی بنویسید که نام، ویژگی‌ها (Properties) و متدهای (Methods) آن را مشخص کند. برای مثال، فرض کنید می‌خواهید یک Object type برای خودروها ایجاد کنید. می‌خواهید نام این نوع شیء `Car` باشد و ویژگی‌هایی برای کارخانه سازنده (`make`)، مدل (`model`) و سال ساخت (`year`) داشته باشد. برای این کار، تابع زیر را می‌نویسید:
 
-```
+```js
 function Car(make, model, year) {
   this.make = make;
   this.model = model;
@@ -73,7 +73,7 @@ function Car(make, model, year) {
 
 حالا می‌توانید شیئی به نام `myCar` را به شکل زیر بسازید:
 
-```
+```js
 const myCar = new Car("Eagle", "Talon TSi", 1993);
 ```
 
@@ -81,14 +81,14 @@ const myCar = new Car("Eagle", "Talon TSi", 1993);
 
 شما می‌توانید با فراخوانی عملگر `new`، هر تعداد که بخواهید Object از نوع `Car` بسازید:
 
-```
+```js
 const randCar = new Car("Nissan", "300ZX", 1992);
 const kenCar = new Car("Mazda", "Miata", 1990);
 ```
 
 یک Object می‌تواند ویژگی‌ای داشته باشد که خودش یک Object دیگر باشد. برای مثال، فرض کنید شیئی به نام `Person` را به این صورت تعریف کرده‌اید:
 
-```
+```js
 function Person(name, age, sex) {
   this.name = name;
   this.age = age;
@@ -98,14 +98,14 @@ function Person(name, age, sex) {
 
 و سپس دو نمونه‌ی جدید از `Person` می‌سازید:
 
-```
+```js
 const rand = new Person("Rand McKinnon", 33, "M");
 const ken = new Person("Ken Jones", 39, "M");
 ```
 
 حالا می‌توانید تعریف ساختار `Car` را بازنویسی کنید تا شامل یک ویژگی به نام `owner` (مالک) باشد که یک شیء از نوع `Person` را دریافت می‌کند:
 
-```
+```js
 function Car(make, model, year, owner) {
   this.make = make;
   this.model = model;
@@ -116,20 +116,20 @@ function Car(make, model, year, owner) {
 
 برای نمونه‌سازی اشیاء جدید، به این صورت عمل می‌کنید:
 
-```
+```js
 const car1 = new Car("Eagle", "Talon TSi", 1993, rand);
 const car2 = new Car("Nissan", "300ZX", 1992, ken);
 ```
 
 توجه کنید که در دستورات بالا، به جای پاس دادن یک رشته متنی یا عدد ثابت، اشیاءِ `rand` و `ken` را به عنوان آرگومان برای پارامتر `owner` پاس داده‌ایم. حالا اگر بخواهید نام مالکِ خودروی `car2` را بفهمید، می‌توانید به ویژگی زیر دسترسی پیدا کنید:
 
-```
+```js
 car2.owner.name; // خروجی: "Ken Jones"
 ```
 
 شما همیشه می‌توانید یک Property جدید را به شیئی که قبلاً تعریف شده است اضافه کنید. برای مثال، دستور زیر:
 
-```
+```js
 car1.color = "black";
 ```
 
@@ -141,7 +141,7 @@ car1.color = "black";
 
 اشیاء را می‌توان با استفاده از متد `Object.create()` نیز خلق کرد. این متد بسیار کاربردی است؛ چرا که به شما اجازه می‌دهد تا شیء نمونه‌ی اولیه (**Prototype object**) را برای شیئی که می‌خواهید بسازید مستقیماً انتخاب کنید، بدون اینکه نیازی به تعریف یک Constructor function داشته باشید.
 
-```
+```js
 // کپسوله‌سازی ویژگی‌ها و متدهای حیوان (Animal)
 const animalProto = {
   type: "Invertebrates", // مقدار پیش‌فرض ویژگی‌ها

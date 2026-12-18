@@ -30,7 +30,7 @@ order: 8
 
 ### حالت اول: متغیر واکنش‌پذیر است (اجبار لینتر):
 
-```
+```js
 function ChatRoom({ roomId }) { // 🔴 واکنش‌پذیر
   useEffect(() => {
     const connection = createConnection(serverUrl, roomId);
@@ -42,7 +42,7 @@ function ChatRoom({ roomId }) { // 🔴 واکنش‌پذیر
 
 ### حالت دوم: اثبات غیرواکنش‌پذیر بودن با انتقال به بیرون:
 
-```
+```js
 const serverUrl = 'https://localhost:1234';
 const roomId = 'music'; // 🟢 دیگر واکنش‌پذیر نیست (ثابت است)
 
@@ -63,7 +63,7 @@ function ChatRoom() {
 
 به این افکت نگاه کنید که با آمدن هر پیام جدید، آن را به لیست پیام‌های قبلی اضافه می‌کند:
 
-```
+```js
 // ❌ ساختار نامناسب: ایجاد حلقه و ریمونت شدن چت با هر پیام
 useEffect(() => {
   const connection = createConnection();
@@ -76,7 +76,7 @@ useEffect(() => {
 
 **راه‌حل:** به جای خواندن مستقیم استیت، از **Updater Function** در سِت‌اِستیت استفاده کنید تا وابستگی به کل حذف شود:
 
-```
+```js
 // ✅ ساختار بهینه: بدون وابستگی به messages
 useEffect(() => {
   const connection = createConnection();
@@ -91,7 +91,7 @@ useEffect(() => {
 
 فرض کنید می‌خواهید موقع آمدن پیام جدید صدایی پخش شود، مگراینکه کاربر حالت بی‌صدا (`isMuted`) را فعال کرده باشد:
 
-```
+```js
 // ❌ ساختار نامناسب: با هر بار لغزش دکمه Mute، اتصال چت قطع و وصل می‌شود!
 useEffect(() => {
   const connection = createConnection();
@@ -104,7 +104,7 @@ useEffect(() => {
 
 **راه‌حل:** بخش مربوط به صدا را به کمک `useEffectEvent` به یک منطق غیرواکنش‌پذیر تبدیل کنید:
 
-```
+```js
 // ✅ ساختار بهینه: استفاده از Effect Event
 const onMessage = useEffectEvent(receivedMessage => {
   setMessages(msgs => [...msgs, receivedMessage]);
@@ -126,7 +126,7 @@ useEffect(() => {
 
 به این کد مخرب نگاه کنید:
 
-```
+```js
 function ChatRoom({ roomId }) {
   const [message, setMessage] = useState('');
 
@@ -148,7 +148,7 @@ function ChatRoom({ roomId }) {
 2.  **انتقال به درون افکت (بهترین راهکار):** اگر شیء شما به متغیری مثل `roomId` نیاز دارد، ساختار آن را دقیقاً به **داخل بدنه افکت** ببرید:
     
 
-```
+```js
 // ✅ ساختار اصلاح‌شده و پایدار
 function ChatRoom({ roomId }) {
   const [message, setMessage] = useState('');

@@ -22,7 +22,7 @@ order: 4
 
 وقتی می‌خواهید یک ویژگی (Attribute) ثابت و متنی را به JSX پاس دهید، آن را داخل کوتیشن تک یا جفت (`""` یا `''`) می‌گذارید:
 
-```
+```jsx
 export default function Avatar() {
   return (
     <img
@@ -36,7 +36,7 @@ export default function Avatar() {
 
 اما اگر بخواهید آدرس عکس (`src`) یا متن جایگزین (`alt`) را به صورت پویا و از طریق متغیرها تعیین کنید، باید کوتیشن‌ها را حذف کرده و از آکولااد `{ }` استفاده کنید:
 
-```
+```jsx
 export default function Avatar() {
   const avatar = 'https://react.dev/images/docs/scientists/7vQD0fPs.jpg';
   const description = 'Gregorio Y. Zara';
@@ -57,7 +57,7 @@ export default function Avatar() {
 
 ### نمایش متغیرها و فراخوانی توابع:
 
-```
+```jsx
 const today = new Date();
 
 function formatDate(date) {
@@ -94,7 +94,7 @@ export default function TodoList() {
 
 همان‌طور که گفتیم، آکولااد اول `{ }` پنجره ورود به جاوااسکریپت است. از طرفی، اشیاء (Objects) در جاوااسکریپت با آکولااد تعریف می‌شوند (مثل `{ color: 'pink' }`). بنابراین وقتی می‌خواهید یک شیء جاوااسکریپتی را به ویژگی `style` در راکت پاس دهید، این دو آکولااد در کنار هم قرار می‌گیرند:
 
-```
+```jsx
 export default function TodoList() {
   return (
     // آکولااد بیرونی = پنجره جاوااسکریپت | آکولااد داخلی = شیء استایل
@@ -111,7 +111,7 @@ export default function TodoList() {
 
 اگر کدهای بالا را به این شکل بنویسید، منطق جاوااسکریپتی آن را واضح‌تر درک خواهید کرد:
 
-```
+```jsx
 <ul style={
   {
     backgroundColor: 'black',
@@ -126,7 +126,7 @@ export default function TodoList() {
 
 برای تمیزتر شدن کدها، می‌توانید داده‌ها و استایل‌های مربوط به یک بخش را کاملاً درون یک شیء جاوااسکریپتی سازماندهی کرده و با نقطه‌گذاری (`.`) در JSX به آن‌ها دسترسی پیدا کنید:
 
-```
+```jsx
 const person = {
   name: 'Gregorio Y. Zara',
   theme: {

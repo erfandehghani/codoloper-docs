@@ -21,7 +21,7 @@ order: 15
 
 برای شروع، یک مسیر دلخواه برای ماژول انتخاب می‌کنیم (مثلاً `example/user/hello`) و فایل `go.mod` را می‌سازیم:
 
-```
+```bash
 $ mkdir hello
 $ cd hello
 $ go mod init example/user/hello
@@ -30,7 +30,7 @@ go: creating new go.mod: module example/user/hello
 
 حالا فایلی به نام `hello.go` ایجاد کرده و کدهای زیر را در آن قرار دهید:
 
-```
+```go
 package main
 
 import "fmt"
@@ -46,7 +46,7 @@ func main() {
 
 با ابزار `go` می‌توانید برنامه را نصب و خروجی باینری آن را تولید کنید:
 
-```
+```bash
 $ go install example/user/hello
 ```
 
@@ -54,7 +54,7 @@ $ go install example/user/hello
 
 💡 **یک ترفند برای اجرای سریع‌تر:** اگر مسیر نصب گو را به متغیر محیطی `PATH` سیستم‌عامل خود اضافه کنید، می‌توانید برنامه‌تان را فقط با تایپ نام آن اجرا کنید:
 
-```
+```bash
 $ export PATH=$PATH:$(dirname $(go list -f '{{.Target}}' .))
 $ hello
 سلام دنیای گو!
@@ -64,7 +64,7 @@ $ hello
 
 بیایید یک پکیج جدید به نام `morestrings` در پروژه‌مان بسازیم. یک پوشه به نام `morestrings` ایجاد کرده و فایل `reverse.go` را در آن قرار دهید:
 
-```
+```go
 // Package morestrings توابع متنی بیشتری را برای مدیریت کاراکترهای UTF-8 ارائه می‌دهد.
 package morestrings
 
@@ -82,7 +82,7 @@ func ReverseRunes(s string) string {
 
 حالا می‌توانید از این پکیج درون فایل `hello.go` اصلی استفاده کنید:
 
-```
+```go
 package main
 
 import (
@@ -98,7 +98,7 @@ func main() {
 
 کد را مجدداً نصب و اجرا کنید:
 
-```
+```bash
 $ go install example/user/hello
 $ hello
 Hello, Go!
@@ -108,7 +108,7 @@ Hello, Go!
 
 یکی از جذابیت‌های Go، مدیریت آسان وابستگی‌های خارجی (External Dependencies) است. برای مثال، اگر بخواهید از پکیج `go-cmp` گوگل استفاده کنید، کافی است آن را در کدهای خود Import کنید:
 
-```
+```go
 package main
 
 import (
@@ -126,7 +126,7 @@ func main() {
 
 سپس دستور زیر را اجرا کنید تا گو به‌صورت خودکار پکیج‌های مورد نیاز را دانلود کرده و فایل `go.mod` شما را به‌روزرسانی کند:
 
-```
+```bash
 $ go mod tidy
 ```
 
@@ -136,7 +136,7 @@ $ go mod tidy
 
 برای پکیج `morestrings` فایلی به نام `reverse_test.go` ایجاد کنید:
 
-```
+```go
 package morestrings
 
 import "testing"
@@ -160,7 +160,7 @@ func TestReverseRunes(t *testing.T) {
 
 برای اجرای تست‌ها کافی است وارد پوشه پکیج شوید و دستور زیر را تایپ کنید:
 
-```
+```bash
 $ cd $HOME/hello/morestrings
 $ go test
 PASS

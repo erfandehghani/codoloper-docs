@@ -17,7 +17,7 @@ order: 1
 
 **ساختار کلی:**
 
-```
+```bash
 find [path] [expression]
 ```
 
@@ -84,19 +84,19 @@ find [path] [expression]
 
 1.  **پیدا کردن همه‌ی فایل‌های با پسوند `.log` در دایرکتوری فعلی و زیرشاخه‌ها:**
     
-    ```
+    ```bash
     find . -name "*.log"
     ```
     
 2.  **پیدا کردن فایل‌ها با نام `readme` (بدون حساسیت به بزرگ/کوچکی):**
     
-    ```
+    ```bash
     find . -iname "readme"
     ```
     
 3.  **پیدا کردن همه‌ی دایرکتوری‌های `node_modules`:**
     
-    ```
+    ```bash
     find . -type d -name "node_modules"
     ```
     
@@ -105,19 +105,19 @@ find [path] [expression]
 
 1.  **پیدا کردن فایل‌هایی که در ۷ روز اخیر تغییر کرده‌اند:**
     
-    ```
+    ```bash
     find . -type f -mtime -7
     ```
     
 2.  **پیدا کردن فایل‌هایی که بیش از ۳۰ روز از دسترسی به آن‌ها گذشته است:**
     
-    ```
+    ```bash
     find . -type f -atime +30
     ```
     
 3.  **پیدا کردن فایل‌هایی که در ۱۰ دقیقه اخیر تغییر کرده‌اند:**
     
-    ```
+    ```bash
     find . -type f -mmin -10
     ```
     
@@ -126,19 +126,19 @@ find [path] [expression]
 
 1.  **پیدا کردن فایل‌های بزرگتر از ۱۰۰ مگابایت:**
     
-    ```
+    ```bash
     find . -type f -size +100M
     ```
     
 2.  **پیدا کردن فایل‌های کوچکتر از ۱ کیلوبایت:**
     
-    ```
+    ```bash
     find . -type f -size -1k
     ```
     
 3.  **پیدا کردن فایل‌های با اندازه دقیقاً ۵۰۰ بایت:**
     
-    ```
+    ```bash
     find . -type f -size 500c
     ```
     
@@ -147,19 +147,19 @@ find [path] [expression]
 
 1.  **پیدا کردن فایل‌هایی که مجوز `755` دارند:**
     
-    ```
+    ```bash
     find . -type f -perm 755
     ```
     
 2.  **پیدا کردن فایل‌هایی که متعلق به کاربر `root` هستند:**
     
-    ```
+    ```bash
     find . -type f -user root
     ```
     
 3.  **پیدا کردن فایل‌هایی که گروه آن‌ها `www-data` است:**
     
-    ```
+    ```bash
     find . -type f -group www-data
     ```
     
@@ -170,19 +170,19 @@ find [path] [expression]
 
 1.  **پیدا کردن فایل‌های `.txt` یا `.log` (با `-or`):**
     
-    ```
+    ```bash
     find . -name "*.txt" -or -name "*.log"
     ```
     
 2.  **پیدا کردن فایل‌های `.txt` که اندازه‌ی آن‌ها کمتر از ۱ مگابایت است (با `-and` که پیش‌فرض است):**
     
-    ```
+    ```bash
     find . -name "*.txt" -size -1M
     ```
     
 3.  **پیدا کردن فایل‌های `.tmp` که متعلق به `root` نیستند (با `-not`):**
     
-    ```
+    ```bash
     find . -name "*.tmp" -not -user root
     ```
     
@@ -191,7 +191,7 @@ find [path] [expression]
 
 1.  **حذف همه‌ی فایل‌های `.tmp` (با `-delete`):**
     
-    ```
+    ```bash
     find . -name "*.tmp" -delete
     ```
     
@@ -199,25 +199,25 @@ find [path] [expression]
     
 2.  **تغییر مجوز فایل‌های `.sh` به `755` (با `-exec`):**
     
-    ```
+    ```bash
     find . -name "*.sh" -exec chmod 755 {} \;
     ```
     
 3.  **تغییر مجوز به‌صورت دسته‌جمعی (با `+` برای کارایی بهتر):**
     
-    ```
+    ```bash
     find . -name "*.sh" -exec chmod 755 {} +
     ```
     
 4.  **حذف فایل‌های خالی:**
     
-    ```
+    ```bash
     find . -type f -empty -delete
     ```
     
 5.  **حذف دایرکتوری‌های خالی:**
     
-    ```
+    ```bash
     find . -type d -empty -delete
     ```
     
@@ -226,13 +226,13 @@ find [path] [expression]
 
 1.  **جستجو فقط در دایرکتوری فعلی (عمق ۱):**
     
-    ```
+    ```bash
     find . -maxdepth 1 -name "*.txt"
     ```
     
 2.  **جستجو از عمق حداقل ۲ (نادیده گرفتن دایرکتوری فعلی):**
     
-    ```
+    ```bash
     find . -mindepth 2 -name "*.txt"
     ```
     
@@ -253,7 +253,7 @@ find [path] [expression]
 
 **ساختار کلی:**
 
-```
+```bash
 locate [option] pattern
 ```
 
@@ -271,31 +271,31 @@ locate [option] pattern
 
 1.  **پیدا کردن همه‌ی فایل‌های `.conf`:**
     
-    ```
+    ```bash
     locate .conf
     ```
     
 2.  **پیدا کردن فایل‌های `bashrc` (بدون حساسیت به بزرگ/کوچکی):**
     
-    ```
+    ```bash
     locate -i bashrc
     ```
     
 3.  **شمارش تعداد فایل‌های `.log`:**
     
-    ```
+    ```bash
     locate -c .log
     ```
     
 4.  **پیدا کردن ۵ فایل `.txt` اول:**
     
-    ```
+    ```bash
     locate -n 5 .txt
     ```
     
 5.  **به‌روزرسانی پایگاه داده (نیاز به `sudo`):**
     
-    ```
+    ```bash
     sudo updatedb
     ```
     
@@ -308,13 +308,13 @@ locate [option] pattern
 
 **ساختار کلی:**
 
-```
+```bash
 which [option] command...
 ```
 
 **مثال:**
 
-```
+```bash
 which python
 # خروجی: /usr/bin/python
 ```
@@ -327,13 +327,13 @@ which python
 
 **ساختار کلی:**
 
-```
+```bash
 whereis [option] command...
 ```
 
 **مثال:**
 
-```
+```bash
 whereis ls
 # خروجی: ls: /usr/bin/ls /usr/share/man/man1/ls.1.gz
 ```

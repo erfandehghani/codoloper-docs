@@ -13,7 +13,7 @@ order: 7
 
 ساختار کلی این حلقه به این صورت هست:
 
-```
+```js
 for (variable in object) {
   // کدهایی که برای هر ویژگی (کلید) اجرا میشن
 }
@@ -23,7 +23,7 @@ for (variable in object) {
 
 فرض کن تابعی داری که می‌خواد تمام اطلاعات داخل یک شیء رو بیرون بکشه و به صورت متن تحویلت بده:
 
-```
+```js
 function dumpProps(obj, objName) {
   let result = "";
   
@@ -39,7 +39,7 @@ function dumpProps(obj, objName) {
 
 حالا اگر یک شیء به اسم `car` داشته باشیم که مشخصاتش این‌ها باشن: `make: "Ford"` و `model: "Mustang"`، خروجی این تابع اینطوری میشه:
 
-```
+```js
 car.make = Ford
 car.model = Mustang
 ```

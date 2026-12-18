@@ -15,7 +15,7 @@ order: 5
 
 اگر ندانید چه کسی را باید مورد خطاب قرار دهید، فرستادن پیام خوش‌آمد گویی معنایی ندارد. اگر ورودی نام خالی باشد، یک خطا به فراخواننده بازگردانید. کد زیر را درون `greetings.go` کپی کرده و فایل را ذخیره کنید:
 
-```
+```go
 package greetings
 
 import (
@@ -52,7 +52,7 @@ func Hello(name string) (string, error) {
 
 کد زیر را درون `hello.go` بچسبانید (Paste کنید):
 
-```
+```go
 package main
 
 import (
@@ -100,7 +100,7 @@ func main() {
 
 اکنون که یک نام خالی ارسال می‌کنید، یک خطا دریافت خواهید کرد:
 
-```
+```bash
 $ go run .
 greetings: empty name
 exit status 1

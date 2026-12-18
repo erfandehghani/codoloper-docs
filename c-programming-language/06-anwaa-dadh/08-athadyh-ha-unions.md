@@ -28,7 +28,7 @@ order: 8
 
 سینتکس تعریف اتحادیه مشابه ساختار است، با این تفاوت که از کلمه کلیدی `union` استفاده می‌شود:
 
-```
+```c
 union Data {
     int i;
     float f;
@@ -42,7 +42,7 @@ union Data {
 
 ## تعریف و استفاده از متغیرهای union
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -82,7 +82,7 @@ int main() {
 
 اندازه یک اتحادیه برابر با بزرگ‌ترین عضو آن است (به‌علاوه padding احتمالی):
 
-```
+```c
 #include <stdio.h>
 
 union Data {
@@ -115,19 +115,19 @@ int main() {
 
 ### مقداردهی به اولین عضو:
 
-```
+```c
 union Data data = {10};  // عضو اول (int) مقدار ۱۰ می‌گیرد
 ```
 
 ### مقداردهی با نام عضو (C99):
 
-```
+```c
 union Data data = {.f = 3.14};  // عضو float مقدار ۳.۱۴ می‌گیرد
 ```
 
 ### مقداردهی به رشته:
 
-```
+```c
 union Data data = {.str = "Hello"};  // عضو string مقدار می‌گیرد
 ```
 
@@ -137,7 +137,7 @@ union Data data = {.str = "Hello"};  // عضو string مقدار می‌گیرد
 
 ### ۱. ذخیره‌سازی انواع مختلف داده در یک متغیر
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -183,7 +183,7 @@ int main() {
 
 ### ۲. سیستم ذخیره‌سازی پیکربندی
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -235,7 +235,7 @@ int main() {
 
 یکی از کاربردهای پیشرفته اتحادیه‌ها، دسترسی به نمایش باینری یک نوع داده به‌عنوان نوع دیگر است:
 
-```
+```c
 #include <stdio.h>
 
 union FloatBits {
@@ -268,7 +268,7 @@ int main() {
 
 اتحادیه‌ها می‌توانند شامل ساختارها یا اتحادیه‌های دیگر باشند:
 
-```
+```c
 typedef struct {
     int x;
     int y;
@@ -297,7 +297,7 @@ int main() {
 
 C11 به بعد از اتحادیه‌های ناشناس پشتیبانی می‌کند که بدون نام تعریف می‌شوند و اعضای آنها مستقیماً در ساختار والد قابل دسترسی هستند:
 
-```
+```c
 #include <stdio.h>
 
 typedef struct {
@@ -329,7 +329,7 @@ int main() {
 
 نمایش حافظه برای یک ساختار و اتحادیه مشابه:
 
-```
+```c
 #include <stdio.h>
 
 struct DataStruct {
@@ -372,7 +372,7 @@ int main() {
 
 ### هشدار: خواندن عضوی که مقداردهی نشده
 
-```
+```c
 union Data {
     int i;
     float f;
@@ -388,7 +388,7 @@ int main() {
 
 ### استفاده از Tag (پرچم) برای تشخیص عضو معتبر
 
-```
+```c
 typedef struct {
     enum { INT_VAL, FLOAT_VAL, STR_VAL } tag;
     union {
@@ -419,7 +419,7 @@ void printSafeUnion(SafeUnion su) {
 
 **۱. فراموشی اینکه فقط یک عضو معتبر است:**
 
-```
+```c
 union Data d;
 d.i = 10;
 d.f = 3.14;  // مقدار i از بین می‌رود
@@ -428,7 +428,7 @@ printf("%d", d.i);  // مقدار تصادفی
 
 **۲. استفاده از union با اشاره‌گرها بدون احتیاط:**
 
-```
+```c
 union Data d;
 d.i = 10;
 int* ptr = &d.i;
@@ -438,7 +438,7 @@ printf("%d", *ptr);  // رفتار نامشخص
 
 **۳. کپی کردن union‌ها با اعضای اشاره‌گر:**
 
-```
+```c
 union Data {
     int* ptr;
     char buffer[100];

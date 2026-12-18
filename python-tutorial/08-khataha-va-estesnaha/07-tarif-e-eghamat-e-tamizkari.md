@@ -9,7 +9,7 @@ order: 7
 
 دستور `try` یک بند اختیاری دیگر دارد که برای تعریف اقدامات تمیزکاری طراحی شده که باید تحت تمام شرایط اجرا شوند. به عنوان مثال:
 
-```
+```pycon
 >>> try:
 ...     raise KeyboardInterrupt
 ... finally:
@@ -32,7 +32,7 @@ KeyboardInterrupt
 
 به عنوان مثال:
 
-```
+```pycon
 >>> def bool_return():
 ...     try:
 ...         return True
@@ -45,7 +45,7 @@ False
 
 مثال پیچیده‌تر:
 
-```
+```pycon
 >>> def divide(x, y):
 ...     try:
 ...         result = x / y

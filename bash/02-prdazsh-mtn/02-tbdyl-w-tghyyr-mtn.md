@@ -17,7 +17,7 @@ order: 2
 
 **ساختار کلی:**
 
-```
+```bash
 sed [options] 'command' [file...]
 ```
 
@@ -35,7 +35,7 @@ sed [options] 'command' [file...]
 
 **ساختار:**
 
-```
+```bash
 sed 's/pattern/replacement/'
 ```
 
@@ -61,21 +61,21 @@ sed 's/pattern/replacement/'
 
 1.  **جایگزینی اولین مورد در هر خط (پیش‌فرض):**
     
-    ```
+    ```bash
     echo "foo bar foo" | sed 's/foo/FOO/'
     # خروجی: FOO bar foo
     ```
     
 2.  **جایگزینی همه‌ی موارد در هر خط:**
     
-    ```
+    ```bash
     echo "foo bar foo" | sed 's/foo/FOO/g'
     # خروجی: FOO bar FOO
     ```
     
 3.  **جایگزینی در یک فایل (و نمایش نتیجه در ترمینال):**
     
-    ```
+    ```bash
     sed 's/color/colour/g' file.txt
     ```
     
@@ -83,7 +83,7 @@ sed 's/pattern/replacement/'
     
 4.  **جایگزینی مستقیم در فایل (با گزینه `-i`):**
     
-    ```
+    ```bash
     sed -i 's/color/colour/g' file.txt
     ```
     
@@ -91,7 +91,7 @@ sed 's/pattern/replacement/'
     
 5.  **ایجاد بکاپ قبل از تغییر (با `-i.bak`):**
     
-    ```
+    ```bash
     sed -i.bak 's/color/colour/g' file.txt
     ```
     
@@ -99,7 +99,7 @@ sed 's/pattern/replacement/'
     
 6.  **استفاده از جداکننده‌ی دیگر برای خوانایی بهتر:**
     
-    ```
+    ```bash
     echo "/home/user" | sed 's#/home/#/root/#'
     # خروجی: /root/user
     ```
@@ -115,7 +115,7 @@ sed 's/pattern/replacement/'
 
 **ساختار:**
 
-```
+```bash
 sed '/pattern/d'
 ```
 
@@ -123,7 +123,7 @@ sed '/pattern/d'
 
 1.  **حذف خطوط خالی:**
     
-    ```
+    ```bash
     sed '/^$/d' file.txt
     ```
     
@@ -131,7 +131,7 @@ sed '/pattern/d'
     
 2.  **حذف خطوط حاوی یک کلمه‌ی خاص:**
     
-    ```
+    ```bash
     sed '/#/d' config.conf
     ```
     
@@ -139,7 +139,7 @@ sed '/pattern/d'
     
 3.  **حذف خطوطی که با یک الگو شروع می‌شوند:**
     
-    ```
+    ```bash
     sed '/^[0-9]/d' file.txt
     ```
     
@@ -147,7 +147,7 @@ sed '/pattern/d'
     
 4.  **حذف محدوده‌ای از خطوط:**
     
-    ```
+    ```bash
     sed '5,10d' file.txt
     ```
     
@@ -155,7 +155,7 @@ sed '/pattern/d'
     
 5.  **حذف از یک الگو تا انتهای فایل:**
     
-    ```
+    ```bash
     sed '/START/,/$/d' file.txt
     ```
     
@@ -170,7 +170,7 @@ sed '/pattern/d'
 
 **ساختار:**
 
-```
+```bash
 sed -n '/pattern/p'
 ```
 
@@ -178,7 +178,7 @@ sed -n '/pattern/p'
 
 1.  **چاپ خطوط حاوی یک کلمه:**
     
-    ```
+    ```bash
     sed -n '/error/p' log.txt
     ```
     
@@ -186,7 +186,7 @@ sed -n '/pattern/p'
     
 2.  **چاپ خطوط در یک محدوده:**
     
-    ```
+    ```bash
     sed -n '10,20p' file.txt
     ```
     
@@ -204,7 +204,7 @@ sed -n '/pattern/p'
 
 **ساختار:**
 
-```
+```bash
 sed '/pattern/a\new line'
 sed '/pattern/i\new line'
 ```
@@ -213,13 +213,13 @@ sed '/pattern/i\new line'
 
 1.  **اضافه کردن یک خط بعد از خط حاوی `START`:**
     
-    ```
+    ```bash
     sed '/START/a\--- New line inserted ---' file.txt
     ```
     
 2.  **اضافه کردن یک خط قبل از خط حاوی `END`:**
     
-    ```
+    ```bash
     sed '/END/i\--- Inserted before END ---' file.txt
     ```
     
@@ -240,27 +240,27 @@ sed '/pattern/i\new line'
 
 1.  **چندین جایگزینی با `-e`:**
     
-    ```
+    ```bash
     sed -e 's/foo/FOO/g' -e 's/bar/BAR/g' file.txt
     ```
     
 2.  **جایگزینی با گروه‌های Regex (با استفاده از `\1`, `\2`):**
     
-    ```
+    ```bash
     echo "John Doe" | sed 's/\([A-Z][a-z]*\) \([A-Z][a-z]*\)/\2, \1/'
     # خروجی: Doe, John
     ```
     
 3.  **جایگزینی با استفاده از Extended Regex (با `-E`):**
     
-    ```
+    ```bash
     echo "John Doe" | sed -E 's/([A-Z][a-z]*) ([A-Z][a-z]*)/\2, \1/'
     # خروجی: Doe, John
     ```
     
 4.  **تبدیل حروف کوچک به بزرگ (با `\U` و `\L`):**
     
-    ```
+    ```bash
     echo "hello world" | sed 's/.*/\U&/'
     # خروجی: HELLO WORLD
     
@@ -270,13 +270,13 @@ sed '/pattern/i\new line'
     
 5.  **حذف فضای خالی اضافی در ابتدا و انتهای خط:**
     
-    ```
+    ```bash
     sed 's/^[ \t]*//;s/[ \t]*$//' file.txt
     ```
     
 6.  **جایگزینی یک الگو در خطوط خاص (خطوطی که با `#` شروع نمی‌شوند):**
     
-    ```
+    ```bash
     sed '/^#/! s/foo/bar/g' config.conf
     ```
     
@@ -291,7 +291,7 @@ sed '/pattern/i\new line'
 
 **ساختار کلی:**
 
-```
+```bash
 tr [options] set1 [set2]
 ```
 
@@ -312,28 +312,28 @@ tr [options] set1 [set2]
 
 1.  **تبدیل حروف کوچک به بزرگ:**
     
-    ```
+    ```bash
     echo "hello" | tr 'a-z' 'A-Z'
     # خروجی: HELLO
     ```
     
 2.  **تبدیل حروف بزرگ به کوچک:**
     
-    ```
+    ```bash
     echo "HELLO" | tr 'A-Z' 'a-z'
     # خروجی: hello
     ```
     
 3.  **تبدیل کاراکترهای خاص:**
     
-    ```
+    ```bash
     echo "hello:world" | tr ':' ' '
     # خروجی: hello world
     ```
     
 4.  **ترجمه با محدوده‌ها:**
     
-    ```
+    ```bash
     echo "abc123" | tr 'a-zA-Z' 'A-Za-z'
     # خروجی: ABC123 (حروف کوچک به بزرگ تبدیل می‌شوند، اعداد تغییری نمی‌کنند)
     ```
@@ -349,28 +349,28 @@ tr [options] set1 [set2]
 
 1.  **حذف تمام اعداد:**
     
-    ```
+    ```bash
     echo "hello123world" | tr -d '0-9'
     # خروجی: helloworld
     ```
     
 2.  **حذف فاصله‌ها:**
     
-    ```
+    ```bash
     echo "hello world" | tr -d ' '
     # خروجی: helloworld
     ```
     
 3.  **حذف کاراکترهای خاص:**
     
-    ```
+    ```bash
     echo "hello@world!" | tr -d '@!'
     # خروجی: helloworld
     ```
     
 4.  **حذف همه‌ی کاراکترهای غیرعددی (برای استخراج اعداد):**
     
-    ```
+    ```bash
     echo "Price: $123.45" | tr -d 'a-zA-Z$'
     # خروجی: 123.45
     ```
@@ -386,14 +386,14 @@ tr [options] set1 [set2]
 
 1.  **فشرده‌سازی چند فاصله پشت سر هم به یک فاصله:**
     
-    ```
+    ```bash
     echo "hello    world" | tr -s ' '
     # خروجی: hello world
     ```
     
 2.  **فشرده‌سازی خطوط خالی تکراری:**
     
-    ```
+    ```bash
     echo -e "line1\n\n\nline2" | tr -s '\n'
     # خروجی:
     # line1
@@ -402,7 +402,7 @@ tr [options] set1 [set2]
     
 3.  **فشرده‌سازی و ترجمه‌ی همزمان:**
     
-    ```
+    ```bash
     echo "hello   world" | tr -s ' ' '_'
     # خروجی: hello_world (فاصله‌ها با '_' جایگزین شده و فشرده شده‌اند)
     ```
@@ -418,21 +418,21 @@ tr [options] set1 [set2]
 
 1.  **حذف همه‌ی کاراکترها به جز حروف کوچک:**
     
-    ```
+    ```bash
     echo "Hello123" | tr -cd 'a-z'
     # خروجی: ello
     ```
     
 2.  **استخراج فقط اعداد از یک رشته:**
     
-    ```
+    ```bash
     echo "abc123xyz" | tr -cd '0-9'
     # خروجی: 123
     ```
     
 3.  **استخراج فقط حروف (و حذف بقیه):**
     
-    ```
+    ```bash
     echo "Hello World!" | tr -cd 'a-zA-Z'
     # خروجی: HelloWorld
     ```
@@ -480,26 +480,26 @@ tr [options] set1 [set2]
 
 1.  **تمیز کردن یک فایل CSV و تبدیل به حروف کوچک:**
     
-    ```
+    ```bash
     cat data.csv | tr -d '\r' | tr 'A-Z' 'a-z'
     ```
     
 2.  **استخراج کلمات از یک متن (حذف علائم نگارشی و تبدیل به کوچک):**
     
-    ```
+    ```bash
     echo "Hello, World!" | tr -d '[:punct:]' | tr 'A-Z' 'a-z'
     # خروجی: hello world
     ```
     
 3.  **پیدا کردن تعداد کلمات منحصر‌به‌فرد در یک فایل:**
     
-    ```
+    ```bash
     tr -cs 'a-zA-Z' '\n' < file.txt | sort | uniq -c
     ```
     
 4.  **تبدیل فاصله‌ها و تب‌های تکراری به یک کاراکتر (برای پردازش CSV):**
     
-    ```
+    ```bash
     cat messy.txt | tr -s ' \t' ','
     ```
     

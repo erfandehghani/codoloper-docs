@@ -9,7 +9,7 @@ order: 2
 
 شما می‌توانید با اختصاص دادن مقادیر به عناصر یک آرایه، آن را پر کنید. برای مثال:
 
-```
+```js
 const emp = [];
 emp[0] = "Casey Jones";
 emp[1] = "Phil Lesh";
@@ -18,7 +18,7 @@ emp[2] = "August West";
 
 > **نکته‌ی مهم:** اگر در کد بالا، یک مقدار غیرِ صحیح (اعشاری یا رشته) را به عنوان ایندکس به عملگر آرایه پاس بدهید، به جای ساخت یک عنصر برای آرایه، یک ویژگی (Property) معمولی روی آن شیء ایجاد می‌شود:
 
-```
+```js
 const arr = [];
 arr[3.4] = "Oranges";
 
@@ -28,7 +28,7 @@ console.log(Object.hasOwn(arr, 3.4)); // true
 
 همچنین می‌توانید آرایه را در همان زمانِ ساخت، مقداردهی اولیه کنید:
 
-```
+```js
 const myArray = new Array("Hello", myVar, 3.14159);
 // یا به این صورت:
 const myArray = ["Mango", "Apple", "Orange"];
@@ -42,7 +42,7 @@ const myArray = ["Mango", "Apple", "Orange"];
 
 به یاد داشته باشید که ایندکس‌های آرایه در جاوااسکریپت مبتنی بر صفر هستند (از ۰ شروع می‌شوند نه از ۱). این یعنی ویژگی `length` همیشه یک واحد از بزرگ‌ترین ایندکس ذخیره‌شده در آرایه بیشتر است:
 
-```
+```js
 const cats = [];
 cats[30] = ["Dusty"];
 console.log(cats.length); // خروجی: 31
@@ -55,7 +55,7 @@ console.log(cats.length); // خروجی: 31
 -   تنظیم مقدار `length` روی عدد `0` آرایه را **کاملاً خالی** می‌کند.
     
 
-```
+```js
 const cats = ["Dusty", "Misty", "Twiggy"];
 console.log(cats.length); // 3
 
@@ -73,7 +73,7 @@ console.log(cats); // [ <3 empty items> ] -> آرایه حاوی ۳ جایگاه
 
 یکی از عملیات‌های رایج، پیمایش روی مقادیر یک آرایه و پردازش تک‌تک عناصر آن است:
 
-```
+```js
 const colors = ["red", "green", "blue"];
 for (let i = 0; i < colors.length; i++) {
   console.log(colors[i]);
@@ -82,7 +82,7 @@ for (let i = 0; i < colors.length; i++) {
 
 اگر مطمئن هستید که هیچ‌کدام از عناصر آرایه‌ی شما در بافتار بولی مقدار `false` تولید نمی‌کنند (مثلاً زمانی که آرایه فقط شامل گره‌های DOM است)، می‌توانید از یک اصطلاح کارآمدتر و بهینه‌تر استفاده کنید:
 
-```
+```js
 const divs = document.getElementsByTagName("div");
 for (let i = 0, div; (div = divs[i]); i++) {
   /* پردازش شیء div به روش دلخواه */
@@ -93,7 +93,7 @@ for (let i = 0, div; (div = divs[i]); i++) {
 
 متد `forEach()` راهکار دیگری را برای پیمایش روی آرایه ارائه می‌دهد:
 
-```
+```js
 const colors = ["red", "green", "blue"];
 colors.forEach((color) => console.log(color));
 // red
@@ -105,7 +105,7 @@ colors.forEach((color) => console.log(color));
 
 توجه داشته باشید عناصری که هنگام تعریف آرایه جا انداخته شده‌اند (Omitted)، در پیمایش `forEach` لیست نمی‌شوند، اما اگر مقدار `undefined` به صورت دستی به یک عنصر اختصاص داده شده باشد، آن عنصر لیست خواهد شد:
 
-```
+```js
 const sparseArray = ["first", "second", , "fourth"];
 
 sparseArray.forEach((element) => {
@@ -141,7 +141,7 @@ nonsparseArray.forEach((element) => {
 -   **متد `concat()`**: دو یا چند آرایه را به هم متصل کرده و یک آرایه‌ی جدید برمی‌گرداند.
     
 
-```
+```js
 let myArray = ["1", "2", "3"];
 myArray = myArray.concat("a", "b", "c"); // ["1", "2", "3", "a", "b", "c"]
 ```
@@ -149,7 +149,7 @@ myArray = myArray.concat("a", "b", "c"); // ["1", "2", "3", "a", "b", "c"]
 -   **متد `join()`**: تمام عناصر یک آرایه را متصل کرده و به یک رشته متنی تبدیل می‌کند.
     
 
-```
+```js
 const myArray = ["Wind", "Rain", "Fire"];
 const list = myArray.join(" - "); // "Wind - Rain - Fire"
 ```
@@ -157,7 +157,7 @@ const list = myArray.join(" - "); // "Wind - Rain - Fire"
 -   **متد `push()`**: یک یا چند عنصر را به **انتهای** آرایه اضافه می‌کند و طول جدید آرایه را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2"];
 myArray.push("3"); // ["1", "2", "3"]
 ```
@@ -165,7 +165,7 @@ myArray.push("3"); // ["1", "2", "3"]
 -   **متد `pop()`**: آخرین عنصر را از **انتهای** آرایه حذف می‌کند و همان عنصر را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2", "3"];
 const last = myArray.pop(); // myArray = ["1", "2"], last = "3"
 ```
@@ -173,7 +173,7 @@ const last = myArray.pop(); // myArray = ["1", "2"], last = "3"
 -   **متد `shift()`**: اولین عنصر را از **ابتدای** آرایه حذف می‌کند و همان عنصر را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2", "3"];
 const first = myArray.shift(); // myArray = ["2", "3"], first = "1"
 ```
@@ -181,7 +181,7 @@ const first = myArray.shift(); // myArray = ["2", "3"], first = "1"
 -   **متد `unshift()`**: یک یا چند عنصر را به **ابتدای** آرایه اضافه می‌کند و طول جدید آرایه را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2", "3"];
 myArray.unshift("4", "5"); // ["4", "5", "1", "2", "3"]
 ```
@@ -189,7 +189,7 @@ myArray.unshift("4", "5"); // ["4", "5", "1", "2", "3"]
 -   **متد `slice()`**: بخش مشخصی از یک آرایه را استخراج کرده و در قالب یک آرایه‌ی جدید برمی‌گرداند (بدون تغییر آرایه اصلی).
     
 
-```
+```js
 let myArray = ["a", "b", "c", "d", "e"];
 myArray = myArray.slice(1, 4); // ["b", "c", "d"] -> استخراج از ایندکس ۱ تا قبل از ۴
 ```
@@ -197,7 +197,7 @@ myArray = myArray.slice(1, 4); // ["b", "c", "d"] -> استخراج از این�
 -   **متد `at()`**: عنصر موجود در یک ایندکس مشخص را برمی‌گرداند و در صورت معتبر نبودن ایندکس، `undefined` می‌دهد. این متد به ویژه برای پاس دادن ایندکس‌های منفی (دسترسی به عناصر از انتهای آرایه) کاربرد دارد.
     
 
-```
+```js
 const myArray = ["a", "b", "c", "d", "e"];
 myArray.at(-2); // "d" -> دومین عنصر از آخر آرایه
 ```
@@ -205,7 +205,7 @@ myArray.at(-2); // "d" -> دومین عنصر از آخر آرایه
 -   **متد `splice()`**: عناصری را از آرایه حذف کرده و (به صورت اختیاری) عناصر جدیدی را جایگزین آن‌ها می‌کند. این متد آیتم‌های حذف‌شده را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2", "3", "4", "5"];
 myArray.splice(1, 3, "a", "b", "c", "d"); 
 // myArray = ["1", "a", "b", "c", "d", "5"]
@@ -215,7 +215,7 @@ myArray.splice(1, 3, "a", "b", "c", "d");
 -   **متد `reverse()`**: عناصر یک آرایه را به صورت درجا (In place) معکوس می‌کند (عنصر اول به آخر می‌رود و برعکس) و مرجعی از آرایه را برمی‌گرداند.
     
 
-```
+```js
 const myArray = ["1", "2", "3"];
 myArray.reverse(); // ["3", "2", "1"]
 ```
@@ -223,7 +223,7 @@ myArray.reverse(); // ["3", "2", "1"]
 -   **متد `flat()`**: یک آرایه‌ی جدید برمی‌گرداند که در آن تمام عناصر زیرآرایه‌ها به صورت بازگشتی تا عمق مشخص شده، مسطح (Flattened) و یکپارچه شده‌اند.
     
 
-```
+```js
 let myArray = [1, 2, [3, 4]];
 myArray = myArray.flat(); // [1, 2, 3, 4]
 ```
@@ -232,7 +232,7 @@ myArray = myArray.flat(); // [1, 2, 3, 4]
 
 متد `sort()` عناصر یک آرایه را به صورت درجا مرتب کرده و مرجع آرایه را برمی‌گرداند.
 
-```
+```js
 const myArray = ["Wind", "Rain", "Fire"];
 myArray.sort(); // ["Fire", "Rain", "Wind"]
 ```
@@ -248,7 +248,7 @@ myArray.sort(); // ["Fire", "Rain", "Wind"]
 
 برای مثال، کد زیر آرایه را بر اساس **آخرین حرف** هر رشته مرتب می‌کند:
 
-```
+```js
 const sortFn = (a, b) => {
   if (a[a.length - 1] < b[b.length - 1]) {
     return -1;
@@ -266,7 +266,7 @@ myArray.sort(sortFn); // ["Wind", "Fire", "Rain"]
 -   **متد `indexOf()`**: آرایه را به دنبال `searchElement` جستجو می‌کند و ایندکس اولین مورد پیدا شده را برمی‌گرداند و در صورت عدم وجود، مقدار `1-` می‌دهد.
     
 
-```
+```js
 const a = ["a", "b", "a", "b", "a"];
 console.log(a.indexOf("b")); // 1
 console.log(a.indexOf("b", 2)); // 3 -> جستجو را از ایندکس ۲ به بعد شروع می‌کند
@@ -276,7 +276,7 @@ console.log(a.indexOf("z")); // -1
 -   **متد `lastIndexOf()`**: مانند `indexOf` عمل می‌کند، اما جستجو را از انتهای آرایه به سمت ابتدا (رو به عقب) انجام می‌دهد.
     
 
-```
+```js
 const a = ["a", "b", "c", "d", "a", "b"];
 console.log(a.lastIndexOf("b")); // 5
 console.log(a.lastIndexOf("b", 4)); // 1 -> جستجو را رو به عقب از ایندکس ۴ شروع می‌کند
@@ -292,7 +292,7 @@ console.log(a.lastIndexOf("z")); // -1
 -   **متد `forEach()`**: تابع کالبک را روی تک‌تک آیتم‌های آرایه اجرا می‌کند و مقدار `undefined` برمی‌گرداند.
     
 
-```
+```js
 const a = ["a", "b", "c"];
 a.forEach((element) => console.log(element));
 ```
@@ -300,7 +300,7 @@ a.forEach((element) => console.log(element));
 -   **متد `map()`**: یک آرایه‌ی جدید حاوی نتایج حاصل از اجرای تابع کالبک روی تک‌تک آیتم‌های آرایه اصلی را برمی‌گرداند.
     
 
-```
+```js
 const a1 = ["a", "b", "c"];
 const a2 = a1.map((item) => item.toUpperCase());
 console.log(a2); // ['A', 'B', 'C']
@@ -309,7 +309,7 @@ console.log(a2); // ['A', 'B', 'C']
 -   **متد `flatMap()`**: ابتدا متد `map()` را اجرا کرده و سپس نتیجه را با یک متد `flat()` با عمق ۱ مسطح می‌کند.
     
 
-```
+```js
 const a1 = ["a", "b", "c"];
 const a2 = a1.flatMap((item) => [item.toUpperCase(), item.toLowerCase()]);
 console.log(a2); // ['A', 'a', 'B', 'b', 'C', 'c']
@@ -318,7 +318,7 @@ console.log(a2); // ['A', 'a', 'B', 'b', 'C', 'c']
 -   **متد `filter()`**: آرایه‌ی جدیدی برمی‌گرداند که فقط شامل آن دسته از آیتم‌هایی است که تابع کالبک برای آن‌ها مقدار `true` بازگردانده است.
     
 
-```
+```js
 const a1 = ["a", 10, "b", 20, "c", 30];
 const a2 = a1.filter((item) => typeof item === "number");
 console.log(a2); // [10, 20, 30]
@@ -327,7 +327,7 @@ console.log(a2); // [10, 20, 30]
 -   **متد `find()`**: **اولین** آیتمی را که تابع کالبک برای آن مقدار `true` برگرداند، بازمی‌گرداند.
     
 
-```
+```js
 const a1 = ["a", 10, "b", 20, "c", 30];
 const i = a1.find((item) => typeof item === "number");
 console.log(i); // 10
@@ -336,7 +336,7 @@ console.log(i); // 10
 -   **متد `findLast()`**: **آخرین** آیتمی را که تابع کالبک برای آن مقدار `true` برگرداند، بازمی‌گرداند.
     
 
-```
+```js
 const a1 = ["a", 10, "b", 20, "c", 30];
 const i = a1.findLast((item) => typeof item === "number");
 console.log(i); // 30
@@ -345,7 +345,7 @@ console.log(i); // 30
 -   **متد `findIndex()`**: **ایندکسِ اولین** آیتمی را که تابع کالبک برای آن مقدار `true` برگرداند، بازمی‌گرداند.
     
 
-```
+```js
 const a1 = ["a", 10, "b", 20, "c", 30];
 const i = a1.findIndex((item) => typeof item === "number");
 console.log(i); // 1
@@ -354,7 +354,7 @@ console.log(i); // 1
 -   **متد `findLastIndex()`**: **ایندکسِ آخرین** آیتمی را که تابع کالبک برای آن مقدار `true` برگرداند، بازمی‌گرداند.
     
 
-```
+```js
 const a1 = ["a", 10, "b", 20, "c", 30];
 const i = a1.findLastIndex((item) => typeof item === "number");
 console.log(i); // 5
@@ -363,7 +363,7 @@ console.log(i); // 5
 -   **متد `every()`**: اگر تابع کالبک برای **تک‌تک** آیتم‌های آرایه مقدار `true` برگرداند، مقدار `true` و در غیر این صورت `false` برمی‌گرداند.
     
 
-```
+```js
 function isNumber(value) { return typeof value === "number"; }
 
 const a1 = [1, 2, 3];
@@ -376,7 +376,7 @@ console.log(a2.every(isNumber)); // false
 -   **متد `some()`**: اگر تابع کالبک برای **حداقل یک** آیتم در آرایه مقدار `true` برگرداند، مقدار `true` پس می‌دهد.
     
 
-```
+```js
 const a1 = [1, 2, 3];
 console.log(a1.some(isNumber)); // true
 
@@ -396,7 +396,7 @@ console.log(a3.some(isNumber)); // false
 -   اگر `initialValue` مشخص نشده باشد، دو پارامتر اول کالبک، همان عناصر اول و دوم آرایه خواهند بود. در دفعات بعدی اجرا، پارامتر اول همیشه همان چیزی خواهد بود که کالبک در مرحله‌ی قبل برگردانده است و پارامتر دوم، آیتم بعدی آرایه است.
     
 
-```
+```js
 const a = [10, 20, 30];
 const total = a.reduce(
   (accumulator, currentValue) => accumulator + currentValue,

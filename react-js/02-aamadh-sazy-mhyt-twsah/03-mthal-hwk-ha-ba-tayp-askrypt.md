@@ -13,14 +13,14 @@ order: 3
 
 این هوک به طور پیش‌فرض نوع داده خود را از روی مقدار اولیه (Initial State) حدس می‌زند:
 
-```
+```js
 // تشخیص خودکار نوع داده به عنوان "boolean"
 const [enabled, setEnabled] = useState(false);
 ```
 
 اگر می‌خواهید نوع داده را صراحتاً مشخص کنید، می‌توانید از یک آرگومان ژنریک (`<Type>`) استفاده کنید:
 
-```
+```jsx
 const [enabled, setEnabled] = useState<boolean>(false);
 ```
 
@@ -28,7 +28,7 @@ const [enabled, setEnabled] = useState<boolean>(false);
 
 مشخص کردن صریح تایپ زمانی کاربرد دارد که وضعیت شما قرار باشد یکی از چند مقدار متنی خاص (**Union Type**) یا ساختارهای پیچیده را بپذیرد:
 
-```
+```jsx
 // تعیین وضعیت‌های مجاز برای یک فرآیند
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -37,7 +37,7 @@ const [status, setStatus] = useState<Status>("idle");
 
 همچنین برای مدیریت اصولی وضعیت‌ها، پیشنهاد می‌شود حالت‌های مختلف داده را به صورت اشیاء ساختاریافته (Discriminated Unions) مدل‌سازی کنید:
 
-```
+```jsx
 type RequestState =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -51,7 +51,7 @@ const [requestState, setRequestState] = useState<RequestState>({ status: 'idle' 
 
 هوک `useReducer` برای مدیریت وضعیت‌های پیچیده‌تر به کار می‌رود و شامل یک تابع ریreducer و یک وضعیت اولیه است. بهترین روش برای استفاده از تایپ‌اسکریپت در این هوک، تعیین نوع روی ساختار وضعیت اولیه و اکشن‌ها است:
 
-```
+```jsx
 import { useReducer } from 'react';
 
 // ۱. تعریف ساختار وضعیت
@@ -95,7 +95,7 @@ export default function App() {
 
 این هوک داده‌ها را بدون نیاز به پاس دادن پروپ‌ها به سطوح پایین دایرکتوری می‌فرستد. نوع داده کانتکست معمولاً از مقداری که به تابع `createContext` می‌دهید حدس زده می‌شود:
 
-```
+```jsx
 type Theme = "light" | "dark" | "system";
 const ThemeContext = createContext<Theme>("system");
 ```
@@ -106,7 +106,7 @@ const ThemeContext = createContext<Theme>("system");
 
 برای اینکه مصرف‌کنندگان کانتکست مجبور نباشند در همه جا شرط بررسی `null` را بنویسند، بهترین راهکار این است که یک هوک اختصاصی بسازید تا وجود کانتکست را در زمان اجرا بررسی کند:
 
-```
+```jsx
 import { createContext, useContext, useState } from 'react';
 
 type ComplexObject = { kind: string };
@@ -132,7 +132,7 @@ const useGetComplexObject = () => {
 
 نوع داده خروجی بر اساس مقدار بازگشتی تابعی که به آن پاس داده‌اید، به طور خودکار استخراج می‌شود:
 
-```
+```js
 // نوع داده visibleTodos دقیقاً همان نوع داده خروجی تابع filterTodos خواهد بود
 const visibleTodos = useMemo(() => filterTodos(todos, tab), [todos, tab]);
 ```
@@ -141,7 +141,7 @@ const visibleTodos = useMemo(() => filterTodos(todos, tab), [todos, tab]);
 
 در حالت سخت‌گیرانه تایپ‌اسکریپت (Strict Mode)، باید نوع داده پارامترهای ورودی کالبک را مشخص کنید. شما می‌توانید از ساختارهای مدیریت رویداد پیش‌فرض راکت (`*EventHandler`) برای تمیزتر شدن کد استفاده کنید:
 
-```
+```jsx
 import { useState, useCallback } from 'react';
 
 export default function Form() {

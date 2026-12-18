@@ -81,7 +81,7 @@ brew install gcc
 
 یک فایل جدید با پسوند `.c` ایجاد کنید (به عنوان مثال `myfirstprogram.c`) و کدهای زیر را در آن بنویسید:
 
-```
+```c
 #include <stdio.h>
 
 int main() {

@@ -17,7 +17,7 @@ order: 7
 
 سینتکس پایه برای تعریف یک ساختار:
 
-```
+```c
 struct structName {
     dataType member1;
     dataType member2;
@@ -28,7 +28,7 @@ struct structName {
 
 ### مثال:
 
-```
+```c
 struct Student {
     int id;
     char name[50];
@@ -47,13 +47,13 @@ struct Student {
 
 ### روش اول: تعریف جداگانه
 
-```
+```c
 struct Student student1;  // تعریف متغیر از نوع struct Student
 ```
 
 ### روش دوم: همزمان با تعریف ساختار
 
-```
+```c
 struct Student {
     int id;
     char name[50];
@@ -63,7 +63,7 @@ struct Student {
 
 ### روش سوم: بدون نام (ناشناس) - یکبار مصرف
 
-```
+```c
 struct {
     int id;
     char name[50];
@@ -76,13 +76,13 @@ struct {
 
 ### مقداردهی در زمان تعریف:
 
-```
+```c
 struct Student student1 = {12345, "Ali Rezaei", 18.5, 22};
 ```
 
 ### مقداردهی با نام‌گذاری اعضا (C99):
 
-```
+```c
 struct Student student1 = {
     .id = 12345,
     .name = "Ali Rezaei",
@@ -93,13 +93,13 @@ struct Student student1 = {
 
 ### مقداردهی جزئی:
 
-```
+```c
 struct Student student1 = {12345, "Ali Rezaei"};  // gpa و age صفر می‌شوند
 ```
 
 ### مقداردهی صفر:
 
-```
+```c
 struct Student student1 = {0};  // همه اعضا صفر می‌شوند
 ```
 
@@ -109,7 +109,7 @@ struct Student student1 = {0};  // همه اعضا صفر می‌شوند
 
 برای دسترسی به اعضای یک ساختار، از **عملگر نقطه** (`.`) استفاده می‌شود:
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -147,7 +147,7 @@ int main() {
 
 می‌توانید آرایه‌ای از ساختارها تعریف کنید:
 
-```
+```c
 struct Student class[30];  // آرایه‌ای از ۳۰ دانشجو
 
 // مقداردهی به اولین دانشجو
@@ -163,7 +163,7 @@ for (int i = 0; i < 30; i++) {
 
 ### مثال کامل:
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -196,7 +196,7 @@ int main() {
 
 یک ساختار می‌تواند شامل ساختار دیگری باشد:
 
-```
+```c
 struct Date {
     int day;
     int month;
@@ -234,7 +234,7 @@ int main() {
 
 می‌توانید اشاره‌گری به یک ساختار تعریف کنید و با استفاده از عملگر `->` به اعضا دسترسی پیدا کنید:
 
-```
+```c
 #include <stdio.h>
 #include <string.h>
 
@@ -276,7 +276,7 @@ int main() {
 
 ### روش اول: ارسال با مقدار (کپی)
 
-```
+```c
 void printStudent(struct Student s) {
     printf("نام: %s, معدل: %.2f\n", s.name, s.gpa);
 }
@@ -290,7 +290,7 @@ int main() {
 
 ### روش دوم: ارسال با اشاره‌گر (کارآمدتر)
 
-```
+```c
 void updateGpa(struct Student *s, float newGpa) {
     s->gpa = newGpa;  // تغییرات روی ساختار اصلی اعمال می‌شود
 }
@@ -311,7 +311,7 @@ int main() {
 
 `typedef` به شما امکان می‌دهد یک نام مستعار (alias) برای ساختار تعریف کنید و از کلمه `struct` در تعریف متغیرها صرف‌نظر کنید:
 
-```
+```c
 typedef struct {
     int id;
     char name[50];
@@ -341,7 +341,7 @@ int main() {
 
 ### ۱. مدیریت کتابخانه:
 
-```
+```c
 typedef struct {
     int id;
     char title[100];
@@ -355,7 +355,7 @@ Book library[1000];  // آرایه‌ای از کتاب‌ها
 
 ### ۲. سیستم حقوق و دستمزد:
 
-```
+```c
 typedef struct {
     char name[50];
     int employeeId;
@@ -371,7 +371,7 @@ float calculateNetSalary(Employee *emp) {
 
 ### ۳. گرافیک و بازی‌سازی:
 
-```
+```c
 typedef struct {
     float x;
     float y;
@@ -394,7 +394,7 @@ typedef struct {
 
 در C، می‌توانید ساختارها را به‌راحتی با عملگر انتساب کپی کنید:
 
-```
+```c
 struct Student s1 = {12345, "Ali", 18.5};
 struct Student s2 = s1;  // کپی عمیق (مقادیر همه اعضا کپی می‌شوند)
 s2.name = "Reza";  // مشکل! آرایه‌ها را نمی‌توان مستقیم انتساب داد
@@ -406,7 +406,7 @@ s2.name = "Reza";  // مشکل! آرایه‌ها را نمی‌توان مست�
 
 ساختارها می‌توانند به خودشان اشاره کنند که برای ساختن **لیست‌های پیوندی** و **درخت‌ها** استفاده می‌شود:
 
-```
+```c
 typedef struct Node {
     int data;
     struct Node* next;  // اشاره‌گر به خود ساختار
@@ -426,7 +426,7 @@ int main() {
 
 **۱. فراموشی نقطه‌ویرگول بعد از تعریف:**
 
-```
+```c
 struct Student {
     int id;
     char name[50];
@@ -435,7 +435,7 @@ struct Student {
 
 **۲. استفاده از عملگر `=` برای رشته‌ها:**
 
-```
+```c
 struct Student s;
 s.name = "Ali";  // خطا: آرایه‌ها را نمی‌توان مستقیم انتساب داد
 strcpy(s.name, "Ali");  // صحیح
@@ -443,7 +443,7 @@ strcpy(s.name, "Ali");  // صحیح
 
 **۳. فراموشی عملگر `&` در `scanf`:**
 
-```
+```c
 struct Student s;
 scanf("%d", s.id);  // خطا: باید &s.id باشد
 scanf("%d", &s.id);  // صحیح
@@ -451,7 +451,7 @@ scanf("%d", &s.id);  // صحیح
 
 **۴. مقایسه مستقیم ساختارها:**
 
-```
+```c
 struct Student s1, s2;
 if (s1 == s2) {  // خطا: نمی‌توان ساختارها را مستقیم مقایسه کرد
     // ...

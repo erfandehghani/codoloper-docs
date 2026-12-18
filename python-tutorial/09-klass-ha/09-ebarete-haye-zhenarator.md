@@ -11,7 +11,7 @@ order: 9
 
 مثال‌ها:
 
-```
+```pycon
 >>> sum(i*i for i in range(10))                 # مجموع مربع‌ها
 285
 

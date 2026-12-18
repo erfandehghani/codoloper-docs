@@ -13,7 +13,7 @@ order: 4
 
 از آنجا که مجموعه‌ها بدون ترتیب هستند، تکرار روی آن‌ها یا چاپ کردنشان ممکن است عناصر را در ترتیبی متفاوت از آنچه انتظار دارید نشان دهد.
 
-```
+```pycon
 >>> basket = {'apple', 'orange', 'apple', 'pear', 'orange', 'banana'}
 >>> print(basket)                      # نشان دادن حذف تکرارها
 {'orange', 'banana', 'pear', 'apple'}
@@ -39,7 +39,7 @@ False
 
 مشابه فهرست‌های توصیفی، فهرست‌های توصیفی مجموعه (set comprehensions) نیز پشتیبانی می‌شوند:
 
-```
+```pycon
 >>> a = {x for x in 'abracadabra' if x not in 'abc'}
 >>> a
 {'r', 'd'}

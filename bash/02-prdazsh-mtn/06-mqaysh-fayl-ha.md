@@ -17,7 +17,7 @@ order: 6
 
 **ساختار کلی:**
 
-```
+```bash
 diff [option] file1 file2
 ```
 
@@ -35,7 +35,7 @@ diff [option] file1 file2
 
 text
 
-```
+```bash
 2c2
 < Hello World
 ---
@@ -76,13 +76,13 @@ text
 
 1.  **مقایسه‌ی دو فایل:**
     
-    ```
+    ```bash
     diff file1.txt file2.txt
     ```
     
 2.  **مقایسه با خروجی Unified (معمولاً برای patch):**
     
-    ```
+    ```bash
     diff -u file1.txt file2.txt
     ```
     
@@ -90,7 +90,7 @@ text
     
     diff
     
-    ```
+    ```bash
     --- file1.txt	2024-01-01 10:00:00
     +++ file2.txt	2024-01-01 10:05:00
     @@ -1,5 +1,5 @@
@@ -104,19 +104,19 @@ text
     
 3.  **مقایسه‌ی دو دایرکتوری:**
     
-    ```
+    ```bash
     diff -r dir1/ dir2/
     ```
     
 4.  **مقایسه و نمایش فقط نام فایل‌های متفاوت (با `-q`):**
     
-    ```
+    ```bash
     diff -qr dir1/ dir2/
     ```
     
 5.  **مقایسه با خروجی دو ستونی (با `-y`):**
     
-    ```
+    ```bash
     diff -y file1.txt file2.txt
     ```
     
@@ -124,7 +124,7 @@ text
     
     text
     
-    ```
+    ```bash
     Line 1		Line 1
     Line 2		Line 2
     Hello World	| Hello Universe
@@ -136,19 +136,19 @@ text
     
 6.  **نادیده گرفتن تفاوت‌های فاصله‌ها (با `-w`):**
     
-    ```
+    ```bash
     diff -w file1.txt file2.txt
     ```
     
 7.  **نادیده گرفتن تغییرات بزرگ/کوچکی (با `-i`):**
     
-    ```
+    ```bash
     diff -i file1.txt file2.txt
     ```
     
 8.  **مقایسه و نمایش فقط اینکه یکسان هستند یا نه (با `-q`):**
     
-    ```
+    ```bash
     diff -q file1.txt file2.txt
     ```
     
@@ -156,7 +156,7 @@ text
     
 9.  **مقایسه با رنگ (با `--color`):**
     
-    ```
+    ```bash
     diff --color file1.txt file2.txt
     ```
     
@@ -171,7 +171,7 @@ text
 
 text
 
-```
+```bash
 --- file1.txt	2024-01-01 10:00:00
 +++ file2.txt	2024-01-01 10:05:00
 @@ -1,5 +1,5 @@
@@ -204,7 +204,7 @@ text
 
 **مثال:**
 
-```
+```bash
 diff -rN dir1/ dir2/
 ```
 
@@ -212,7 +212,7 @@ diff -rN dir1/ dir2/
 
 text
 
-```
+```bash
 diff -rN dir1/file.txt dir2/file.txt
 --- dir1/file.txt	2024-01-01 10:00:00
 +++ dir2/file.txt	1970-01-01 00:00:00
@@ -228,7 +228,7 @@ diff -rN dir1/file.txt dir2/file.txt
 
 با استفاده از `-y` و `-W` می‌توانید عرض خروجی را کنترل کنید:
 
-```
+```bash
 diff -y -W 80 file1.txt file2.txt
 ```
 
@@ -238,7 +238,7 @@ diff -y -W 80 file1.txt file2.txt
 
 ### ۴. مقایسه با نادیده گرفتن خطوط خالی و فاصله‌ها
 
-```
+```bash
 diff -wB file1.txt file2.txt
 ```
 
@@ -255,13 +255,13 @@ diff -wB file1.txt file2.txt
 
 **تولید Patch (با `-u`):**
 
-```
+```bash
 diff -u file1.txt file2.txt > changes.patch
 ```
 
 **اعمال Patch:**
 
-```
+```bash
 patch file1.txt < changes.patch
 ```
 
@@ -269,7 +269,7 @@ patch file1.txt < changes.patch
 
 **اعمال Patch به‌صورت معکوس (Undo):**
 
-```
+```bash
 patch -R file1.txt < changes.patch
 ```
 
@@ -288,7 +288,7 @@ patch -R file1.txt < changes.patch
 
 **ساختار کلی:**
 
-```
+```bash
 comm [option] file1 file2
 ```
 
@@ -317,7 +317,7 @@ comm [option] file1 file2
 
 text
 
-```
+```bash
 apple
 banana
 cherry
@@ -328,7 +328,7 @@ date
 
 text
 
-```
+```bash
 apple
 cherry
 grape
@@ -337,14 +337,14 @@ kiwi
 
 ابتدا آن‌ها را مرتب می‌کنیم:
 
-```
+```bash
 sort file1.txt > sorted1.txt
 sort file2.txt > sorted2.txt
 ```
 
 1.  **مقایسه‌ی دو فایل (خروجی کامل):**
     
-    ```
+    ```bash
     comm sorted1.txt sorted2.txt
     ```
     
@@ -352,7 +352,7 @@ sort file2.txt > sorted2.txt
     
     text
     
-    ```
+    ```bash
         apple
     banana
         cherry
@@ -369,7 +369,7 @@ sort file2.txt > sorted2.txt
         
 2.  **نمایش فقط خطوط مشترک (با حذف ستون‌های ۱ و ۲):**
     
-    ```
+    ```bash
     comm -12 sorted1.txt sorted2.txt
     ```
     
@@ -377,14 +377,14 @@ sort file2.txt > sorted2.txt
     
     text
     
-    ```
+    ```bash
     apple
     cherry
     ```
     
 3.  **نمایش خطوط فقط در `file1` (با حذف ستون‌های ۲ و ۳):**
     
-    ```
+    ```bash
     comm -23 sorted1.txt sorted2.txt
     ```
     
@@ -392,14 +392,14 @@ sort file2.txt > sorted2.txt
     
     text
     
-    ```
+    ```bash
     banana
     date
     ```
     
 4.  **نمایش خطوط فقط در `file2` (با حذف ستون‌های ۱ و ۳):**
     
-    ```
+    ```bash
     comm -13 sorted1.txt sorted2.txt
     ```
     
@@ -407,20 +407,20 @@ sort file2.txt > sorted2.txt
     
     text
     
-    ```
+    ```bash
     grape
     kiwi
     ```
     
 5.  **نادیده گرفتن حساسیت به بزرگ/کوچکی:**
     
-    ```
+    ```bash
     comm -i sorted1.txt sorted2.txt
     ```
     
 6.  **بررسی مرتب بودن فایل‌ها (با `--check-order`):**
     
-    ```
+    ```bash
     comm --check-order sorted1.txt sorted2.txt
     ```
     
@@ -447,7 +447,7 @@ sort file2.txt > sorted2.txt
 
 ### ۱. پیدا کردن خطوط مشترک بین دو لیست
 
-```
+```bash
 comm -12 <(sort list1.txt) <(sort list2.txt)
 ```
 
@@ -455,7 +455,7 @@ comm -12 <(sort list1.txt) <(sort list2.txt)
 
 ### ۲. پیدا کردن خطوطی که فقط در یک لیست وجود دارند
 
-```
+```bash
 # خطوط فقط در list1
 comm -23 <(sort list1.txt) <(sort list2.txt)
 
@@ -465,20 +465,20 @@ comm -13 <(sort list1.txt) <(sort list2.txt)
 
 ### ۳. مقایسه‌ی دو فایل و نمایش تفاوت‌ها به‌صورت خلاصه (با `diff -q`)
 
-```
+```bash
 diff -q file1.txt file2.txt && echo "Same" || echo "Different"
 ```
 
 ### ۴. تولید یک فایل Patch و اعمال آن
 
-```
+```bash
 diff -u original.txt modified.txt > patch.diff
 patch original.txt < patch.diff
 ```
 
 ### ۵. مقایسه‌ی محتوای دو دایرکتوری و نمایش فایل‌های جدید/حذف‌شده
 
-```
+```bash
 diff -qr dir1/ dir2/ | grep "Only in"
 ```
 
@@ -486,7 +486,7 @@ diff -qr dir1/ dir2/ | grep "Only in"
 
 ### ۶. مقایسه‌ی دو فایل CSV و نمایش تفاوت‌ها بر اساس یک ستون خاص
 
-```
+```bash
 diff <(cut -d ',' -f 2 file1.csv | sort) <(cut -d ',' -f 2 file2.csv | sort) | grep "^<\|^>"
 ```
 
@@ -494,7 +494,7 @@ diff <(cut -d ',' -f 2 file1.csv | sort) <(cut -d ',' -f 2 file2.csv | sort) | g
 
 ### ۷. یافتن خطوط مشترک بین دو فایل لاگ
 
-```
+```bash
 comm -12 <(grep "ERROR" log1.log | sort) <(grep "ERROR" log2.log | sort)
 ```
 
@@ -502,7 +502,7 @@ comm -12 <(grep "ERROR" log1.log | sort) <(grep "ERROR" log2.log | sort)
 
 ### ۸. استفاده از `diff` برای پیدا کردن تغییرات در فایل‌های پیکربندی
 
-```
+```bash
 diff -u /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
 ```
 

@@ -40,7 +40,7 @@ order: 5
 
 برای تنظیم SUID از دستور `chmod` با مقدار عددی یا نمادین استفاده می‌شود:
 
-```
+```bash
 # تنظیم SUID به روش عددی (۴ قبل از سه‌گانهٔ معمولی)
 chmod 4755 filename
 
@@ -50,13 +50,13 @@ chmod u+s filename
 
 برای مشاهدهٔ وضعیت SUID، از `ls -l` استفاده کنید. نمونه‌ای از خروجی برای فایل `passwd`:
 
-```
+```bash
 ls -l /usr/bin/passwd
 ```
 
 خروجی:
 
-```
+```bash
 -rwsr-xr-x 1 root root 68208 Jul 12 12:34 /usr/bin/passwd
 ```
 
@@ -92,7 +92,7 @@ ls -l /usr/bin/passwd
 
 مشابه SUID، اما با مقدار عددی ۲ یا به‌صورت نمادین:
 
-```
+```bash
 # تنظیم SGID به روش عددی
 chmod 2755 filename
 
@@ -105,13 +105,13 @@ chmod g+s filename
 
 در خروجی `ls -l`، حرف `s` در جایگاه گروه ظاهر می‌شود:
 
-```
+```bash
 ls -ld shared_dir/
 ```
 
 خروجی:
 
-```
+```bash
 drwxrwsr-x 2 user group 4096 Aug 20 10:00 shared_dir/
 ```
 
@@ -121,7 +121,7 @@ drwxrwsr-x 2 user group 4096 Aug 20 10:00 shared_dir/
 
 فرض کنید تیم توسعه‌ای با گروه `devteam` باید فایل‌ها را در یک دایرکتوری مشترک با گروه یکسان ایجاد کنند. با تنظیم SGID روی دایرکتوری:
 
-```
+```bash
 mkdir /project
 chown :devteam /project
 chmod 2770 /project
@@ -145,7 +145,7 @@ chmod 2770 /project
 
 تنظیم با مقدار عددی ۱ یا به‌صورت نمادین:
 
-```
+```bash
 # تنظیم Sticky Bit به روش عددی
 chmod 1777 /tmp
 
@@ -155,13 +155,13 @@ chmod o+t /tmp
 
 در خروجی `ls -l`، حرف `t` در جایگاه دیگران نمایان می‌شود:
 
-```
+```bash
 ls -ld /tmp
 ```
 
 خروجی:
 
-```
+```bash
 drwxrwxrwt 20 root root 4096 Aug 20 12:00 /tmp
 ```
 
@@ -171,7 +171,7 @@ drwxrwxrwt 20 root root 4096 Aug 20 12:00 /tmp
 
 دایرکتوری `/tmp` در اغلب توزیع‌ها با مجوز `1777` تنظیم می‌شود:
 
-```
+```bash
 ls -ld /tmp
 drwxrwxrwt 20 root root 4096 Aug 20 12:00 /tmp
 ```
@@ -194,13 +194,13 @@ drwxrwxrwt 20 root root 4096 Aug 20 12:00 /tmp
 
 -   برای یافتن تمام فایل‌های دارای SUID و SGID در سیستم، از دستور زیر استفاده کنید:
     
-    ```
+    ```bash
     find / -type f \( -perm -4000 -o -perm -2000 \) -ls 2>/dev/null
     ```
     
 -   برای یافتن دایرکتوری‌های دارای Sticky Bit:
     
-    ```
+    ```bash
     find / -type d -perm -1000 -ls 2>/dev/null
     ```
     

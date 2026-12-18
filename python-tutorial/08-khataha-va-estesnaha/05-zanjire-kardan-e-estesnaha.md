@@ -9,7 +9,7 @@ order: 5
 
 اگر یک استثنای مدیریت نشده در یک بخش `except` رخ دهد، استثناء مدیریت شده به آن متصل شده و در پیام خطا گنجانده می‌شود:
 
-```
+```pycon
 >>> try:
 ...     open("database.sqlite")
 ... except OSError:
@@ -31,14 +31,14 @@ RuntimeError: unable to handle error
 
 برای نشان دادن اینکه یک استثناء نتیجه مستقیم دیگری است، دستور `raise` یک بند `from` اختیاری را اجازه می‌دهد:
 
-```
+```python
 # exc باید نمونه استثناء یا None باشد.
 raise RuntimeError from exc
 ```
 
 این زمانی مفید است که شما استثناء‌ها را تبدیل می‌کنید. به عنوان مثال:
 
-```
+```pycon
 >>> def func():
 ...     raise ConnectionError
 ...
@@ -65,7 +65,7 @@ RuntimeError: Failed to open database
 
 این همچنین اجازه غیرفعال کردن خودکار زنجیره کردن استثناء را با dicho `from None` می‌دهد:
 
-```
+```pycon
 >>> try:
 ...     open('database.sqlite')
 ... except OSError:

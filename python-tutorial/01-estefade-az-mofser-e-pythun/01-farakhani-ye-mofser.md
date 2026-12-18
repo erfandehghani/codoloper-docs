@@ -41,7 +41,7 @@ python3.14
 
 وقتی دستورات از یک tty خوانده شوند، مفسر در *حالت تعاملی* (interactive mode) قرار دارد. در این حالت با *اعلان اولیه* (primary prompt) که معمولاً سه علامت بزرگ‌تر (`>>>`) است، برای دستور بعدی درخواست می‌دهد؛ برای خطوط ادامه با *اعلان ثانویه* (secondary prompt) که به طور پیش‌فرض سه نقطه (`...`) است، درخواست می‌دهد. مفسر قبل از چاپ اولین اعلان، یک پیام خوش‌آمدگویی با شماره نسخه و اطلاعات حق تکثیر چاپ می‌کند:
 
-```
+```pycon
 $ python3.14
 Python 3.14 (default, April 4 2024, 09:25:04)
 [GCC 10.2.0] on linux
@@ -51,7 +51,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 خطوط ادامه هنگام وارد کردن یک ساختار چندخطی لازم هستند. به عنوان مثال، به این دستور `if` نگاه کنید:
 
-```
+```pycon
 >>> the_world_is_flat = True
 >>> if the_world_is_flat:
 ...     print("Be careful not to fall off!")

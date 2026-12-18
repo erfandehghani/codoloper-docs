@@ -42,7 +42,7 @@ order: 2
 
 به نحوه ارتباط این دو فایل در کد زیر دقت کنید:
 
-```
+```jsx
 // Gallery.js
 // ۱. این کامپوننت فقط داخل همین فایل استفاده می‌شود و صادر نشده است
 function Profile() {
@@ -62,7 +62,7 @@ export default function Gallery() {
 }
 ```
 
-```
+```jsx
 // App.js
 // ۳. وارد کردن کامپوننت گالری از فایل مجاور
 import Gallery from './Gallery.js';
@@ -96,7 +96,7 @@ export default function App() {
 
 اگر بخواهید علاوه بر کامپوننت اصلی گالری، کامپوننت تک‌عضوی `Profile` را هم به صورت مجزا در فایل ریشه استفاده کنید، از ترکیب هر دو روش در یک فایل استفاده می‌کنیم:
 
-```
+```jsx
 // Gallery.js
 
 // خروجی نام‌دار (Named Export)
@@ -116,7 +116,7 @@ export default function Gallery() {
 
 حالا در فایل ریشه (`App.js`)، هر دو کامپوننت را به شکل ترکیبی پذیرا می‌شویم:
 
-```
+```jsx
 // App.js
 import Gallery from './Gallery.js'; // امپورت بدون کروشه برای خروجی Default
 import { Profile } from './Gallery.js'; // امپورت داخل کروشه برای خروجی Named
@@ -136,7 +136,7 @@ export default function App() {
 
 در چالش این درس از ما خواسته شده کامپوننت `Profile` را به طور کامل به یک فایل مجزا به نام `Profile.js` منتقل کنیم و هر دو را در `App.js` رندر کنیم. این کار را با استفاده از استاندارد تمیزِ `Default Export` برای هر دو فایل انجام می‌دهیم:
 
-```
+```jsx
 // ۱. ایجاد فایل مجزای Profile.js
 export default function Profile() {
   return (
@@ -145,7 +145,7 @@ export default function Profile() {
 }
 ```
 
-```
+```jsx
 // ۲. به‌روزرسانی فایل Gallery.js
 import Profile from './Profile.js'; // وارد کردن پروفایل از فایل جدیدش
 
@@ -161,7 +161,7 @@ export default function Gallery() {
 }
 ```
 
-```
+```jsx
 // ۳. رندر همزمان در فایل ریشه App.js
 import Gallery from './Gallery.js';
 import Profile from './Profile.js';

@@ -59,7 +59,7 @@ order: 2
 
 برای مثال، کد زیر هندلر `pprof.Profile` را روی پورت `7777` و مسیر `/custom_debug_path/profile` سرویس می‌دهد:
 
-```
+```go
 package main
 
 import (

@@ -32,7 +32,7 @@ order: 3
 
 فرض کنید یک کد HTML کاملاً سالم دارید و می‌خواهید آن را داخل کامپوننت خود قرار دهید:
 
-```
+```jsx
 <h1>برنامه‌های هدی لامار</h1>
 <img src="photo.jpg" alt="Hedy Lamarr" class="photo">
 <ul>
@@ -53,7 +53,7 @@ order: 3
 
 اگر تمایلی ندارید که یک تگ `<div>` اضافه به ساختار کدهای مرورگرتان تزریق شود، می‌توانید از تگ‌های خالی `<>` و `</>` استفاده کنید که به آن **Fragment** می‌گویند:
 
-```
+```jsx
 <>
   <h1>برنامه‌های هدی لامار</h1>
   <img src="photo.jpg" alt="Hedy Lamarr" className="photo" />
@@ -81,7 +81,7 @@ order: 3
 -   به جای کلمه رزرو شده `class` از **`className`** استفاده می‌شود (برگرفته از اموال واقعی DOM).
     
 
-```
+```jsx
 <img 
   src="photo.jpg" 
   className="photo" //  به جای class
@@ -94,7 +94,7 @@ order: 3
 
 با اعمال تمام قوانین بالا، کدهای HTML اولیه ما به یک کامپوننت JSX استاندارد، بهینه و بدون خطا تبدیل می‌شوند:
 
-```
+```jsx
 // App.js
 export default function TodoList() {
   return (

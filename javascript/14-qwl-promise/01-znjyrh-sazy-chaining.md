@@ -13,7 +13,7 @@ order: 1
 
 در گذشته، اگر می‌خواستیم چند عملیات ناهمگام را پشت سر هم انجام بدهیم، کدهایمان به شکل تودرتو و عجیبی در می‌آمد که به آن **جهنم کالبک‌ها (Callback Hell)** می‌گفتند. به این نمونه نگاه کنید:
 
-```
+```js
 doSomething(function (result) {
   doSomethingElse(result, function (newResult) {
     doThirdThing(newResult, function (finalResult) {
@@ -29,7 +29,7 @@ doSomething(function (result) {
 
 راز اصلی این جادو اینجاست: تابع `.then()` خودش یک پرامیس جدید برمی‌گرداند که با پرامیس قبلی متفاوت است:
 
-```
+```js
 const promise = doSomething();
 const promise2 = promise.then(successCallback, failureCallback);
 ```
@@ -38,7 +38,7 @@ const promise2 = promise.then(successCallback, failureCallback);
 
 > 💡 **یک قالب آماده برای تمرین:** اگر دوست دارید یک مثال واقعی داشته باشید که بتوانید با آن بازی کنید و تستش کنید، می‌توانید از قالب زیر برای ساختن هر تابعی که یک پرامیس برمی‌گرداند استفاده کنید:
 > 
-> ```
+> ```js
 > function doSomething() {
 >   return new Promise((resolve) => {
 >     setTimeout(() => {
@@ -57,7 +57,7 @@ const promise2 = promise.then(successCallback, failureCallback);
 
 علاوه بر این، جالب است بدانید که آرگومان‌های ورودی متد `.then` کاملاً اختیاری هستند و نوشتن `.catch(failureCallback)` در واقع شکل کوتاه‌شده‌ی `.then(null, failureCallback)` است. پس اگر کد مدیریت خطای شما برای تمام مراحل زنجیره یکسان است، می‌توانید خیلی راحت آن را به انتهای زنجیره متصل کنید:
 
-```
+```js
 doSomething()
   .then(function (result) {
     return doSomethingElse(result);
@@ -73,7 +73,7 @@ doSomething()
 
 اگر طرفدار **توابع پیکانی (Arrow Functions)** هستید، همین کد بالا را می‌توانید خیلی خلاصه‌تر و زیباتر هم بنویسید:
 
-```
+```js
 doSomething()
   .then((result) => doSomethingElse(result))
   .then((newResult) => doThirdThing(newResult))
@@ -95,7 +95,7 @@ doSomething()
 
 **❌ حالت اشتباه (بدون کلمه کلیدی return):**
 
-```
+```js
 doSomething()
   .then((url) => {
     // کلمه کلیدی `return` قبل از fetch(url) فراموش شده است!
@@ -109,7 +109,7 @@ doSomething()
 
 **✅ حالت درست (همراه با کلمه کلیدی return):** با برگرداندن نتیجه‌ی فرآیند `fetch` (که خودش یک پرامیس است)، ما هم می‌توانیم فرآیند انجام شدنش را ردیابی کنیم و هم وقتی کارش تمام شد، مقدارش را تحویل بگیریم:
 
-```
+```js
 doSomething()
   .then((url) => {
     // کلمه کلیدی `return` اضافه شد
@@ -126,7 +126,7 @@ doSomething()
 
 **❌ نمونه اشتباه و ناقص:**
 
-```
+```js
 const listOfIngredients = [];
 
 doSomething()
@@ -146,7 +146,7 @@ doSomething()
 
 **✅ راهکار اصلاح‌شده:** به عنوان یک قاعده کلی و تجربی، هر زمان که در عملیات خود با یک پرامیس مواجه شدید، آن را برگردانید (`return` کنید) و مدیریت آن را به دست کالبک `.then()` بعدی بسپارید:
 
-```
+```js
 const listOfIngredients = [];
 
 doSomething()
@@ -166,7 +166,7 @@ doSomething()
 
 حتی بهتر از این، شما می‌توانید این زنجیره تودرتو را صاف (Flatten) کرده و به یک زنجیره واحد و یکدست تبدیل کنید. این کار هم ظاهر کد را ساده‌تر می‌کند و هم مدیریت خطاها را به شدت راحت‌تر می‌سازد (جزئیات بیشتر را در بخش «تودرتویی یا Nesting» بررسی می‌کنیم):
 
-```
+```js
 doSomething()
   .then((url) => fetch(url))
   .then((res) => res.json())
@@ -182,7 +182,7 @@ doSomething()
 
 استفاده از ساختار **async/await** به شما کمک می‌کند کدهایی بنویسید که بسیار شهودی‌تر هستند و شباهت زیادی به کدهای همگام (Synchronous) و معمولی دارند. در زیر، همان مثال بالا را این‌بار با استفاده از تکینیک `async/await` می‌بینیم:
 
-```
+```js
 async function logIngredients() {
   const url = await doSomething();
   const res = await fetch(url);

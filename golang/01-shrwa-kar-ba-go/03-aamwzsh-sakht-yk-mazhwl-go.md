@@ -35,11 +35,11 @@ mkdir greetings
 cd greetings
 ```
 
-۳. **ماژول خود را با استفاده از دستور `go mod init` شروع (آغاز) کنید.** دستور `go mod init` را اجرا کنید و مسیر ماژول (Module path) خود را به آن بدهید -- در اینجا از `[example.com/greetings](https://example.com/greetings)` استفاده کنید. اگر ماژولی را منتشر می‌کنید، این مسیر باید مکانی باشد که ابزارهای گو بتوانند ماژول شما را از آنجا دانلود کنند. آن مسیر همان مخزن (Repository) کد شما خواهد بود.
+۳. **ماژول خود را با استفاده از دستور `go mod init` شروع (آغاز) کنید.** دستور `go mod init` را اجرا کنید و مسیر ماژول (Module path) خود را به آن بدهید -- در اینجا از `example.com/greetings` استفاده کنید. اگر ماژولی را منتشر می‌کنید، این مسیر باید مکانی باشد که ابزارهای گو بتوانند ماژول شما را از آنجا دانلود کنند. آن مسیر همان مخزن (Repository) کد شما خواهد بود.
 
 برای اطلاعات بیشتر درباره نام‌گذاری ماژول با مسیر ماژول، بخش *مدیریت وابستگی‌ها (Managing dependencies)* را ببینید.
 
-```
+```bash
 $ go mod init example.com/greetings
 go: creating new go.mod: module example.com/greetings
 ```
@@ -50,7 +50,7 @@ go: creating new go.mod: module example.com/greetings
 
 ۵. **کد زیر را در فایل `greetings.go` خود Paste کرده و فایل را ذخیره کنید.** 
 
-```
+```go
 package greetings
 
 import "fmt"
@@ -73,7 +73,7 @@ func Hello(name string) string {
     
 -   یک متغیر `message` برای نگهداری پیام خوش‌آمدگویی خود تعریف می‌کنید. در گو، عملگر `=:` یک راه میانبر برای تعریف و مقداردهی اولیه یک متغیر در یک خط است (گو از مقدار سمت راست برای تعیین نوع متغیر استفاده می‌کند). اگر می‌خواستید مسیر طولانی‌تر را بروید، ممکن بود آن را به این صورت بنویسید:
     
-    ```
+    ```go
     var message string
     message = fmt.Sprintf("Hi, %v. Welcome!", name)
     ```

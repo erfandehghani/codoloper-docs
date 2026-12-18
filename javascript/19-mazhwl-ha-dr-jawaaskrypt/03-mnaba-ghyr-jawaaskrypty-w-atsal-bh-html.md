@@ -17,7 +17,7 @@ order: 3
 
 از آنجا که مرورگرها به صورت پیش‌فرض فکر می‌کنند هر چیزی که وارد می‌کنید جاوااسکریپت است، اگر نوع فایل متفاوت باشد خطا می‌دهند. بنابراین، باید با استفاده از کلمه کلیدی `with`، نوع منبع را کاملاً مشخص کنید:
 
-```
+```js
 // وارد کردن یک فایل JSON
 import colors from "./colors.json" with { type: "json" };
 
@@ -31,7 +31,7 @@ import styles from "./styles.css" with { type: "css" };
 
 بعد از وارد کردن موفقیت‌آمیز، می‌توانید به راحتی از آن‌ها استفاده کنید:
 
-```
+```js
 // استفاده از داده‌های JSON مثل یک شیء معمولی
 console.log(colors.map((color) => color.value));
 
@@ -45,13 +45,13 @@ document.adoptedStyleSheets = [styles];
 
 شما حتماً باید ویژگی `type="module"` را به تگ `<script>` اضافه کنید تا مرورگر بفهمد این فایل یک ماژول است:
 
-```
+```js
 <script type="module" src="main.js"></script>
 ```
 
 همچنین می‌توانید کدهای ماژول را به صورت درون‌برنامه (Inline) مستقیماً داخل خود تگ بنویسید:
 
-```
+```js
 <script type="module">
   /* کدهای جاوااسکریپت ماژول شما در اینجا قرار می‌گیرد */
 </script>
@@ -61,7 +61,7 @@ document.adoptedStyleSheets = [styles];
 
 شما کلمات کلیدی `import` و `export` را **فقط و فقط داخل ماژول‌ها** می‌توانید استفاده کنید. اگر فراموش کنید `type="module"` را بنویسید و بخواهید چیزی را `import` کنید، با خطای جاوااسکریپتی مواجه می‌شوید:
 
-```
+```js
 <script>
   import _ from "lodash"; // SyntaxError: import declarations may only appear at top level of a module
 </script>
@@ -75,6 +75,6 @@ document.adoptedStyleSheets = [styles];
 
 > **نکته طلایی برای افزایش سرعت سایت:** شما می‌توانید ماژول‌ها و وابستگی‌های آن‌ها را با استفاده از تگ `<link>` و ویژگی `rel="modulepreload"` پیش‌بارگذاری کنید. این کار زمان لود شدن صفحات وب‌سایت شما را به شدت کاهش می‌دهد:
 > 
-> ```
+> ```js
 > <link rel="modulepreload" href="main.js">
 > ```

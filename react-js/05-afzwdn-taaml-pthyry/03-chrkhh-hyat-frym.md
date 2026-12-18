@@ -38,7 +38,7 @@ order: 3
 
 وقتی سایت شما بالا می‌آید، React باید اولین رندر را کلید بزند. فریم‌ورک‌های مدرن معمولاً این کد را در پشت صحنه مدیریت می‌کنند، اما ریشه کار با صدا زدن متد `createRoot` و متصل کردن آن به یک گره واقعی در HTML (مانند دایو با آی‌دی `root`) آغاز می‌شود:
 
-```
+```jsx
 // index.js
 import Gallery from './Gallery.js';
 import { createRoot } from 'react-dom/client';
@@ -64,7 +64,7 @@ root.render(<Gallery />); // شلیک رندر اولیه برای کل کامپ
 
 به این ساختار نگاه کنید:
 
-```
+```jsx
 // Gallery.js
 export default function Gallery() {
   return (
@@ -110,7 +110,7 @@ function Image() {
 
 به این مثال جذاب توجه کنید؛ این کامپوننت ساعت، هر ثانیه یک‌بار از طریق والد خود رندر مجدد می‌شود. اما اگر شما درون تگ `<input>` متنی بنویسید، با تغییر ثانیه‌ها متن شما پاک نمی‌شود:
 
-```
+```jsx
 export default function Clock({ time }) {
   return (
     <>
